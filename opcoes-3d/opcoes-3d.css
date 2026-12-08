@@ -1,0 +1,160 @@
+/* Página das opções de objeto 3D. Usa as variáveis, as fontes e os botões de ../css/site.css. */
+
+body { background: var(--preto); }
+
+/* ---------- abertura ---------- */
+
+.abre { padding: clamp(40px, 7vw, 96px) 0 clamp(48px, 7vw, 96px); position: relative; overflow: hidden; }
+.abre::before {
+  content: ''; position: absolute; right: -10vw; top: 8%; width: min(62vw, 820px); height: 70%; pointer-events: none;
+  background: repeating-linear-gradient(rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 22px);
+  transform: rotate(-8deg);
+  -webkit-mask-image: linear-gradient(to left, #000 10%, transparent);
+  mask-image: linear-gradient(to left, #000 10%, transparent);
+}
+.abre .moldura { position: relative; }
+.abre-marca { width: 180px; height: auto; margin-bottom: clamp(40px, 6vw, 72px); }
+.abre .rotulo { margin-bottom: 14px; }
+.abre .apoio { margin-top: 24px; max-width: 52ch; }
+.aviso { display: flex; align-items: flex-start; gap: 14px; margin: 28px 0 0; max-width: 60ch; padding: 16px 20px; border: 1px solid var(--fio-forte); }
+.aviso a { text-underline-offset: 3px; }
+.aviso-faixas { flex: none; display: grid; gap: 4px; padding-top: 7px; }
+.aviso-faixas i, .area-faixas i { display: block; height: 4px; background: var(--branco); transform: skewX(var(--inclinacao)); }
+.aviso-faixas i { width: 22px; }
+.aviso-faixas i + i { width: 14px; margin-left: 8px; opacity: 0.5; }
+
+/* ---------- áreas ---------- */
+
+.area-bloco { padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--fio); }
+.area-cabeca { display: flex; align-items: center; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
+.area-faixas { flex: 1; display: grid; gap: 6px; max-width: 320px; }
+.area-faixas i:nth-child(2) { width: 70%; opacity: 0.55; }
+.area-faixas i:nth-child(3) { width: 40%; opacity: 0.25; }
+
+/* ---------- opção ---------- */
+
+.opcao { display: grid; gap: 28px; padding: clamp(28px, 4vw, 56px) 0; }
+.opcao + .opcao { border-top: 1px solid var(--fio); }
+@media (min-width: 960px) {
+  .opcao { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 56px; align-items: center; }
+}
+.opcao-area { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; color: var(--suave); font-size: 0.95rem; }
+.selo {
+  display: inline-block; padding: 4px 12px 5px; background: var(--branco); color: var(--preto);
+  font-weight: 700; font-size: 0.8rem; letter-spacing: 0.02em; transform: skewX(var(--inclinacao));
+}
+.opcao-nome { font-size: clamp(2.4rem, 4.4vw, 3.9rem); }
+.opcao-itens { margin: 28px 0 0; display: grid; gap: 0; }
+.opcao-itens > div { padding: 14px 0; border-top: 1px solid var(--fio); }
+.opcao-itens dt { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+.opcao-itens dd { margin: 0; color: var(--suave); line-height: 1.5; }
+
+/* ---------- palco do esboço ---------- */
+
+.palco3d { margin: 0; display: grid; gap: 12px; }
+.palco3d-tela {
+  position: relative; height: clamp(440px, 64vh, 640px); overflow: hidden; isolation: isolate;
+  background: radial-gradient(60% 55% at 50% 46%, #262626, #0b0b0b 70%, #050505);
+  border: 1px solid var(--fio); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.palco3d-tela:focus-visible { outline-offset: 3px; }
+/* Cantos de visor, como os cartões de vídeo do site. */
+.palco3d-tela::after {
+  content: ''; position: absolute; inset: 14px; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(var(--fio-forte), var(--fio-forte)) left top / 20px 1px,
+    linear-gradient(var(--fio-forte), var(--fio-forte)) left top / 1px 20px,
+    linear-gradient(var(--fio-forte), var(--fio-forte)) right top / 20px 1px,
+    linear-gradient(var(--fio-forte), var(--fio-forte)) right top / 1px 20px,
+    linear-gradient(var(--fio-forte), var(--fio-forte)) left bottom / 20px 1px,
+    linear-gradient(var(--fio-forte), var(--fio-forte)) left bottom / 1px 20px,
+    linear-gradient(var(--fio-forte), var(--fio-forte)) right bottom / 20px 1px,
+    linear-gradient(var(--fio-forte), var(--fio-forte)) right bottom / 1px 20px;
+  background-repeat: no-repeat;
+}
+.palco3d-tela canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s var(--mola); }
+.palco3d--pronto .palco3d-tela canvas { opacity: 1; }
+.palco3d-tela--clicavel { cursor: pointer; }
+.palco3d-tela--arrastando { cursor: grabbing; }
+/* Enquanto o 3D não abre. */
+.palco3d:not(.palco3d--pronto):not(.palco3d--estatico) .palco3d-tela::before {
+  content: 'Carregando o esboço'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  color: var(--suave); font-size: 0.9rem;
+}
+.palco3d-dica { display: flex; align-items: center; gap: 10px; color: var(--suave); font-size: 0.9rem; }
+.palco3d-dica::before { content: ''; flex: none; width: 14px; height: 3px; background: var(--fio-forte); transform: skewX(var(--inclinacao)); }
+
+/* Sem WebGL: a imagem que o objeto usaria. */
+.palco3d--estatico .palco3d-tela { cursor: default; display: grid; place-items: center; padding: 28px; gap: 16px; grid-template-rows: 1fr auto; }
+.palco3d--estatico .palco3d-tela img { max-height: 100%; max-width: 80%; min-height: 0; object-fit: contain; }
+.palco3d--estatico .palco3d-tela p { margin: 0; color: var(--suave); font-size: 0.9rem; text-align: center; }
+
+/* Barra de baixo do palco: times da camisa e link. */
+.palco3d-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 40px; padding: 0 16px; border: 1px solid var(--fio-forte); border-radius: 999px; background: transparent;
+  cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: background-color 0.25s, color 0.25s;
+}
+.chip:hover { border-color: var(--branco); }
+.chip[aria-pressed='true'] { background: var(--branco); color: var(--preto); border-color: var(--branco); }
+
+/* Claquete: capa do vídeo que aparece ao bater. */
+.capa-video {
+  position: absolute; z-index: 2; right: 6%; top: 50%; width: clamp(130px, 22%, 210px); aspect-ratio: 9 / 16;
+  text-decoration: none; color: var(--branco); transform: translateY(-50%) rotate(var(--giro, 3deg));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); background: var(--superficie); border: 6px solid #f2f2f2; border-bottom-width: 34px;
+}
+.capa-video img { width: 100%; height: 100%; object-fit: cover; }
+.capa-video span { position: absolute; left: 0; right: 0; bottom: -30px; padding: 0 4px; color: #111; font-size: 0.72rem; font-weight: 600; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.capa-video--entra { animation: capa-entra 0.9s var(--mola) backwards; }
+.capa-video--sai { animation: capa-sai 0.45s var(--sai) forwards; }
+@keyframes capa-entra { from { opacity: 0; transform: translate(-120%, -50%) rotate(-12deg) scale(0.4); } }
+@keyframes capa-sai { to { opacity: 0; transform: translate(40%, -40%) rotate(14deg) scale(0.9); } }
+.clarao { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(40% 40% at 45% 45%, rgba(255, 255, 255, 0.5), transparent); opacity: 0; }
+
+/* Linha do tempo: o monitor com a capa do trecho embaixo da agulha. */
+.monitor {
+  position: absolute; z-index: 2; right: 5%; top: 9%; width: clamp(120px, 19%, 190px); display: grid; gap: 8px;
+  text-decoration: none; color: var(--branco);
+}
+.monitor-tela { position: relative; aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--fio-forte); overflow: hidden; }
+.monitor-tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.25s; }
+.monitor-nome { font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: 1.15rem; line-height: 1.05; }
+.monitor-cat { color: var(--suave); font-size: 0.78rem; line-height: 1.2; }
+
+/* As pontas da linha do tempo somem no escuro. */
+.palco3d--linha .palco3d-tela canvas {
+  -webkit-mask-image: linear-gradient(to right, transparent 3%, #000 20%, #000 68%, transparent 90%);
+  mask-image: linear-gradient(to right, transparent 3%, #000 20%, #000 68%, transparent 90%);
+}
+
+/* ---------- fecho ---------- */
+
+.fecha { border-top: 1px solid var(--fio); padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 112px); }
+.fecha p { max-width: 22ch; margin: 0; }
+
+/* ---------- celular ---------- */
+
+@media (max-width: 640px) {
+  .abre-marca { width: 140px; }
+  .palco3d-tela { height: min(118vw, 500px); }
+  .capa-video { width: 30%; right: 5%; top: auto; bottom: 7%; transform: rotate(var(--giro, 3deg)); border-width: 4px; border-bottom-width: 26px; }
+  .capa-video span { bottom: -24px; font-size: 0.62rem; }
+  @keyframes capa-entra { from { opacity: 0; transform: translate(-80%, -40%) rotate(-12deg) scale(0.4); } }
+  @keyframes capa-sai { to { opacity: 0; transform: translate(40%, 10%) rotate(14deg) scale(0.9); } }
+  /* No celular, o monitor vai para o alto, com o nome ao lado da capa. */
+  .monitor { left: 6%; right: 6%; top: 6%; width: auto; grid-template-columns: 30% 1fr; column-gap: 14px; align-content: end; }
+  .monitor-tela { grid-row: span 2; }
+  .monitor-nome { font-size: 1.05rem; align-self: end; }
+  .monitor-cat { align-self: start; }
+  .palco3d--linha .palco3d-tela canvas {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capa-video--entra, .capa-video--sai { animation: none; }
+}
