@@ -908,6 +908,13 @@ window.HGM_PORTFOLIO = {
       {
        "id": "espaco-fest-capriata-fest",
        "nome": "Espaço Fest, Capriata Fest",
+       "video": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20DE%20APRESENTA%C3%87%C3%83O/apresenta%C3%A7%C3%A3o_espa%C3%A7o_fest_-_capriata_fest_-_by_ag%C3%AAncia_hgm_v1%20(1080p).mp4",
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20DE%20APRESENTA%C3%87%C3%83O/apresenta%C3%A7%C3%A3o_espa%C3%A7o_fest_-_capriata_fest_-_by_ag%C3%AAncia_hgm_v1%20(1080p).webp",
+        "l": 720,
+        "a": 1280,
+        "nome": "apresentação espaço fest - capriata fest - by agência hgm v1 (1080p)"
+       },
        "imagens": []
       }
      ]
@@ -920,21 +927,49 @@ window.HGM_PORTFOLIO = {
       {
        "id": "mergulho-decorado-aman",
        "nome": "Mergulho decorado Aman",
+       "video": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20IMOBILI%C3%81RIA/Mergulho%20decorado%20aman.mp4",
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20IMOBILI%C3%81RIA/Mergulho%20decorado%20aman.webp",
+        "l": 720,
+        "a": 1280,
+        "nome": "Mergulho decorado aman"
+       },
        "imagens": []
       },
       {
        "id": "pleno-santa-cruz-star-house",
        "nome": "Pleno Santa Cruz, Star House",
+       "video": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20IMOBILI%C3%81RIA/PLENO%20SANTA%20CRUZ%20-%20STAR%20HOUSE.mp4",
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20IMOBILI%C3%81RIA/PLENO%20SANTA%20CRUZ%20-%20STAR%20HOUSE.webp",
+        "l": 720,
+        "a": 1280,
+        "nome": "Pleno santa cruz - star house"
+       },
        "imagens": []
       },
       {
        "id": "starhouse-may-cloub",
        "nome": "Starhouse may cloub",
+       "video": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20IMOBILI%C3%81RIA/Starhouse%20may%20cloub.mp4",
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20IMOBILI%C3%81RIA/Starhouse%20may%20cloub.webp",
+        "l": 720,
+        "a": 1280,
+        "nome": "Starhouse may cloub"
+       },
        "imagens": []
       },
       {
        "id": "area-de-lazer-star-house",
        "nome": "Área de lazer Star House",
+       "video": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20IMOBILI%C3%81RIA/%C3%81rea%20de%20lazer%20Star%20House.mp4",
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20IMOBILI%C3%81RIA/%C3%81rea%20de%20lazer%20Star%20House.webp",
+        "l": 720,
+        "a": 1280,
+        "nome": "Área de lazer Star House"
+       },
        "imagens": []
       }
      ]
@@ -947,21 +982,49 @@ window.HGM_PORTFOLIO = {
       {
        "id": "nina-no-bairro-osmar-cabral",
        "nome": "Nina no Bairro, Osmar Cabral",
+       "video": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20INFLUENCERS/NINA%20NO%20BAIRRO%20OSMAR%20CABRAL%2012.08.mp4",
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20INFLUENCERS/NINA%20NO%20BAIRRO%20OSMAR%20CABRAL%2012.08.webp",
+        "l": 720,
+        "a": 1280,
+        "nome": "Nina no bairro osmar cabral 12.08"
+       },
        "imagens": []
       },
       {
        "id": "nina-no-bairro-pedra-90",
        "nome": "Nina no Bairro, Pedra 90",
+       "video": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20INFLUENCERS/NINA%20NO%20BAIRRO%20PEDRA%2090%2002.09.mp4",
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20INFLUENCERS/NINA%20NO%20BAIRRO%20PEDRA%2090%2002.09.webp",
+        "l": 720,
+        "a": 1280,
+        "nome": "Nina no bairro pedra 90 02.09"
+       },
        "imagens": []
       },
       {
        "id": "nina-no-bairro-varzea-grande",
        "nome": "Nina no Bairro, Várzea Grande",
+       "video": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20INFLUENCERS/NINA%20NO%20BAIRRO%20V%C3%81RZEA%20GRANDE.mp4",
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20INFLUENCERS/NINA%20NO%20BAIRRO%20V%C3%81RZEA%20GRANDE.webp",
+        "l": 720,
+        "a": 1280,
+        "nome": "Nina no bairro várzea grande"
+       },
        "imagens": []
       },
       {
        "id": "propaganda-moto-uber-ana-contti",
        "nome": "Propaganda moto Uber, Ana Contti",
+       "video": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20INFLUENCERS/propaganda_moto_uber_-_influenciadora_ana_contti_-_by_ag%C3%AAncia_hgm_v1%20(1080p).mp4",
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20INFLUENCERS/propaganda_moto_uber_-_influenciadora_ana_contti_-_by_ag%C3%AAncia_hgm_v1%20(1080p).webp",
+        "l": 720,
+        "a": 1280,
+        "nome": "propaganda moto uber - influenciadora ana contti - by agência hgm v1 (1080p)"
+       },
        "imagens": []
       }
      ]
@@ -974,6 +1037,13 @@ window.HGM_PORTFOLIO = {
       {
        "id": "reels-z4u",
        "nome": "Reels Z4U",
+       "video": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20MARCAS/Reels%20Z4U%201.mp4",
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/V%C3%8DDEOS%20PARA%20MARCAS/Reels%20Z4U%201.webp",
+        "l": 720,
+        "a": 1280,
+        "nome": "Reels Z4U 1"
+       },
        "imagens": []
       }
      ]

@@ -28,8 +28,9 @@
     const alvo = $('[data-areas]');
     alvo.innerHTML = areas.map((a, i) => {
       const capa = capaDaArea(a);
+      const capasDeVideo = a.id === 'audiovisual' ? intercalar(a.categorias.map((c) => (c.projetos || []).map((v) => v.capa)), 3) : [];
       const fundo = a.id === 'audiovisual' || !capa
-        ? '<span class="area-fundo area-fundo--video" aria-hidden="true"><i></i><i></i><i></i></span>'
+        ? '<span class="area-fundo area-fundo--video" aria-hidden="true">' + P.quadros(capasDeVideo) + '</span>'
         : '<span class="area-fundo">' + P.img(capa, '') + '</span>';
       const n = a.categorias.length;
       return '<a class="area revela" style="--atraso:' + i * 90 + 'ms" href="' + P.link(a) + '" data-inclina="3">' + fundo +

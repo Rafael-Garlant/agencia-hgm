@@ -49,7 +49,7 @@
   function cartaoCategoria(a, c, i) {
     let imagem;
     if (c.modo === 'videos') {
-      imagem = '<div class="item-imagem item-imagem--video" aria-hidden="true"><i></i><i></i><i></i></div>';
+      imagem = '<div class="item-imagem item-imagem--video" aria-hidden="true">' + P.quadros(c.projetos.map((v) => v.capa)) + '</div>';
     } else if (c.modo === 'galeria' && c.imagens.length >= 3) {
       imagem = '<div class="item-imagem"><div class="mosaico-capa">' + c.imagens.slice(0, 3).map((im) => P.img(im, '')).join('') + '</div></div>';
     } else {
@@ -103,6 +103,7 @@
     const unidade = area.id === 'fotografia' ? ' fotos' : area.id === 'audiovisual' ? ' vídeos' : ' projetos';
     definir(area.nome, area.nome + ' na Agência HGM: ' + area.categorias.map((c) => c.nome.toLowerCase()).join(', ') + '.');
     return capa([raiz, [area.nome]], titulo(area.nome), null, area.categorias.length + ' categorias, ' + total + unidade) +
+      (area.id === 'fotografia' ? '<section class="bloco-camera"><div class="moldura"><div data-camera></div></div></section>' : '') +
       '<section class="bloco-area" aria-label="Categorias"><div class="moldura"><div class="grade">' +
       area.categorias.map((c, i) => cartaoCategoria(area, c, i)).join('') + '</div></div></section>';
   }
@@ -132,8 +133,7 @@
     const n = projeto.imagens.length;
     let corpo, dados = '';
     if (cat.modo === 'videos') {
-      corpo = P.visor(area, cat, projeto, { classe: 'visor--grande revela', semLink: true }) +
-        '<p class="aviso-video">O vídeo entra neste espaço em breve.</p>';
+      corpo = P.player(projeto);
     } else if (cat.modo === 'apresentacao' && projeto.forma === 'continua') {
       // As fatias são uma imagem só, cortada para carregar aos poucos: emendadas, sem espaço.
       corpo = '<div class="continua revela">' + projeto.imagens.map((im, i) =>
@@ -199,4 +199,15 @@
 
   main.innerHTML = html;
   window.HGM.ligar(main);
+
+  // A câmera 3D (camera/) só é baixada na página da área de Fotografia.
+  if (main.querySelector('[data-camera]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'camera/camera.css';
+    document.head.appendChild(css);
+    const js = document.createElement('script');
+    js.src = 'camera/camera.js';
+    document.body.appendChild(js);
+  }
 })();

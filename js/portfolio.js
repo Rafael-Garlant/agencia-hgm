@@ -32,23 +32,36 @@
 
   function capaDaCategoria(cat) {
     if (cat.modo === 'galeria') return cat.imagens[0];
+    if (cat.modo === 'videos') return cat.projetos.length ? cat.projetos[0].capa : null;
     const p = cat.projetos.find((x) => x.imagens.length);
     return p ? p.imagens[0] : null;
   }
 
+  // Três quadros oblíquos, como as faixas do logo, com capas de vídeo; a primeira vai no do meio, o maior.
+  function quadros(capas) {
+    return [capas[1], capas[0], capas[2]].map((c) => '<i>' + (c ? img(c, '') : '') + '</i>').join('');
+  }
+
+  // Cartão do vídeo: só a capa. O MP4 fica em data-previa e só baixa na prévia do computador (site.js).
   function visor(area, cat, video, extra) {
     const e = extra || {};
-    const tag = e.semLink ? 'div' : 'a';
-    return '<' + tag + ' class="visor' + (e.classe ? ' ' + e.classe : '') + '"' + (e.semLink ? '' : ' href="' + link(area, cat, video) + '"') + (e.atributos ? ' ' + e.atributos : '') + '>' +
+    return '<a class="visor' + (e.classe ? ' ' + e.classe : '') + '" href="' + link(area, cat, video) + '" data-previa="' + video.video + '"' + (e.atributos ? ' ' + e.atributos : '') + '>' +
+      img(video.capa, '', { atributos: 'class="visor-capa"' }) +
       '<span class="visor-topo"><span>' + esc(cat.nome) + '</span><span class="formato">9:16</span></span>' +
       '<span class="visor-play" aria-hidden="true">' + I.play + '</span>' +
-      '<span class="visor-nome"><strong>' + esc(video.nome) + '</strong><span>Vídeo em breve</span></span>' +
-      '</' + tag + '>';
+      '<span class="visor-nome"><strong>' + esc(video.nome) + '</strong></span>' +
+      '</a>';
+  }
+
+  // Player da página do vídeo: com preload="none", só a capa baixa antes do play.
+  function player(video) {
+    return '<div class="palco revela"><video class="player" controls playsinline preload="none" src="' + video.video + '" poster="' + video.capa.src + '"' +
+      ' width="' + video.capa.l + '" height="' + video.capa.a + '" aria-label="' + esc('Vídeo: ' + video.nome) + '"></video></div>';
   }
 
   function achar(lista, id) {
     return (lista || []).find((x) => x.id === id) || null;
   }
 
-  window.HGM_P = { dados, esc, link, img, contar, capaDaCategoria, visor, achar };
+  window.HGM_P = { dados, esc, link, img, contar, capaDaCategoria, quadros, visor, player, achar };
 })();

@@ -271,6 +271,52 @@
     });
   }
 
+  // ---------- prévia do vídeo: só com mouse, depois de ~400 ms parado em cima, uma por vez e muda ----------
+
+  let previa = null;
+  function pararPrevia() {
+    if (!previa) return;
+    clearTimeout(previa.espera);
+    const v = previa.video;
+    if (v) {
+      v.pause();
+      // Sem o endereço e recarregado, o navegador para de baixar e solta o que já baixou.
+      v.removeAttribute('src');
+      v.load();
+      v.remove();
+    }
+    previa.el.classList.remove('tocando');
+    previa = null;
+  }
+  function tocarPrevia(el) {
+    if (!comMovimento()) return;
+    const v = document.createElement('video');
+    v.className = 'previa';
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute('aria-hidden', 'true');
+    v.addEventListener('playing', () => el.classList.add('tocando'));
+    v.src = el.dataset.previa;
+    el.prepend(v);
+    previa.video = v;
+    v.play().catch(() => { /* saiu antes de começar: pararPrevia já limpou */ });
+  }
+  function ligarPrevias(raiz) {
+    if (!mouse.matches || !comMovimento()) return;
+    $$('[data-previa]', raiz).forEach((el) => {
+      const esperar = (e) => {
+        if (e.pointerType !== 'mouse' || (previa && previa.el === el && previa.video)) return;
+        pararPrevia();
+        previa = { el, video: null, espera: setTimeout(() => tocarPrevia(el), 400) };
+      };
+      el.addEventListener('pointerenter', esperar);
+      el.addEventListener('pointermove', esperar);
+      el.addEventListener('pointerleave', () => { if (previa && previa.el === el) pararPrevia(); });
+    });
+  }
+  addEventListener('pagehide', pararPrevia);
+
   function ligarBrilho() {
     if (!mouse.matches || !comMovimento()) return;
     const b = document.createElement('div');
@@ -291,43 +337,6 @@
       if (!raf) raf = requestAnimationFrame(passo);
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => b.classList.remove('ativo'));
-  }
-
-  // ---------- faixa que desliza (a rolagem empurra) ----------
-
-  function ligarFaixas() {
-    const trilhos = $$('.faixa-trilho');
-    if (!trilhos.length) return;
-    trilhos.forEach((t) => {
-      const original = t.innerHTML;
-      // Repete até cobrir duas larguras de tela, para o laço não mostrar buraco.
-      let voltas = 0;
-      while (t.scrollWidth < innerWidth * 2.2 && voltas++ < 12) t.insertAdjacentHTML('beforeend', original);
-      t.dataset.metade = t.scrollWidth;
-      t.insertAdjacentHTML('beforeend', t.innerHTML);
-      $$('span', t).slice(t.children.length / 2).forEach((s) => s.setAttribute('aria-hidden', 'true'));
-    });
-    if (!comMovimento()) return;
-    let visivel = false, raf = 0, antes = 0, pos = 0, empurrao = 0, yAntes = scrollY;
-    function passo(t) {
-      const dt = Math.min(64, t - (antes || t));
-      antes = t;
-      const dy = scrollY - yAntes;
-      yAntes = scrollY;
-      empurrao = empurrao * 0.9 + dy * 0.6;
-      pos += dt * 0.05 + empurrao * 0.25;
-      trilhos.forEach((tr, i) => {
-        const largura = +tr.dataset.metade || 1;
-        let x = ((pos * (i % 2 ? 1 : 1.15)) % largura + largura) % largura;
-        tr.style.transform = 'translate3d(' + (i % 2 ? x - largura : -x).toFixed(1) + 'px,0,0)';
-      });
-      raf = visivel && !document.hidden ? requestAnimationFrame(passo) : 0;
-    }
-    const ligar = () => {
-      if (visivel && !document.hidden && !raf) { antes = 0; raf = requestAnimationFrame(passo); }
-    };
-    new IntersectionObserver((e) => { visivel = e[0].isIntersecting; ligar(); }).observe($('.faixas'));
-    document.addEventListener('visibilitychange', ligar);
   }
 
   // ---------- números que contam ----------
@@ -455,13 +464,13 @@
     prepararParalaxe(raiz);
     prepararHorizontal(raiz);
     ligarMouse(raiz);
+    ligarPrevias(raiz);
     ligarContagem(raiz);
     naRolagem();
   }
   window.HGM = { ligar, ICONES, abrirVisualizador, comMovimento, mouse };
 
   ligarBrilho();
-  ligarFaixas();
   if (!document.body.hasAttribute('data-espera-dados')) ligar(document);
   topoNaRolagem();
 })();

@@ -48,8 +48,8 @@ const MODOS = {
   'DESIGN DE UNIFORMES': 'camisas',
 };
 
-// Vídeos: ainda não entram no site, só os espaços com o nome. Pasta do Drive => arquivo => nome de exibição.
-// Vídeo novo: acrescente a linha aqui e rode o gerador.
+// Vídeos. Pasta do Drive => arquivo => nome de exibição. O site usa a versão leve, em web/PORTFÓLIO/AUDIOVISUAL/<pasta>/:
+// o MP4 com o mesmo nome e, ao lado, a capa .webp. Vídeo novo: acrescente a linha aqui, ponha os dois em web/ e rode o gerador.
 const VIDEOS = {
   'VÍDEOS DE APRESENTAÇÃO': {
     'apresentação_espaço_fest_-_capriata_fest_-_by_agência_hgm_v1 (1080p).mp4': 'Espaço Fest, Capriata Fest',
@@ -180,7 +180,7 @@ function camisas(pasta, imagens) {
 
 // ---------- montagem ----------
 
-function videos(pastaArea) {
+function videos(pasta) {
   if (existsSync(DRIVE_VIDEOS)) {
     for (const sub of listar(DRIVE_VIDEOS).pastas) {
       for (const arq of readdirSync(join(DRIVE_VIDEOS, sub))) {
@@ -194,7 +194,18 @@ function videos(pastaArea) {
       id: idDe(nome),
       nome,
       modo: 'videos',
-      projetos: Object.values(lista).map((v) => ({ id: idDe(v), nome: v, imagens: [] })),
+      projetos: Object.entries(lista)
+        .map(([arq, v]) => {
+          const pastaV = join(pasta, sub);
+          const capa = basename(arq, extname(arq)) + '.webp';
+          const faltam = [arq, capa].filter((n) => !existsSync(join(pastaV, n)));
+          if (faltam.length) {
+            faltam.forEach((n) => avisos.push('Vídeo fora do site, falta em web/: ' + join(pastaV, n).slice(RAIZ.length + 1)));
+            return null;
+          }
+          return { id: idDe(v), nome: v, video: caminhoWeb(join(pastaV, arq)), capa: imagem(pastaV, capa), imagens: [] };
+        })
+        .filter(Boolean),
     };
   });
 }
@@ -203,8 +214,8 @@ function area(nomePasta) {
   const pasta = join(PORTFOLIO, nomePasta);
   const nome = nomeDeExibicao(nomePasta);
   const saida = { id: idDe(nome), nome, categorias: [] };
-  if (nomePasta === 'AUDIOVISUAL' && !existsSync(pasta)) {
-    saida.categorias = videos();
+  if (nomePasta === 'AUDIOVISUAL') {
+    saida.categorias = videos(pasta);
     return saida;
   }
   const ordem = (n) => (CATEGORIAS.includes(n) ? CATEGORIAS.indexOf(n) : CATEGORIAS.length);
