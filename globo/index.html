@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Países com atuação · Agência HGM</title>
+<!-- Módulos ES (type="module") não abrem por file:// no Chrome; por isso o globo usa scripts comuns e abre com duplo clique. -->
+<link rel="stylesheet" href="globo.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #000;
+    color: #f4f4f4;
+    transition: background-color .35s ease, color .35s ease;
+  }
+  html[data-tema="claro"] body { background: #fff; color: #0b0b0b; }
+
+  .topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 72px;
+    padding: 0 clamp(16px, 4vw, 48px);
+  }
+  .logo { display: block; height: 30px; width: auto; }
+  html[data-tema="escuro"] .logo--preto,
+  html[data-tema="claro"] .logo--branco { display: none; }
+
+  .tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px 0 12px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tema svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .tema:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - 72px);
+    padding: 0 clamp(16px, 4vw, 48px) 24px;
+  }
+  main .globo { max-width: 1200px; margin: 0 auto; }
+  @media (min-width: 700px) {
+    main .globo { height: calc(100svh - 72px - 24px); min-height: 520px; }
+  }
+  @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <img class="logo logo--branco" src="../web/LOGOTIPO%20HGM/Ag%C3%AAncia%20HGM%20Extenso.webp" alt="Agência HGM" width="180" height="34">
+  <img class="logo logo--preto" src="../web/LOGOTIPO%20HGM/Ag%C3%AAncia%20HGM%20Extenso%20preto.webp" alt="Agência HGM" width="180" height="34">
+  <button class="tema" type="button" id="trocar-tema">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/></svg>
+    <span>Tema claro</span>
+  </button>
+</header>
+<main>
+  <div data-globo data-tema="escuro" data-titulo-nivel="1"></div>
+</main>
+<script src="globo.js"></script>
+<script>
+  // Alterna o tema da página e do globo.
+  (function () {
+    var botao = document.getElementById('trocar-tema');
+    var globo = document.querySelector('[data-globo]');
+    botao.addEventListener('click', function () {
+      var claro = document.documentElement.getAttribute('data-tema') !== 'claro';
+      var tema = claro ? 'claro' : 'escuro';
+      document.documentElement.setAttribute('data-tema', tema);
+      globo.setAttribute('data-tema', tema);
+      botao.querySelector('span').textContent = claro ? 'Tema escuro' : 'Tema claro';
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,566 @@
+/* Globo 3D dos países com atuação da Agência HGM.
+   Tema por atributo: data-tema="escuro" ou data-tema="claro". As cores do 3D também saem daqui. */
+
+.globo {
+  --globo-texto: #f4f4f4;
+  --globo-texto-suave: #a3a3a3;
+  --globo-superficie: rgba(14, 14, 14, 0.78);
+  --globo-fio: rgba(255, 255, 255, 0.16);
+  --globo-fio-forte: rgba(255, 255, 255, 0.42);
+  --globo-foco: #ffffff;
+  /* 3D */
+  --globo-corpo: #0b0b0b;
+  --globo-corpo-borda: #262626;
+  --globo-ponto: #707070;
+  --globo-ponto-opacidade: 0.62;
+  --globo-linha: #9a9a9a;
+  --globo-linha-opacidade: 0.26;
+  --globo-grade-opacidade: 0.07;
+  --globo-destaque: #ffffff;
+  --globo-hover: #d9d9d9;
+  --globo-brilho: #ffffff;
+  --globo-brilho-forca: 0.3;
+  --globo-arco: #ffffff;
+  --globo-arco-opacidade: 0.3;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--globo-texto);
+  font: inherit;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.globo[data-tema="claro"] {
+  --globo-texto: #0b0b0b;
+  --globo-texto-suave: #555555;
+  --globo-superficie: rgba(255, 255, 255, 0.84);
+  --globo-fio: rgba(0, 0, 0, 0.14);
+  --globo-fio-forte: rgba(0, 0, 0, 0.45);
+  --globo-foco: #000000;
+  --globo-corpo: #f6f6f6;
+  --globo-corpo-borda: #d6d6d6;
+  --globo-ponto: #8f8f8f;
+  --globo-ponto-opacidade: 0.7;
+  --globo-linha: #5a5a5a;
+  --globo-linha-opacidade: 0.3;
+  --globo-grade-opacidade: 0.08;
+  --globo-destaque: #000000;
+  --globo-hover: #2b2b2b;
+  --globo-brilho: #8a8a8a;
+  --globo-brilho-forca: 0.22;
+  --globo-arco: #000000;
+  --globo-arco-opacidade: 0.35;
+}
+
+.globo *,
+.globo *::before,
+.globo *::after {
+  box-sizing: border-box;
+}
+
+.globo-vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* ---------- cena ---------- */
+
+/* Quadrada por padrão; se o elemento do globo tiver altura, a cena ocupa o que sobra. */
+.globo-cena {
+  position: relative;
+  flex: 1 1 auto;
+  aspect-ratio: 1 / 1;
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.globo-palco {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  /* Um dedo na vertical rola a página; na horizontal, gira o globo. */
+  touch-action: pan-y;
+  outline: none;
+  border-radius: 16px;
+}
+
+.globo-palco:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--globo-foco);
+}
+
+.globo-palco--clicavel {
+  cursor: pointer;
+}
+
+.globo-palco--arrastando {
+  cursor: grabbing;
+}
+
+.globo-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.globo-marcas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- rótulos no globo ---------- */
+
+.globo-rotulo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -11px 0 0 14px;
+  padding-left: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--globo-texto);
+  will-change: transform, opacity;
+}
+
+/* Fio curto ligando o ponto ao texto. */
+.globo-rotulo::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 16px;
+  height: 1px;
+  background: var(--globo-fio-forte);
+}
+
+.globo-rotulo--pais {
+  padding: 3px 8px;
+  margin-left: 22px;
+  border: 1px solid var(--globo-fio);
+  border-radius: 999px;
+  background: var(--globo-superficie);
+  font-weight: 500;
+}
+
+.globo-rotulo--pais::before {
+  left: -16px;
+}
+
+.globo-rotulo-tag {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--globo-texto);
+  color: var(--globo-corpo);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.globo-nome {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--globo-fio);
+  border-radius: 8px;
+  background: var(--globo-superficie);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.globo-nome--visivel {
+  opacity: 1;
+}
+
+.globo-nome--lista {
+  border-color: var(--globo-fio-forte);
+  font-weight: 650;
+}
+
+/* ---------- cartão do país ---------- */
+
+.globo-cartao {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  min-width: 200px;
+  max-width: min(300px, calc(100% - 32px));
+  padding: 14px 44px 16px 16px;
+  border: 1px solid var(--globo-fio-forte);
+  border-radius: 14px;
+  background: var(--globo-superficie);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: translate(calc(var(--globo-cartao-x, 28px) + 8px), -50%);
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.globo-cartao--aberto {
+  opacity: 1;
+  transform: translate(var(--globo-cartao-x, 28px), -50%);
+}
+
+/* Fio do centro (onde está o país) até o cartão. */
+.globo-cartao::before,
+.globo-cartao::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  background: var(--globo-fio-forte);
+}
+
+.globo-cartao::before {
+  left: calc(-1 * var(--globo-cartao-x, 28px));
+  width: calc(var(--globo-cartao-x, 28px) - 1px);
+  height: 1px;
+}
+
+.globo-cartao::after {
+  left: calc(-1 * var(--globo-cartao-x, 28px) - 3px);
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--globo-texto);
+}
+
+.globo-cartao p {
+  margin: 0;
+}
+
+.globo-cartao-rotulo {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--globo-texto-suave);
+}
+
+.globo-cartao-nome {
+  margin-top: 4px !important;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.globo-cartao-base {
+  margin-top: 6px !important;
+  font-size: 13.5px;
+  color: var(--globo-texto-suave);
+}
+
+.globo-cartao-fechar {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--globo-texto);
+  cursor: pointer;
+}
+
+/* ---------- controles ---------- */
+
+.globo-lado {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.globo-controles {
+  display: flex;
+  gap: 6px;
+}
+
+.globo-botao {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--globo-fio);
+  border-radius: 50%;
+  background: var(--globo-superficie);
+  color: var(--globo-texto);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.globo-botao svg,
+.globo-cartao-fechar svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+@media (hover: hover) {
+  .globo-botao:hover,
+  .globo-cartao-fechar:hover {
+    border-color: var(--globo-fio-forte);
+    background: var(--globo-fio);
+  }
+}
+
+@media (pointer: coarse) {
+  .globo-botao {
+    width: 44px;
+    height: 44px;
+  }
+  .globo-cartao-fechar {
+    width: 44px;
+    height: 44px;
+    top: 2px;
+    right: 2px;
+  }
+}
+
+.globo-aviso {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--globo-fio);
+  border-radius: 999px;
+  background: var(--globo-superficie);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.globo-aviso--visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- rodapé: título, lista e dica ---------- */
+
+.globo-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 12px 4px 0;
+}
+
+.globo-legenda {
+  min-width: 0;
+}
+
+.globo-titulo {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--globo-texto-suave);
+}
+
+.globo-paises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.globo-pais {
+  margin: 0;
+}
+
+.globo-pais-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 8px 6px 16px;
+  border: 1px solid var(--globo-fio-forte);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--globo-texto);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.globo-pais-botao:not(:has(.globo-pais-base)) {
+  padding-right: 16px;
+}
+
+.globo-pais-botao[aria-pressed="true"] {
+  background: var(--globo-texto);
+  color: var(--globo-corpo);
+}
+
+@media (hover: hover) {
+  .globo-pais-botao:hover {
+    background: var(--globo-fio);
+  }
+  .globo-pais-botao[aria-pressed="true"]:hover {
+    background: var(--globo-texto);
+  }
+}
+
+.globo-pais-base {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+.globo-dica {
+  margin: 0;
+  font-size: 13px;
+  color: var(--globo-texto-suave);
+}
+
+.globo :focus-visible {
+  outline: 2px solid var(--globo-foco);
+  outline-offset: 3px;
+}
+
+.globo-palco:focus-visible {
+  outline: none;
+}
+
+/* ---------- entrada dos textos ---------- */
+
+.globo-rodape,
+.globo-controles {
+  transition: opacity 0.6s ease 0.2s;
+}
+
+.globo:not(.globo--pronto):not(.globo--sem-3d) .globo-controles {
+  opacity: 0;
+}
+
+/* ---------- sem WebGL: a lista em texto ---------- */
+
+.globo--sem-3d {
+  aspect-ratio: auto;
+  min-height: 0;
+  justify-content: center;
+}
+
+.globo--sem-3d .globo-rodape {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 0;
+  gap: 20px;
+}
+
+.globo--sem-3d .globo-controles {
+  display: none;
+}
+
+.globo--sem-3d .globo-lado {
+  margin-left: 0;
+}
+
+.globo--sem-3d .globo-titulo {
+  font-size: 13px;
+}
+
+.globo--sem-3d .globo-paises {
+  flex-direction: column;
+  gap: 0;
+  margin-top: 16px;
+}
+
+.globo--sem-3d .globo-pais-botao {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--globo-fio);
+  border-radius: 0;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: default;
+}
+
+.globo--sem-3d .globo-pais-base {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 560px) {
+  .globo-cartao {
+    left: 50%;
+    top: 14px;
+    transform: translate(-50%, -6px);
+  }
+  .globo-cartao--aberto {
+    transform: translate(-50%, 0);
+  }
+  .globo-cartao {
+    min-width: min(270px, calc(100% - 32px));
+  }
+  .globo-cartao::before,
+  .globo-cartao::after {
+    display: none;
+  }
+  .globo-lado {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .globo-dica {
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globo *,
+  .globo *::before,
+  .globo *::after {
+    transition: none !important;
+  }
+}

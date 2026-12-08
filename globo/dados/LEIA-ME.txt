@@ -1,0 +1,16 @@
+Dados do globo. Baixados em 08/12/2026 do jsDelivr (pacotes npm oficiais).
+Cada .js é o arquivo original, sem alteração, dentro de "window.<nome> = ...;", para abrir por file://.
+
+mundo-110m.js  (window.HGM_GLOBO_MUNDO)
+  Pacote world-atlas@2.0.2, arquivo countries-110m.json
+  https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json
+  Contornos dos países do Natural Earth 4.1.0, escala 1:110 milhões. Dados em domínio público.
+  Pacote com licença ISC (LICENSE-world-atlas.txt)
+
+codigos-iso.js  (window.HGM_GLOBO_CODIGOS)
+  Pacote i18n-iso-countries@7.14.0, arquivo codes.json
+  https://cdn.jsdelivr.net/npm/i18n-iso-countries@7.14.0/codes.json
+  Liga o código numérico dos contornos ao código de duas letras usado em paises.js.
+  Licença MIT (LICENSE-i18n-iso-countries.txt)
+
+Os nomes dos países em português vêm do próprio navegador (Intl.DisplayNames), não de arquivo.
