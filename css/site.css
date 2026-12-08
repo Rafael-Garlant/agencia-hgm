@@ -101,8 +101,8 @@ button { font: inherit; color: inherit; }
 .claro .apoio { color: var(--suave-claro); }
 .rotulo { font-size: 0.875rem; color: var(--suave); letter-spacing: 0.01em; }
 
-/* Linha de título que sobe de dentro de uma máscara. */
-.linha { display: block; overflow: hidden; padding: 0.06em 0.12em 0.1em 0; margin-right: -0.12em; }
+/* Linha de título que sobe de dentro de uma máscara; a folga (compensada na margem) é para a letra inclinada não sair cortada. */
+.linha { display: block; overflow: hidden; padding: 0.06em 0.16em 0.22em; margin: 0 -0.16em -0.12em; }
 .linha > span { display: block; }
 
 /* ---------- botões ---------- */
@@ -234,7 +234,7 @@ main, .rodape { position: relative; z-index: 1; }
 
 .js .revela { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--mola), transform 1s var(--mola); transition-delay: var(--atraso, 0ms); }
 .js .revela.visivel { opacity: 1; transform: none; }
-.js .titulo-revela .linha > span { transform: translateY(105%); transition: transform 1s var(--mola); transition-delay: calc(var(--i, 0) * 70ms + var(--atraso, 0ms)); }
+.js .titulo-revela .linha > span { transform: translateY(140%); transition: transform 1s var(--mola); transition-delay: calc(var(--i, 0) * 70ms + var(--atraso, 0ms)); }
 .js .titulo-revela.visivel .linha > span { transform: none; }
 
 /* Imagem descoberta por uma faixa oblíqua que sai de cima dela. */
