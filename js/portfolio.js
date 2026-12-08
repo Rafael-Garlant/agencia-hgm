@@ -47,7 +47,7 @@
     const e = extra || {};
     return '<a class="visor' + (e.classe ? ' ' + e.classe : '') + '" href="' + link(area, cat, video) + '" data-previa="' + video.video + '"' + (e.atributos ? ' ' + e.atributos : '') + '>' +
       img(video.capa, '', { atributos: 'class="visor-capa"' }) +
-      '<span class="visor-topo"><span>' + esc(cat.nome) + '</span><span class="formato">9:16</span></span>' +
+      '<span class="visor-topo"><span>' + esc(cat.nome) + '</span></span>' +
       '<span class="visor-play" aria-hidden="true">' + I.play + '</span>' +
       '<span class="visor-nome"><strong>' + esc(video.nome) + '</strong></span>' +
       '</a>';
