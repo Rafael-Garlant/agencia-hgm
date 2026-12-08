@@ -472,6 +472,8 @@ main, .rodape { position: relative; z-index: 1; }
 .rodape nav a { text-decoration: none; color: var(--suave); transition: color 0.2s; }
 .rodape nav a:hover { color: var(--branco); }
 .rodape h2 { font-size: 0.875rem; font-weight: 600; margin-bottom: 14px; }
+.rodape .final a { text-underline-offset: 3px; }
+.rodape .final a:hover { color: var(--branco); }
 .rodape .final { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; border-top: 1px solid var(--fio); color: var(--suave); font-size: 0.875rem; }
 
 /* ---------- páginas internas ---------- */
@@ -616,6 +618,7 @@ main, .rodape { position: relative; z-index: 1; }
 .historia p { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.5; }
 .historia .frase-rolagem p { font-weight: 500; }
 .equipe { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+@media (min-width: 1200px) { .equipe { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .membro { margin: 0; }
 .membro-foto { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--superficie-2); }
 .membro-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s, transform 1s var(--mola); }
@@ -623,6 +626,9 @@ main, .rodape { position: relative; z-index: 1; }
 .membro-foto img.cor { opacity: 0; }
 .membro:hover .membro-foto img { transform: scale(1.04); }
 .membro:hover .membro-foto img.cor { opacity: 1; }
+.membro-foto--iniciais { display: grid; place-items: center; background: repeating-linear-gradient(-14deg, transparent 0 22px, rgba(255, 255, 255, 0.05) 22px 23px), var(--superficie-2); }
+.membro-foto--iniciais span { font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: clamp(4.5rem, 9vw, 7rem); line-height: 1; color: var(--suave); transition: transform 1s var(--mola), color 0.6s; }
+.membro:hover .membro-foto--iniciais span { transform: scale(1.04); color: var(--branco); }
 .membro figcaption { padding-top: 16px; }
 .membro strong { display: block; font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: 1.9rem; line-height: 1.05; }
 .membro .cargo { display: block; margin-top: 4px; font-weight: 600; font-size: 0.95rem; }
