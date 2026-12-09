@@ -250,11 +250,11 @@ main, .rodape { position: relative; z-index: 1; }
 .carregamento-sai .carregamento-faixa { transform: translateX(100%) skewX(var(--inclinacao)); transition: transform 0.8s var(--mola) 0.16s; }
 .carregamento-sai .carregamento-faixa + .carregamento-faixa { transition-delay: 0.23s; }
 
-.carregamento-centro { position: absolute; left: 50%; top: 50%; width: 46px; opacity: 0; transform: translate(-50%, -50%); }
+.carregamento-centro { position: absolute; left: 50%; top: 50%; width: clamp(84px, 9vw, 112px); opacity: 0; transform: translate(-50%, -50%); }
 .carrega-completo .carregamento-centro, .carrega-rapido .carregamento-centro { opacity: 1; }
 .carregamento-sai .carregamento-centro { opacity: 0; transform: translate(-50%, calc(-50% - 12px)); transition: opacity 0.2s ease-out, transform 0.3s ease-out; }
 .carregamento-icone { width: 100%; height: auto; fill: var(--branco); overflow: visible; }
-.carregamento-barra { display: block; height: 1px; margin-top: 14px; background: var(--fio); overflow: hidden; }
+.carregamento-barra { display: block; height: 1px; margin-top: 20px; background: var(--fio); overflow: hidden; }
 .carregamento-barra i { display: block; height: 100%; background: var(--branco); transform: scaleX(0); transform-origin: left; }
 .carrega-rapido .carregamento-barra i { transform: scaleX(0.35); }
 .carregamento-sai .carregamento-barra i { transform: none; transition: transform 0.18s var(--sai); }
