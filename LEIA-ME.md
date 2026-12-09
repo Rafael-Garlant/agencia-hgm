@@ -23,8 +23,14 @@ A chave do Web3Forms fica em `js\config.js`, no campo `WEB3FORMS`. A HGM cria a 
 Em `globo\paises.js`, copie uma linha da lista e troque o código de duas letras e o nome. Se o país passar de cinco, troque também o `+5` em `index.html` (`data-conta="5"`).
 
 ## Câmera da Fotografia
-`camera\camera.js` e `camera\camera.css` montam a câmera 3D no topo de `projetos.html?area=fotografia` (o `js\projetos.js` só a carrega nessa página). As fotos saem de `dados\portfolio.js`, área fotografia: foto nova na galeria entra sozinha na câmera.
+`camera\camera.js` e `camera\camera.css` montam a câmera 3D na capa de `projetos.html?area=fotografia`, sem fundo, à direita do título (abaixo de 900 px, sob ele); o `js\projetos.js` só a carrega nessa página.
+As fotos saem de `dados\portfolio.js`, área fotografia: foto nova na galeria entra sozinha na câmera.
 Usa o Three.js do globo (`globo\lib\three.min.js`), baixado só no computador; no celular, no tablet e sem WebGL aparece a versão leve, em SVG.
+
+## 3D da capa do Design e do Audiovisual
+`capa-3d\` monta, no mesmo lugar e do mesmo jeito que a câmera, o logo da HGM que se desmonta (`logo.js`, contorno de `dados\logo-3d.js`) no Design e a linha do tempo de edição (`linha.js`, vídeos e capas de `dados\portfolio.js`) no Audiovisual; `nucleo.js` é o comum aos dois. Vieram da proposta em `opcoes-3d\`, mas não dependem dela.
+Por file://, os blocos da linha do tempo ficam sem a capa (o navegador barra imagem no 3D); o monitor mostra a capa, e no site publicado ela aparece também nos blocos. No celular, no tablet, com movimento reduzido e sem WebGL fica a versão leve, sem baixar o Three.js.
+O tamanho dos três objetos fica em `.capa-objeto`, no `css\site.css`: `--objeto-altura` é a altura da cena e `--objeto-sangra` o quanto o desenho passa dela sem ocupar espaço, para girar sem cortar. Os botões de baixo (`.objeto-rodape`) são os mesmos nos três.
 
 ## Logo 3D da abertura
 `js\logo-3d.js` troca a imagem do logo, no topo do início, por um logo 3D com espessura, que gira de leve com o mouse, pode ser arrastado (solto, volta devagar) e balança devagar. Usa o Three.js do globo, baixado depois que a página carrega. No celular gira com o dedo de lado (o arrasto vertical continua rolando a página); sem WebGL e com movimento reduzido fica a imagem.

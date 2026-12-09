@@ -188,8 +188,6 @@
       desc.id = this.id + '-descricao';
 
       const cena = (this.cena = criar('div', 'camera-cena', el));
-      this.fundo = criar('div', 'camera-fundo', cena);
-      this.fundo.setAttribute('aria-hidden', 'true');
       const palco = (this.palco = criar('div', 'camera-palco', cena));
       palco.tabIndex = 0;
       palco.setAttribute('role', 'application');
@@ -200,30 +198,29 @@
       this.rotulo = criar('div', 'camera-rotulo', marcas);
       this.rotuloTexto = criar('span', '', this.rotulo);
       this.bandeja = criar('div', 'camera-bandeja', cena);
-      ['cima-esq', 'cima-dir', 'baixo-esq', 'baixo-dir'].forEach((c) => criar('i', 'camera-canto camera-canto--' + c, marcas));
       this.clarao = criar('div', 'camera-clarao', cena);
       this.clarao.setAttribute('aria-hidden', 'true');
 
-      const rodape = criar('div', 'camera-rodape', el);
-      const botao = (this.botao = criar('button', 'botao camera-fotografar', rodape));
+      const rodape = criar('div', 'objeto-rodape', el);
+      const botao = (this.botao = criar('button', 'botao objeto-botao camera-fotografar', rodape));
       botao.type = 'button';
       botao.innerHTML = ICONE_CAMERA + '<span>' + TEXTO.fotografar + '</span>';
       botao.addEventListener('click', () => this.fotografar());
 
-      const modos = criar('div', 'camera-modos', rodape);
+      const modos = criar('div', 'objeto-modos', rodape);
       modos.setAttribute('role', 'group');
-      const tituloModos = criar('span', 'camera-modos-titulo', modos, TEXTO.modo);
+      const tituloModos = criar('span', 'objeto-modos-titulo', modos, TEXTO.modo);
       tituloModos.id = this.id + '-modo';
       modos.setAttribute('aria-labelledby', tituloModos.id);
       this.botoesModo = [TEXTO.todas].concat(this.categorias.map((c) => c.nome)).map((nome, i) => {
-        const b = criar('button', 'camera-modo', modos, nome);
+        const b = criar('button', 'objeto-modo', modos, nome);
         b.type = 'button';
         b.setAttribute('aria-pressed', String(i === 0));
         b.addEventListener('click', () => this.definirModo(i - 1));
         return b;
       });
 
-      this.dica = criar('p', 'camera-dica', rodape, TEXTO.dicaMouse);
+      this.dica = criar('p', 'objeto-dica', rodape, TEXTO.dicaMouse);
       this.dica.hidden = true;
       this.anuncio = criar('p', 'camera-vh', el);
       this.anuncio.setAttribute('aria-live', 'polite');
@@ -500,21 +497,6 @@
 
       this.modelo = this.montarModelo();
       this.giro.add(this.modelo);
-
-      // Sombra de contato no chão do estúdio.
-      const sombraTex = new THREE.CanvasTexture(tela(128, 128, (g, l, a) => {
-        const gr = g.createRadialGradient(l / 2, a / 2, 0, l / 2, a / 2, l / 2);
-        gr.addColorStop(0, 'rgba(0,0,0,0.85)');
-        gr.addColorStop(0.45, 'rgba(0,0,0,0.4)');
-        gr.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = gr;
-        g.fillRect(0, 0, l, a);
-      }));
-      this.sombra = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 3.2), new THREE.MeshBasicMaterial({ map: sombraTex, transparent: true, depthWrite: false, opacity: 0 }));
-      this.sombra.rotation.x = -Math.PI / 2;
-      this.sombra.position.y = -2.05;
-      this.sombra.renderOrder = -1;
-      cena.add(this.sombra);
 
       this.raycaster = new THREE.Raycaster();
       this.vTemp = new THREE.Vector3();
@@ -1219,17 +1201,12 @@
         m.emissiveIntensity = 0.16 * p.brilho;
       }));
 
-      this.sombra.material.opacity = 0.6 * e * (1 - flutua * 1.6);
-      this.sombra.scale.setScalar(1 - flutua * 0.5);
-
       // Distância para o RAIO caber na altura e na metade da largura.
       const tanH = Math.tan((FOV / 2) * GRAU);
       const D = Math.max(RAIO / (OCUPA * tanH), RAIO / (0.5 * tanH * this.camera.aspect));
       this.camera.position.set(0, D * 0.14, D);
       this.camera.lookAt(0, -0.1, 0);
       this.camera.setViewOffset(this.largura, this.altura, this.desloca * DESLOCA * this.largura, 0, this.largura, this.altura);
-
-      this.fundo.style.transform = 'translate3d(' + (-this.desloca * DESLOCA * this.largura + this.aim.y * -14).toFixed(1) + 'px,' + (this.aim.x * -10).toFixed(1) + 'px,0)';
 
       this.renderer.render(this.cena3d, this.camera);
       this.posicionarRotulo();

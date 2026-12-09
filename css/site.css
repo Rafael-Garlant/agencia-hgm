@@ -574,6 +574,36 @@ main, .rodape { position: relative; z-index: 1; }
 .capa .apoio { margin-top: 24px; }
 .capa-linha { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
 .capa-dados { color: var(--suave); font-size: 0.95rem; }
+/* Páginas das áreas: o objeto 3D (camera/ na Fotografia, capa-3d/ no Design e no Audiovisual) fica na capa, à direita
+   do título; abaixo de 900 px, sob ele. --objeto-altura é a altura da cena; o mínimo reserva o lugar enquanto ele não monta. */
+.capa--objeto .capa-linha { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px clamp(32px, 4vw, 72px); align-items: center; }
+.capa--objeto .capa-dados { margin-top: 20px; }
+.capa-objeto { --objeto-altura: clamp(220px, 60vw, 360px); --objeto-rodape: 140px; position: relative; z-index: 3; min-height: calc(var(--objeto-altura) + var(--objeto-rodape)); }
+.capa-objeto[data-capa3d] { --objeto-rodape: 56px; }
+@media (min-width: 900px) {
+  .capa--objeto .capa-linha { grid-template-columns: max-content minmax(0, 1fr); }
+  .capa-objeto { --objeto-altura: clamp(260px, 20vw, 340px); --objeto-sangra: 80px; --objeto-rodape: 102px; }
+}
+/* Controles do objeto: o botão principal e a dica numa linha, as opções na outra; por cima da sobra da cena. */
+.objeto-rodape { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px; padding-top: 12px; }
+.objeto-acoes { display: flex; align-items: center; gap: 8px; }
+.objeto-botao { min-height: 44px; padding: 0 20px 0 16px; font-size: 0.95rem; }
+.objeto-seta {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--fio-forte); border-radius: 50%;
+  background: transparent; color: var(--branco); cursor: pointer; transition: background-color 0.2s, border-color 0.2s;
+}
+.objeto-seta svg { width: 18px; height: 18px; }
+.objeto-modos { grid-row: 2; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.objeto-modos-titulo { margin-right: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
+.objeto-modo {
+  min-height: 34px; padding: 4px 12px; border: 1px solid var(--fio); border-radius: 999px; background: transparent; color: inherit;
+  font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.objeto-modo[aria-pressed="true"] { border-color: var(--branco); background: var(--branco); color: var(--preto); font-weight: 600; }
+@media (hover: hover) {
+  .objeto-modo:not([aria-pressed="true"]):hover, .objeto-seta:hover { border-color: var(--fio-forte); background: rgba(255, 255, 255, 0.06); }
+}
+.objeto-dica { grid-row: 1; grid-column: 2; margin: 0; font-size: 12.5px; line-height: 1.35; color: var(--suave); }
 
 /* Cartões de categoria e de projeto. */
 .grade { display: grid; gap: clamp(16px, 2vw, 28px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }

@@ -38,10 +38,13 @@
     return '<h1 class="titulo ' + (classe || 't-gigante') + ' titulo-revela">' + linhas.map((l) => '<span class="linha"><span>' + esc(l) + '</span></span>').join('') + '</h1>';
   }
 
-  function capa(itensTrilha, h1, apoio, dados) {
-    return '<section class="capa"><div class="moldura">' + (itensTrilha ? trilha(itensTrilha) : '') +
-      '<div class="capa-linha"><div>' + h1 + (apoio ? '<p class="apoio revela">' + apoio + '</p>' : '') + '</div>' +
-      (dados ? '<p class="capa-dados revela">' + esc(dados) + '</p>' : '') + '</div></div></section>';
+  // objeto: o 3D da área, na coluna da direita; com ele, a trilha e os dados vão para a coluna do título.
+  function capa(itensTrilha, h1, apoio, dados, objeto) {
+    const t = itensTrilha ? trilha(itensTrilha) : '';
+    const texto = h1 + (apoio ? '<p class="apoio revela">' + apoio + '</p>' : '');
+    const d = dados ? '<p class="capa-dados revela">' + esc(dados) + '</p>' : '';
+    if (objeto) return '<section class="capa capa--objeto"><div class="moldura"><div class="capa-linha"><div>' + t + texto + d + '</div>' + objeto + '</div></div></section>';
+    return '<section class="capa"><div class="moldura">' + t + '<div class="capa-linha"><div>' + texto + '</div>' + d + '</div></div></section>';
   }
 
   const ir = '<span class="ir-mini" aria-hidden="true">' + I.seta + '</span>';
@@ -98,12 +101,15 @@
       ).join('');
   }
 
+  // O 3D da capa de cada área: a câmera (camera/), o logo e a linha do tempo (capa-3d/).
+  const OBJETOS = { fotografia: 'data-camera', design: 'data-capa3d="logo"', audiovisual: 'data-capa3d="linha"' };
+
   function nivelArea() {
     const total = area.categorias.reduce((s, c) => s + P.contar(c).n, 0);
     const unidade = area.id === 'fotografia' ? ' fotos' : area.id === 'audiovisual' ? ' vídeos' : ' projetos';
     definir(area.nome, area.nome + ' na Agência HGM: ' + area.categorias.map((c) => c.nome.toLowerCase()).join(', ') + '.');
-    return capa([raiz, [area.nome]], titulo(area.nome), null, area.categorias.length + ' categorias, ' + total + unidade) +
-      (area.id === 'fotografia' ? '<section class="bloco-camera"><div class="moldura"><div data-camera></div></div></section>' : '') +
+    const objeto = OBJETOS[area.id] ? '<div class="capa-objeto" ' + OBJETOS[area.id] + '></div>' : null;
+    return capa([raiz, [area.nome]], titulo(area.nome), null, area.categorias.length + ' categorias, ' + total + unidade, objeto) +
       '<section class="bloco-area" aria-label="Categorias"><div class="moldura"><div class="grade">' +
       area.categorias.map((c, i) => cartaoCategoria(area, c, i)).join('') + '</div></div></section>';
   }
@@ -200,18 +206,23 @@
   main.innerHTML = html;
   window.HGM.ligar(main);
 
-  // A câmera 3D (camera/) só é baixada na página da área de Fotografia.
-  if (main.querySelector('[data-camera]')) {
+  // O 3D da capa só é baixado na página da área dele.
+  const objeto = main.querySelector('[data-camera], [data-capa3d]');
+  if (objeto) {
+    const camera = objeto.hasAttribute('data-camera');
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'camera/camera.css';
+    css.href = camera ? 'camera/camera.css' : 'capa-3d/capa-3d.css';
     document.head.appendChild(css);
     const baixar = () => {
-      const js = document.createElement('script');
-      js.src = 'camera/camera.js';
-      document.body.appendChild(js);
+      (camera ? ['camera/camera.js'] : ['capa-3d/nucleo.js', 'capa-3d/' + objeto.dataset.capa3d + '.js']).forEach((src) => {
+        const js = document.createElement('script');
+        js.src = src;
+        js.async = false; // na ordem: o núcleo antes do objeto
+        document.body.appendChild(js);
+      });
     };
-    // Montar a câmera trava o desenho da tela de carregamento (js/carregamento.js): com ela na frente, espera ela sair.
+    // Montar o 3D trava o desenho da tela de carregamento (js/carregamento.js): com ela na frente, espera ela sair.
     if (document.documentElement.classList.contains('carregando')) document.addEventListener('hgm:carregado', baixar, { once: true });
     else baixar();
   }

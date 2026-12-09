@@ -1,10 +1,6 @@
 /* Câmera fotográfica 3D da área de Fotografia (camera/camera.js).
    Usa as fontes e o .botao de css/site.css; o resto é próprio daqui. */
 
-.bloco-camera {
-  padding: 0 0 clamp(48px, 6vw, 80px);
-}
-
 .camera {
   --camera-texto: #fff;
   --camera-suave: #a3a3a3;
@@ -36,42 +32,18 @@
 
 /* ---------- cena ---------- */
 
+/* Sem fundo nem corte: a câmera fica direto sobre a página, e a foto revelada pode passar da cena.
+   --objeto-sangra estende a cena para fora do lugar dela, sem ocupar espaço: a câmera cresce e gira sem bater na borda do desenho. */
 .camera-cena {
+  --sangra: var(--objeto-sangra, 0px);
   position: relative;
-  height: clamp(440px, 44vw, 620px);
-  overflow: hidden;
+  height: calc(var(--objeto-altura, clamp(440px, 44vw, 620px)) + 2 * var(--sangra));
+  margin: calc(-1 * var(--sangra));
   isolation: isolate;
-  background: #050505;
 }
 
-/* Luz de estúdio e as faixas oblíquas do logo, atrás da câmera. */
-.camera-fundo {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.camera-fundo::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(900px, 80%);
-  height: 125%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035) 55%, transparent);
-}
-
-.camera-fundo::after {
-  content: "";
-  position: absolute;
-  left: -20%;
-  right: -20%;
-  top: 58%;
-  height: 22%;
-  border-block: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.025);
-  transform: rotate(-8deg);
+.camera--leve .camera-cena {
+  --sangra: 0px;
 }
 
 .camera-palco {
@@ -107,25 +79,13 @@
   opacity: 1;
 }
 
-/* ---------- cantos de visor e rótulo das partes ---------- */
+/* ---------- rótulo das partes ---------- */
 
 .camera-marcas {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-
-.camera-canto {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border: 0 solid var(--camera-fio-forte);
-}
-
-.camera-canto--cima-esq { left: 16px; top: 16px; border-width: 1.5px 0 0 1.5px; }
-.camera-canto--cima-dir { right: 16px; top: 16px; border-width: 1.5px 1.5px 0 0; }
-.camera-canto--baixo-esq { left: 16px; bottom: 16px; border-width: 0 0 1.5px 1.5px; }
-.camera-canto--baixo-dir { right: 16px; bottom: 16px; border-width: 0 1.5px 1.5px 0; }
 
 .camera-rotulo {
   position: absolute;
@@ -180,13 +140,14 @@
 
 /* ---------- flash ---------- */
 
+/* Maior que a cena (--fx e --fy contam da cena) e sumindo antes da borda, para o clarão não desenhar uma caixa. */
 .camera-clarao {
   position: absolute;
-  inset: 0;
+  inset: -50%;
   z-index: 20;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle at var(--fx, 50%) var(--fy, 40%), #fff 0, rgba(255, 255, 255, 0.92) 14%, rgba(255, 255, 255, 0.45) 42%, rgba(255, 255, 255, 0.12) 80%);
+  background: radial-gradient(circle closest-side at calc(var(--fx, 50%) + 25%) calc(var(--fy, 40%) + 25%), #fff 0, rgba(255, 255, 255, 0.85) 10%, rgba(255, 255, 255, 0.4) 32%, rgba(255, 255, 255, 0.1) 62%, transparent);
 }
 
 /* ---------- fotos reveladas ---------- */
@@ -207,7 +168,7 @@
   top: 50%;
   z-index: calc(10 - var(--n));
   display: block;
-  width: clamp(190px, 18vw, 250px);
+  width: clamp(170px, 14vw, 220px);
   padding: 12px 12px 0;
   background: var(--camera-papel);
   color: #111;
@@ -302,84 +263,17 @@
   outline-offset: 4px;
 }
 
-/* ---------- rodapé ---------- */
-
-.camera-rodape {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 28px;
-  padding-top: 20px;
-}
-
-.camera-modos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.camera-modos-titulo {
-  margin-right: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--camera-suave);
-}
-
-.camera-modo {
-  min-height: 40px;
-  padding: 6px 15px;
-  border: 1px solid var(--camera-fio);
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.camera-modo[aria-pressed="true"] {
-  border-color: var(--camera-texto);
-  background: var(--camera-texto);
-  color: #000;
-  font-weight: 600;
-}
-
-@media (hover: hover) {
-  .camera-modo:not([aria-pressed="true"]):hover {
-    border-color: var(--camera-fio-forte);
-    background: rgba(255, 255, 255, 0.06);
-  }
-}
-
-.camera-dica {
-  margin: 0 0 0 auto;
-  font-size: 13px;
-  color: var(--camera-suave);
-}
-
 /* ---------- entrada ---------- */
 
-.camera-rodape,
-.camera-canto {
+.camera .objeto-dica {
   transition: opacity 0.6s ease 0.3s;
 }
 
-.camera:not(.camera--pronta):not(.camera--leve) .camera-canto,
-.camera:not(.camera--pronta):not(.camera--leve) .camera-dica {
+.camera:not(.camera--pronta):not(.camera--leve) .objeto-dica {
   opacity: 0;
 }
 
 /* ---------- versão leve: celular, tablet e sem WebGL ---------- */
-
-/* Altura pela largura da tela, sem aspect-ratio: com min-height ele alargaria a cena além da coluna. */
-.camera--leve .camera-cena {
-  height: clamp(320px, 75vw, 560px);
-}
 
 .camera-leve {
   position: absolute;
@@ -389,8 +283,9 @@
   cursor: pointer;
 }
 
+/* Cabe também na altura: no tablet, em duas colunas, a cena é mais baixa que larga. */
 .camera-leve-figura {
-  width: min(76%, 440px);
+  width: min(76%, 440px, calc(var(--objeto-altura, 560px) * 1.3));
   transition: transform 0.9s var(--camera-mola);
 }
 
@@ -454,20 +349,14 @@
 }
 
 @media (max-width: 559px) {
-  .camera--leve .camera-cena {
-    height: clamp(320px, 92vw, 480px);
-  }
   .camera--leve .camera-foto {
     left: 50%;
-    top: 54%;
-    width: min(40vw, 170px);
+    top: 50%;
+    width: min(34vw, 150px);
     padding: 9px 9px 0;
   }
   .camera--leve .camera-foto-categoria {
     font-size: 1.05rem;
-  }
-  .camera-modos {
-    width: 100%;
   }
 }
 
