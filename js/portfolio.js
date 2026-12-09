@@ -31,6 +31,7 @@
   }
 
   function capaDaCategoria(cat) {
+    if (cat.capa) return cat.capa;
     if (cat.modo === 'galeria') return cat.imagens[0];
     if (cat.modo === 'videos') return cat.projetos.length ? cat.projetos[0].capa : null;
     const p = cat.projetos.find((x) => x.imagens.length);

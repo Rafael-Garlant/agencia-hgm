@@ -48,6 +48,18 @@ const MODOS = {
   'DESIGN DE UNIFORMES': 'camisas',
 };
 
+// Capas escolhidas pela HGM, na pasta CAPAS da área (que não vira categoria). Arquivo, sem extensão => o que ele cobre,
+// pelos nomes das pastas: [] a área, [categoria] ou [categoria, projeto]. Os nomes dos arquivos não seguem os das pastas,
+// por isso a tabela. Capa nova: acrescente a linha, ponha o .webp em web/PORTFÓLIO/<área>/CAPAS/ e rode o gerador.
+const PASTA_CAPAS = 'CAPAS';
+const CAPAS = {
+  'CAPA CATEGORIA DESIGN': [],
+  'CAPA CATEGORIA CRIAÇÃO DE IDENTIDADE VISUAL': ['CRIAÇÃO DE IDENTIDADE VISUAL'],
+  'CAPA DESIGN DE UNIFORME': ['DESIGN DE UNIFORMES'],
+  'CAPA DESIGN PARA MÍDIAS SOCIAIS': ['ARTES PARA MÍDIAS SOCIAIS'],
+  'CAPA EMPRESARIAL': ['ARTES PARA MÍDIAS SOCIAIS', 'EMPRESARIAL'],
+};
+
 // Vídeos. Pasta do Drive => arquivo => nome de exibição. O site usa a versão leve, em web/PORTFÓLIO/AUDIOVISUAL/<pasta>/:
 // o MP4 com o mesmo nome e, ao lado, a capa .webp. Vídeo novo: acrescente a linha aqui, ponha os dois em web/ e rode o gerador.
 const VIDEOS = {
@@ -216,10 +228,10 @@ function area(nomePasta) {
   const saida = { id: idDe(nome), nome, categorias: [] };
   if (nomePasta === 'AUDIOVISUAL') {
     saida.categorias = videos(pasta);
-    return saida;
+    return comCapas(saida, pasta);
   }
   const ordem = (n) => (CATEGORIAS.includes(n) ? CATEGORIAS.indexOf(n) : CATEGORIAS.length);
-  for (const sub of listar(pasta).pastas.sort((a, b) => ordem(a) - ordem(b))) {
+  for (const sub of listar(pasta).pastas.filter((p) => p !== PASTA_CAPAS).sort((a, b) => ordem(a) - ordem(b))) {
     const pastaSub = join(pasta, sub);
     const { pastas, imagens } = listar(pastaSub);
     const cat = { id: idDe(nomeDeExibicao(sub)), nome: nomeDeExibicao(sub) };
@@ -245,6 +257,26 @@ function area(nomePasta) {
         .filter(Boolean);
     }
     saida.categorias.push(cat);
+  }
+  return comCapas(saida, pasta);
+}
+
+// Põe em .capa da área, da categoria ou do projeto cada imagem da pasta CAPAS, pela tabela CAPAS.
+function comCapas(saida, pasta) {
+  const pastaCapas = join(pasta, PASTA_CAPAS);
+  if (!existsSync(pastaCapas)) return saida;
+  const achar = (lista, nomePasta) => (lista || []).find((x) => x.id === idDe(nomeDeExibicao(nomePasta)));
+  for (const arq of listar(pastaCapas).imagens) {
+    const alvo = CAPAS[basename(arq, extname(arq)).normalize('NFC')];
+    const onde = join(pastaCapas, arq).slice(RAIZ.length + 1);
+    if (!alvo) {
+      avisos.push('Capa fora da tabela CAPAS, ignorada: ' + onde);
+      continue;
+    }
+    const cat = alvo[0] && achar(saida.categorias, alvo[0]);
+    const dono = !alvo.length ? saida : alvo.length === 1 ? cat : cat && achar(cat.projetos, alvo[1]);
+    if (dono) dono.capa = imagem(pastaCapas, arq);
+    else avisos.push('Capa sem a pasta que ela cobre (' + alvo.join(' > ') + '): ' + onde);
   }
   return saida;
 }

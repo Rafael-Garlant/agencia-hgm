@@ -10,6 +10,9 @@ HTML, CSS e JS puros, sem build e sem servidor. Abre com duplo clique no `index.
 2. Na raiz do site, rode `node ferramentas\gerar-portfolio.mjs`. Ele reescreve `dados\portfolio.js`.
 3. Nome de exibição diferente do nome da pasta: acrescente em `NOMES`, no topo do gerador, e rode de novo.
 
+## Trocar uma capa
+As capas que a HGM escolhe ficam na pasta `CAPAS` da área, no Drive (`DESIGN\CAPAS`), e não viram categoria. Ponha o `.webp` (até 1200 px de largura) em `web\PORTFÓLIO\<ÁREA>\CAPAS\`, diga em `CAPAS`, no topo do gerador, o que ele cobre (a área, uma categoria ou um projeto) e rode o gerador. Sem capa, vale a primeira imagem.
+
 ## Acrescentar um vídeo
 1. Ponha a versão leve em `web\PORTFÓLIO\AUDIOVISUAL\<CATEGORIA>\`: MP4 vertical 720×1280, H.264, com faststart, e ao lado a capa `.webp` com o mesmo nome.
 2. Acrescente o arquivo e o nome de exibição em `VIDEOS`, no topo do gerador, e rode de novo. Se faltar o MP4 ou a capa, o gerador avisa e deixa o vídeo fora do site.

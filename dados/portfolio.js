@@ -1,7 +1,7 @@
-// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-08. Não edite à mão: rode o gerador de novo.
+// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-09. Não edite à mão: rode o gerador de novo.
 // Script comum (não JSON) para o site abrir também com duplo clique, por file://.
 window.HGM_PORTFOLIO = {
- "gerado": "2026-12-08",
+ "gerado": "2026-12-09",
  "areas": [
   {
    "id": "design",
@@ -276,7 +276,13 @@ window.HGM_PORTFOLIO = {
         }
        ]
       }
-     ]
+     ],
+     "capa": {
+      "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/CAPA%20CATEGORIA%20CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL.webp",
+      "l": 1200,
+      "a": 904,
+      "nome": "Capa categoria criação de identidade visual"
+     }
     },
     {
      "id": "design-de-uniformes",
@@ -567,7 +573,13 @@ window.HGM_PORTFOLIO = {
         }
        ]
       }
-     ]
+     ],
+     "capa": {
+      "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/CAPA%20DESIGN%20DE%20UNIFORME.webp",
+      "l": 1200,
+      "a": 904,
+      "nome": "Capa design de uniforme"
+     }
     },
     {
      "id": "artes-para-midias-sociais",
@@ -620,7 +632,13 @@ window.HGM_PORTFOLIO = {
          "a": 1350,
          "nome": "Onde encontrar a nina 2"
         }
-       ]
+       ],
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/CAPA%20EMPRESARIAL.webp",
+        "l": 1200,
+        "a": 904,
+        "nome": "Capa empresarial"
+       }
       },
       {
        "id": "esports",
@@ -892,9 +910,21 @@ window.HGM_PORTFOLIO = {
         }
        ]
       }
-     ]
+     ],
+     "capa": {
+      "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/CAPA%20DESIGN%20PARA%20M%C3%8DDIAS%20SOCIAIS.webp",
+      "l": 1200,
+      "a": 904,
+      "nome": "Capa design para mídias sociais"
+     }
     }
-   ]
+   ],
+   "capa": {
+    "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/CAPA%20CATEGORIA%20DESIGN.webp",
+    "l": 1000,
+    "a": 1078,
+    "nome": "Capa categoria design"
+   }
   },
   {
    "id": "audiovisual",

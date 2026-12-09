@@ -50,21 +50,25 @@
   const ir = '<span class="ir-mini" aria-hidden="true">' + I.seta + '</span>';
 
   function cartaoCategoria(a, c, i) {
+    // A capa da HGM já é uma cena inteira: sem o fundo e a margem que a camisa solta recebe.
+    const camisa = c.modo === 'camisas' && !c.capa;
     let imagem;
-    if (c.modo === 'videos') {
+    if (c.capa) {
+      imagem = '<div class="item-imagem">' + P.img(c.capa, '') + '</div>';
+    } else if (c.modo === 'videos') {
       imagem = '<div class="item-imagem item-imagem--video" aria-hidden="true">' + P.quadros(c.projetos.map((v) => v.capa)) + '</div>';
     } else if (c.modo === 'galeria' && c.imagens.length >= 3) {
       imagem = '<div class="item-imagem"><div class="mosaico-capa">' + c.imagens.slice(0, 3).map((im) => P.img(im, '')).join('') + '</div></div>';
     } else {
       const im = P.capaDaCategoria(c);
-      imagem = '<div class="item-imagem' + (c.modo === 'camisas' ? ' item-imagem--camisa' : '') + '">' + (im ? P.img(im, '') : '') + '</div>';
+      imagem = '<div class="item-imagem' + (camisa ? ' item-imagem--camisa' : '') + '">' + (im ? P.img(im, '') : '') + '</div>';
     }
-    return '<a class="item revela' + (c.modo === 'camisas' ? ' item--camisa' : '') + '" style="--atraso:' + i * 70 + 'ms" href="' + P.link(a, c) + '">' + ir +
+    return '<a class="item revela' + (camisa ? ' item--camisa' : '') + '" style="--atraso:' + i * 70 + 'ms" href="' + P.link(a, c) + '">' + ir +
       '<div class="faixa-revela">' + imagem + '</div><div class="item-texto"><strong>' + esc(c.nome) + '</strong><span>' + P.contar(c).texto + '</span></div></a>';
   }
 
   function cartaoProjeto(a, c, p, i) {
-    const im = p.imagens[0];
+    const im = p.capa || p.imagens[0];
     const rotulo = c.modo === 'apresentacao' ? (p.forma === 'paginas' ? p.imagens.length + ' páginas' : 'Apresentação') : p.imagens.length + (p.imagens.length === 1 ? ' imagem' : ' imagens');
     return '<a class="item revela' + (c.modo === 'camisas' ? ' item--camisa' : '') + (p.forma === 'paginas' ? ' item--paginas' : '') + '" style="--atraso:' + (i % 3) * 70 + 'ms" href="' + P.link(a, c, p) + '">' + ir +
       '<div class="faixa-revela"><div class="item-imagem">' + (im ? P.img(im, p.nome) : '') + '</div></div>' +

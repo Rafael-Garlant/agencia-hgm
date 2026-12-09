@@ -10,10 +10,11 @@
 
   // ---------- áreas ----------
 
-  // Capa de cada área: categoria e projeto preferidos; se sumirem, vale a primeira imagem que houver.
+  // Capa de cada área: a da pasta CAPAS do Drive; sem ela, categoria e projeto preferidos; se sumirem, a primeira imagem que houver.
   const CAPAS = { design: ['criacao-de-identidade-visual', 'havoc-esports'], fotografia: ['ensaios-para-marcas'] };
 
   function capaDaArea(a) {
+    if (a.capa) return a.capa;
     const pref = CAPAS[a.id];
     const cat = (pref && P.achar(a.categorias, pref[0])) || a.categorias[0];
     if (!cat) return null;
@@ -53,7 +54,7 @@
       (cat.projetos || []).slice(0, cat.modo === 'camisas' ? 4 : 8).forEach((p) => {
         if (!p.imagens.length) return;
         const preferida = CAPA_ARTES[p.id] && p.imagens.find((x) => CAPA_ARTES[p.id].test(x.nome));
-        pecas.push({ cat, p, imagem: preferida || p.imagens[0] });
+        pecas.push({ cat, p, imagem: p.capa || preferida || p.imagens[0] });
       });
     });
     $('[data-destaque-design]').innerHTML = pecas.map((x) =>
