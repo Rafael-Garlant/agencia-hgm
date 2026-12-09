@@ -685,7 +685,8 @@ main, .rodape { position: relative; z-index: 1; }
 @keyframes aparece { from { opacity: 0; } }
 .vis-topo, .vis-base { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--m); }
 .vis-contagem { color: var(--suave); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
-.vis-palco { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 clamp(8px, 7vw, 112px); touch-action: pan-y; }
+/* A linha e a coluna com o tamanho do palco fazem o max-height: 100% da imagem valer; numa linha auto ele era ignorado e a imagem passava da tela. */
+.vis-palco { position: relative; display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 0; padding: 0 clamp(8px, 7vw, 112px); touch-action: pan-y; }
 .vis-palco img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; animation: aparece-img 0.45s var(--mola); }
 @keyframes aparece-img { from { opacity: 0; transform: scale(0.98); } }
 .vis-botao {
