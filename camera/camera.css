@@ -150,6 +150,13 @@
   background: radial-gradient(circle closest-side at calc(var(--fx, 50%) + 25%) calc(var(--fy, 40%) + 25%), #fff 0, rgba(255, 255, 255, 0.85) 10%, rgba(255, 255, 255, 0.4) 32%, rgba(255, 255, 255, 0.1) 62%, transparent);
 }
 
+/* O clarão é maior que a cena; sem isto ele alarga a página no celular. Acima de 900 px a sobra da cena não pode ser cortada. */
+@media (max-width: 899px) {
+  .camera {
+    overflow-x: clip;
+  }
+}
+
 /* ---------- fotos reveladas ---------- */
 
 .camera-bandeja {

@@ -2,7 +2,7 @@
 // Script comum (sem import), como o globo: abre por file:// e no GitHub Pages.
 // Uso: <div data-camera></div>, camera/camera.css e <script src="camera/camera.js" defer></script>.
 // As fotos vêm de dados/portfolio.js (área fotografia). O Three.js é o do globo (globo/lib/three.min.js),
-// baixado só no computador e só perto de a câmera aparecer; no celular, no tablet e sem WebGL fica a versão leve, em SVG.
+// baixado só perto de a câmera aparecer; sem WebGL fica a versão leve, em SVG.
 (function () {
   'use strict';
 
@@ -16,6 +16,7 @@
     descricao: 'Cada foto sai da galeria de Fotografia da Agência HGM e leva à galeria da categoria dela.',
     fotografar: 'Fotografar',
     dicaMouse: 'Arraste para girar · clique na câmera para fotografar',
+    dicaToque: 'Arraste para o lado para girar · toque na câmera para fotografar',
     modo: 'Modo',
     todas: 'Todas',
     verGaleria: 'ver a galeria',
@@ -41,8 +42,8 @@
   const MAX_FOTOS = 3;
 
   const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)');
-  // O mesmo critério do globo: celular e tablet ficam com a versão leve, sem baixar o 3D.
-  const computador = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
+  // No toque a resolução é menor, para o celular aguentar.
+  const fino = matchMedia('(pointer: fine)').matches;
 
   const SETA = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
   const ICONE_CAMERA = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h3l1.5-2h6l1.5 2h3v9h-15z"/><circle cx="10" cy="11" r="3"/></svg>';
@@ -176,7 +177,7 @@
       this.raf = 0;
       el.classList.add('camera');
       this.montarDom();
-      this.leve = !computador.matches || !temWebgl();
+      this.leve = !temWebgl();
       if (this.leve) this.montarLeve();
       this.observar();
     }
@@ -220,7 +221,7 @@
         return b;
       });
 
-      this.dica = criar('p', 'objeto-dica', rodape, TEXTO.dicaMouse);
+      this.dica = criar('p', 'objeto-dica', rodape, fino ? TEXTO.dicaMouse : TEXTO.dicaToque);
       this.dica.hidden = true;
       this.anuncio = criar('p', 'camera-vh', el);
       this.anuncio.setAttribute('aria-live', 'polite');
@@ -475,7 +476,7 @@
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
-      this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      this.pixelRatio = Math.min(window.devicePixelRatio || 1, fino ? 2 : 1.5);
       renderer.setPixelRatio(this.pixelRatio);
 
       const cena = (this.cena3d = new THREE.Scene());

@@ -81,9 +81,9 @@
   opacity: 0;
 }
 
-/* ---------- logo, versão leve ---------- */
+/* ---------- caneta, versão leve ---------- */
 
-.logo-leve {
+.caneta-leve {
   position: absolute;
   inset: 0;
   display: grid;
@@ -91,24 +91,12 @@
   cursor: pointer;
 }
 
-.logo-leve svg {
+.caneta-leve svg {
   display: block;
-  width: min(62%, calc(var(--objeto-altura, 360px) * 1.05));
-  height: auto;
+  width: auto;
+  height: 94%;
+  max-width: 100%;
   overflow: visible;
-  fill: #f4f4f4;
-}
-
-.logo-leve path {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 0.9s var(--mola), opacity 0.4s ease;
-}
-
-.logo-leve--solto path {
-  transform: translate(var(--dx), var(--dy)) rotate(var(--giro));
-  transition-duration: 0.35s;
-  transition-timing-function: ease-out;
 }
 
 /* ---------- linha do tempo ---------- */
@@ -290,13 +278,5 @@
   .objeto *::before,
   .objeto *::after {
     transition-duration: 0.01ms !important;
-  }
-  /* Sem movimento, o logo só apaga os pedaços por um instante. */
-  .logo-leve path {
-    transition: opacity 0.3s ease !important;
-  }
-  .logo-leve--solto path {
-    transform: none;
-    opacity: 0.25;
   }
 }

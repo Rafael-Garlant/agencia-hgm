@@ -45,8 +45,6 @@
 
   const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)');
   const mouseFino = matchMedia('(hover: hover) and (pointer: fine)');
-  // Celular e tablet ficam só com a lista, sem baixar o 3D, para o site não pesar (pedido de 08/12).
-  const computador = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
 
   // ---------- carregamento ----------
 
@@ -475,7 +473,6 @@
     }
 
     observar() {
-      if (!computador.matches) return this.semTresD('');
       if (!temWebgl()) return this.semTresD();
       if (!('IntersectionObserver' in window)) {
         this.visivel = true;
@@ -549,7 +546,7 @@
       canvas.setAttribute('aria-hidden', 'true');
       const renderer = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }));
       renderer.setClearColor(0x000000, 0);
-      this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      this.pixelRatio = Math.min(window.devicePixelRatio || 1, mouseFino.matches ? 2 : 1.5);
       renderer.setPixelRatio(this.pixelRatio);
 
       this.cena3d = new THREE.Scene();

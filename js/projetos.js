@@ -105,8 +105,8 @@
       ).join('');
   }
 
-  // O 3D da capa de cada área: a câmera (camera/), o logo e a linha do tempo (capa-3d/).
-  const OBJETOS = { fotografia: 'data-camera', design: 'data-capa3d="logo"', audiovisual: 'data-capa3d="linha"' };
+  // O 3D da capa de cada área: a câmera (camera/), a caneta e a linha do tempo (capa-3d/).
+  const OBJETOS = { fotografia: 'data-camera', design: 'data-capa3d="caneta"', audiovisual: 'data-capa3d="linha"' };
 
   function nivelArea() {
     const total = area.categorias.reduce((s, c) => s + P.contar(c).n, 0);

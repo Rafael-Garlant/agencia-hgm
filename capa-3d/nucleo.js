@@ -1,7 +1,7 @@
 // Núcleo dos objetos 3D da capa do Design (logo.js) e do Audiovisual (linha.js), no mesmo padrão da câmera da Fotografia
 // (camera/): sem fundo, à direita do título, com os botões embaixo. Script comum (sem import): abre por file:// e no GitHub Pages.
 // Uso: <div data-capa3d="logo"></div>, capa-3d/capa-3d.css, este arquivo e depois o do objeto, que chama HGM3D.registrar.
-// O Three.js é o do globo (globo/lib/three.min.js), baixado só no computador; no celular, no tablet, com movimento reduzido
+// O Three.js é o do globo (globo/lib/three.min.js), baixado perto de o objeto aparecer; com movimento reduzido
 // e sem WebGL, cada objeto monta a versão leve dele, sem 3D.
 (function () {
   'use strict';
@@ -12,8 +12,8 @@
   })();
 
   const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)');
-  // O mesmo critério do globo e da câmera.
-  const computador = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
+  // No toque a resolução é menor, para o celular aguentar.
+  const fino = matchMedia('(pointer: fine)').matches;
   const limitar = (v, a, b) => Math.max(a, Math.min(b, v));
 
   // ---------- carregamento ----------
@@ -153,7 +153,7 @@
       this.raf = 0;
       el.classList.add('objeto', 'objeto--' + el.dataset.capa3d);
       this.montarDom();
-      if (!computador.matches || !this.mov || !temWebgl()) this.montarLeve();
+      if (!this.mov || !temWebgl()) this.montarLeve();
       else this.observar();
     }
 
@@ -253,7 +253,7 @@
       renderer.setClearColor(0x000000, 0);
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      this.pixelRatio = Math.min(window.devicePixelRatio || 1, fino ? 2 : 1.5);
       renderer.setPixelRatio(this.pixelRatio);
       this.cena3d = new THREE.Scene();
       this.cena3d.environment = ambienteDeEstudio(THREE, renderer);
