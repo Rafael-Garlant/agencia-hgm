@@ -2,17 +2,10 @@
    Fontes: Saira 5.3.1 (@fontsource-variable/saira) e Saira Stencil One 5.3.1 (@fontsource/saira-stencil-one), licença OFL, em fontes/. */
 
 @font-face {
-  font-family: 'Saira Italico';
-  src: url('../fontes/saira-italico-larguras.woff2') format('woff2');
+  font-family: 'Saira';
+  src: url('../fontes/saira-larguras.woff2') format('woff2');
   font-weight: 100 900;
   font-stretch: 50% 125%;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Saira';
-  src: url('../fontes/saira-texto.woff2') format('woff2');
-  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -39,8 +32,8 @@
   --mola: cubic-bezier(0.22, 1, 0.36, 1);
   --sai: cubic-bezier(0.55, 0, 1, 0.45);
   --fonte: 'Saira', system-ui, sans-serif;
-  --fonte-titulo: 'Saira Italico', 'Saira', system-ui, sans-serif;
-  --fonte-numero: 'Saira Stencil', 'Saira Italico', system-ui, sans-serif;
+  --fonte-titulo: 'Saira', system-ui, sans-serif;
+  --fonte-numero: 'Saira Stencil', 'Saira', system-ui, sans-serif;
   color-scheme: dark;
 }
 
@@ -86,7 +79,6 @@ button { font: inherit; color: inherit; }
 
 .titulo {
   font-family: var(--fonte-titulo);
-  font-style: italic;
   font-stretch: 68%;
   font-weight: 760;
   line-height: 0.92;
@@ -101,7 +93,7 @@ button { font: inherit; color: inherit; }
 .claro .apoio { color: var(--suave-claro); }
 .rotulo { font-size: 0.875rem; color: var(--suave); letter-spacing: 0.01em; }
 
-/* Linha de título que sobe de dentro de uma máscara; a folga (compensada na margem) é para a letra inclinada não sair cortada. */
+/* Linha de título que sobe de dentro de uma máscara; a folga (compensada na margem) é para acento e perna de letra não saírem cortados. */
 .linha { display: block; overflow: hidden; padding: 0.06em 0.16em 0.22em; margin: 0 -0.16em -0.12em; }
 .linha > span { display: block; }
 
@@ -183,7 +175,7 @@ button { font: inherit; color: inherit; }
     gap: 6px; padding: var(--topo) var(--m) 40px; background: var(--preto);
     visibility: hidden; opacity: 0; transition: opacity 0.25s, visibility 0s 0.25s;
   }
-  .menu a:not(.botao) { font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: 2.9rem; line-height: 1.15; padding: 2px 0; }
+  .menu a:not(.botao) { font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: 2.9rem; line-height: 1.15; padding: 2px 0; }
   .menu a:not(.botao)::after { display: none; }
   .menu .separador { width: 48px; height: 1px; margin: 14px 0; }
   .menu .botao { margin-top: 18px; min-height: 52px; font-size: 1rem; }
@@ -266,10 +258,20 @@ main, .rodape { position: relative; z-index: 1; }
 .abertura canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .abertura .moldura { position: relative; z-index: 1; display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; }
 @media (min-width: 900px) { .abertura .moldura { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
-.abertura-logo { perspective: 900px; max-width: 520px; }
-.abertura-logo img { width: 100%; transform-style: preserve-3d; will-change: transform; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6)); }
-.abertura h1 { font-size: clamp(3rem, 7.4vw, 7.4rem); }
-.abertura .apoio { margin: 28px 0 36px; }
+.abertura-logo { position: relative; perspective: 900px; max-width: 520px; }
+.abertura-logo img { width: 100%; transform-style: preserve-3d; will-change: transform; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6)); transition: opacity 0.7s; }
+/* Logo 3D (js/logo-3d.js): passa da imagem em cada lado, para o giro não cortar, e entra no lugar dela. */
+.abertura .abertura-logo .logo-3d { right: auto; bottom: auto; z-index: 1; opacity: 0; transition: opacity 0.7s; pointer-events: none; }
+.abertura-logo.tem-3d img { opacity: 0; }
+.abertura .abertura-logo.tem-3d .logo-3d { opacity: 1; }
+/* Arrastar gira o logo 3D, como a câmera da Fotografia; um dedo na vertical ainda rola a página. */
+.abertura-logo.tem-3d { cursor: grab; touch-action: pan-y; user-select: none; }
+.abertura-logo.arrastando { cursor: grabbing; }
+/* Duas linhas fixas; o tamanho acompanha a largura para "Criando o extraordinário" (8em) caber na coluna. */
+.abertura h1 { font-size: clamp(1.75rem, 10vw, 5.6rem); }
+.abertura h1 .linha { white-space: nowrap; }
+@media (min-width: 900px) { .abertura h1 { font-size: min(5.6vw, 5rem); } }
+.abertura .apoio { margin: 28px 0 0; }
 .js .abertura .entra { animation: entra 1.1s var(--mola) backwards; animation-delay: var(--atraso, 0ms); }
 @keyframes entra { from { opacity: 0; transform: translateY(24px); } }
 .js .abertura .entra-logo { animation: entra-logo 1.4s var(--mola) backwards; }
@@ -277,9 +279,11 @@ main, .rodape { position: relative; z-index: 1; }
 
 /* ---------- boas-vindas ---------- */
 
-.boas-vindas h2 { max-width: 13ch; }
+/* Uma linha só, centrada; o tamanho acompanha a largura para "Bem-vindo à Agência HGM" caber. */
+.boas-vindas h2 { text-align: center; font-size: min(10.5rem, calc((min(100vw, var(--largura)) - 2 * var(--m)) / 9)); }
+.boas-vindas h2 .linha { white-space: nowrap; }
 .boas-vindas .frase {
-  margin-top: clamp(32px, 5vw, 64px); max-width: 26ch; margin-left: auto;
+  margin-top: clamp(32px, 5vw, 64px); max-width: 26ch; margin-inline: auto; text-align: center;
   font-size: clamp(1.75rem, 3.6vw, 3.2rem); line-height: 1.15; font-weight: 500; letter-spacing: -0.01em;
 }
 .palavra { display: inline-block; white-space: pre; }
@@ -373,7 +377,7 @@ main, .rodape { position: relative; z-index: 1; }
 .visor:hover .visor-play { transform: scale(1.12); }
 .visor.tocando .visor-play { opacity: 0; transform: scale(0.8); }
 .visor-nome { position: relative; padding: 4px 6px; }
-.visor-nome strong { display: block; font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: 1.6rem; line-height: 1; }
+.visor-nome strong { display: block; font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: 1.6rem; line-height: 1; }
 .visor-nome span { font-size: 0.85rem; color: var(--suave); }
 .visor-ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--branco); opacity: 0.35; }
 
@@ -387,7 +391,7 @@ main, .rodape { position: relative; z-index: 1; }
 .peca-imagem img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s var(--mola); }
 .peca:hover .peca-imagem img { transform: scale(1.04); }
 .peca figcaption { display: grid; gap: 2px; padding: 14px 2px 0; }
-.peca figcaption strong { font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: 1.6rem; line-height: 1.05; }
+.peca figcaption strong { font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: 1.6rem; line-height: 1.05; }
 .peca figcaption span { color: var(--suave); font-size: 0.9rem; }
 .peca--paginas { width: calc(clamp(280px, 34vw, 520px) * 1.8) !important; }
 .peca--paginas .peca-imagem { aspect-ratio: 16 / 9; }
@@ -428,7 +432,7 @@ main, .rodape { position: relative; z-index: 1; }
 .fotos-destaque { display: grid; gap: clamp(16px, 2vw, 28px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
 .fotos-coluna { display: grid; gap: clamp(16px, 2vw, 28px); }
 .fotos-coluna > a.titulo-coluna { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--fio); text-decoration: none; }
-.titulo-coluna strong { font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.05; }
+.titulo-coluna strong { font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.05; }
 .titulo-coluna span { color: var(--suave); font-size: 0.9rem; white-space: nowrap; }
 @media (min-width: 900px) { .fotos-coluna:nth-child(2) { margin-top: 12vh; } .fotos-coluna:nth-child(3) { margin-top: 5vh; } }
 .foto { margin: 0; overflow: hidden; display: block; }
@@ -497,7 +501,7 @@ main, .rodape { position: relative; z-index: 1; }
 .item--camisa .item-imagem { background: radial-gradient(70% 65% at 50% 45%, #3a3a3a, #111); }
 .item--camisa .item-imagem img { object-fit: contain; padding: 7%; object-position: center; }
 .item-texto { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; }
-.item-texto strong { font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.05; }
+.item-texto strong { font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.05; }
 .item-texto span { color: var(--suave); font-size: 0.9rem; white-space: nowrap; }
 .item .ir-mini {
   position: absolute; right: 14px; top: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
@@ -578,7 +582,7 @@ main, .rodape { position: relative; z-index: 1; }
 .vizinho { display: block; text-decoration: none; padding: 20px 0; }
 .vizinho span { display: flex; align-items: center; gap: 8px; color: var(--suave); font-size: 0.9rem; }
 .vizinho span svg { width: 16px; height: 16px; }
-.vizinho strong { display: block; margin-top: 6px; font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; transition: transform 0.5s var(--mola); }
+.vizinho strong { display: block; margin-top: 6px; font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; transition: transform 0.5s var(--mola); }
 .vizinho:hover strong { transform: translateX(10px); }
 .vizinho--proximo { text-align: right; }
 .vizinho--proximo span { justify-content: flex-end; }
@@ -627,10 +631,10 @@ main, .rodape { position: relative; z-index: 1; }
 .membro:hover .membro-foto img { transform: scale(1.04); }
 .membro:hover .membro-foto img.cor { opacity: 1; }
 .membro-foto--iniciais { display: grid; place-items: center; background: repeating-linear-gradient(-14deg, transparent 0 22px, rgba(255, 255, 255, 0.05) 22px 23px), var(--superficie-2); }
-.membro-foto--iniciais span { font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: clamp(4.5rem, 9vw, 7rem); line-height: 1; color: var(--suave); transition: transform 1s var(--mola), color 0.6s; }
+.membro-foto--iniciais span { font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: clamp(4.5rem, 9vw, 7rem); line-height: 1; color: var(--suave); transition: transform 1s var(--mola), color 0.6s; }
 .membro:hover .membro-foto--iniciais span { transform: scale(1.04); color: var(--branco); }
 .membro figcaption { padding-top: 16px; }
-.membro strong { display: block; font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: 1.9rem; line-height: 1.05; }
+.membro strong { display: block; font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: 1.9rem; line-height: 1.05; }
 .membro .cargo { display: block; margin-top: 4px; font-weight: 600; font-size: 0.95rem; }
 .membro .funcoes { display: block; margin-top: 2px; color: var(--suave); font-size: 0.95rem; }
 
@@ -674,7 +678,7 @@ main, .rodape { position: relative; z-index: 1; }
 /* ---------- política ---------- */
 
 .texto-longo { max-width: 68ch; }
-.texto-longo h2 { font-size: 1.5rem; margin: 2.2em 0 0.6em; font-family: var(--fonte-titulo); font-style: italic; font-stretch: 68%; font-weight: 760; font-size: 2rem; line-height: 1.05; }
+.texto-longo h2 { font-size: 1.5rem; margin: 2.2em 0 0.6em; font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: 2rem; line-height: 1.05; }
 .texto-longo ul { padding-left: 1.2em; }
 .texto-longo li { margin-bottom: 0.4em; }
 .selo-provisorio { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--fio-forte); font-weight: 600; }

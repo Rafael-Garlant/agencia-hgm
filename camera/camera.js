@@ -728,14 +728,14 @@
         const g = marcaCanvas.getContext('2d');
         g.clearRect(0, 0, 512, 128);
         g.fillStyle = '#e6e6e6';
-        g.font = 'italic 760 104px "Saira Italico", "Saira", sans-serif';
+        g.font = '760 104px "Saira", sans-serif';
         g.textBaseline = 'middle';
         g.fillText('HGM', 10, 68);
         marcaTex.needsUpdate = true;
         this.sujo = true;
       };
       desenharMarca();
-      if (document.fonts && document.fonts.load) document.fonts.load('italic 760 104px "Saira Italico"').then(desenharMarca, () => {});
+      if (document.fonts && document.fonts.load) document.fonts.load('760 104px "Saira"').then(desenharMarca, () => {});
       malha(new THREE.PlaneGeometry(0.72, 0.18), new THREE.MeshBasicMaterial({ map: marcaTex, transparent: true, opacity: 0.85, depthWrite: false }), null, -0.58, 0.75, 0.532);
 
       // ---------- partes que acendem ----------

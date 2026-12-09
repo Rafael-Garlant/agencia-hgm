@@ -60,9 +60,9 @@
       if ('fontStretch' in g) g.fontStretch = 'condensed';
       const t = nome.toUpperCase();
       let tam = 84;
-      g.font = 'italic 760 ' + tam + 'px "Saira Italico", "Saira", sans-serif';
+      g.font = '760 ' + tam + 'px "Saira", sans-serif';
       const cabe = (w - 48) / g.measureText(t).width;
-      if (cabe < 1) g.font = 'italic 760 ' + Math.floor(tam * cabe) + 'px "Saira Italico", "Saira", sans-serif';
+      if (cabe < 1) g.font = '760 ' + Math.floor(tam * cabe) + 'px "Saira", sans-serif';
       g.textBaseline = 'middle';
       g.fillText(t, 24, a / 2 + 3);
     });
@@ -85,7 +85,7 @@
     preparar() {
       const d = lerVideos();
       if (!d.videos.length) throw new Error('sem vídeos');
-      const fontes = document.fonts ? Promise.all([document.fonts.load('italic 760 46px "Saira Italico"'), document.fonts.load('600 26px "Saira"')]).catch(() => null) : null;
+      const fontes = document.fonts ? Promise.all([document.fonts.load('760 46px "Saira"'), document.fonts.load('600 26px "Saira"')]).catch(() => null) : null;
       return Promise.all([fontes].concat(d.videos.map((v) => H.abrirImagem(v.mini).then((im) => (v.img = im))))).then(() => d);
     },
     montar(p, d) {

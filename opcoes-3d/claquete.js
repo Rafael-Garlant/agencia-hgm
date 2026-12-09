@@ -70,7 +70,7 @@
     if ('fontStretch' in g) g.fontStretch = 'condensed';
     g.fillStyle = '#fff';
     g.textBaseline = 'middle';
-    g.font = 'italic 760 64px "Saira Italico", "Saira", sans-serif';
+    g.font = '760 64px "Saira", sans-serif';
     g.fillText('AGÊNCIA HGM', m + 28, m + 54);
     g.textAlign = 'right';
     g.fillStyle = 'rgba(255,255,255,0.6)';
@@ -79,7 +79,7 @@
     g.textAlign = 'left';
     g.fillText(d.rotulo, m + 28, y1 + 44);
     g.fillStyle = '#fff';
-    g.font = 'italic 760 112px "Saira Italico", "Saira", sans-serif';
+    g.font = '760 112px "Saira", sans-serif';
     const linhas = quebrar(g, d.titulo, l - 2 * m - 56).slice(0, 2);
     const meio = (y1 + 70 + y2) / 2;
     linhas.forEach((t, i) => g.fillText(t, m + 28, meio + (i - (linhas.length - 1) / 2) * 108));
@@ -88,7 +88,7 @@
     g.fillText('VÍDEOS', m + 28, y2 + 40);
     g.fillText('TOMADA', l / 2 + 28, y2 + 40);
     g.fillStyle = '#fff';
-    g.font = 'italic 760 72px "Saira Italico", "Saira", sans-serif';
+    g.font = '760 72px "Saira", sans-serif';
     g.fillText(String(d.videos), m + 28, y2 + 92);
     g.fillText(String(d.tomada), l / 2 + 28, y2 + 92);
   }
@@ -98,7 +98,7 @@
     preparar() {
       const d = lerCategorias();
       if (!d.cats.length) throw new Error('sem vídeos');
-      const fontes = document.fonts ? Promise.all([document.fonts.load('italic 760 100px "Saira Italico"'), document.fonts.load('600 30px "Saira"')]).catch(() => null) : null;
+      const fontes = document.fonts ? Promise.all([document.fonts.load('760 100px "Saira"'), document.fonts.load('600 30px "Saira"')]).catch(() => null) : null;
       return Promise.resolve(fontes).then(() => d);
     },
     montar(p, dados) {

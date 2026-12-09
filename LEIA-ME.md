@@ -26,6 +26,10 @@ Em `globo\paises.js`, copie uma linha da lista e troque o código de duas letras
 `camera\camera.js` e `camera\camera.css` montam a câmera 3D no topo de `projetos.html?area=fotografia` (o `js\projetos.js` só a carrega nessa página). As fotos saem de `dados\portfolio.js`, área fotografia: foto nova na galeria entra sozinha na câmera.
 Usa o Three.js do globo (`globo\lib\three.min.js`), baixado só no computador; no celular, no tablet e sem WebGL aparece a versão leve, em SVG.
 
+## Logo 3D da abertura
+`js\logo-3d.js` troca a imagem do logo, no topo do início, por um logo 3D com espessura, que gira de leve com o mouse, pode ser arrastado (solto, volta devagar) e balança devagar. Usa o Three.js do globo, baixado depois que a página carrega, só no computador; no celular, no tablet, sem WebGL e com movimento reduzido fica a imagem.
+O contorno vem de `dados\logo-3d.js`. Se o logo mudar, troque `drive\LOGOTIPO HGM\só ícone.png` (PNG transparente) e, na raiz do site, rode `node ferramentas\gerar-logo-3d.mjs`.
+
 ## Ao ir para hgmdesign.com.br
 - Tire `<meta name="robots" content="noindex">` de todas as páginas (`index`, `projetos`, `sobre`, `contato`, `privacidade`).
 - Troque `https://rafael-garlant.github.io/agencia-hgm/` por `https://hgmdesign.com.br/` no `og:image` das mesmas páginas.

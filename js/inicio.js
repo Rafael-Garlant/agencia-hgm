@@ -105,6 +105,7 @@
     const canvas = $('canvas', secao);
     const ctx = canvas.getContext('2d');
     const logo = $('.abertura-logo img');
+    const caixaLogo = logo.parentNode;
     const movimento = window.HGM.comMovimento();
     const fino = window.HGM.mouse.matches;
     const ANGULO = -4 * Math.PI / 180;
@@ -206,8 +207,8 @@
       ctx.globalAlpha = 0.09;
       ctx.fill(longe);
       ctx.globalAlpha = 1;
-      // Logo gira de leve para o mouse.
-      if (fino && movimento && mx > -999) {
+      // Logo gira de leve para o mouse; com o logo 3D (js/logo-3d.js) quem gira é ele.
+      if (fino && movimento && mx > -999 && !caixaLogo.classList.contains('tem-3d')) {
         const px = mx / L - 0.5, py = my / A - 0.5;
         logo.style.transform = 'rotateY(' + (px * 16).toFixed(2) + 'deg) rotateX(' + (-py * 12).toFixed(2) + 'deg) translate3d(' + (px * 18).toFixed(1) + 'px,' + (py * 12).toFixed(1) + 'px,0)';
       }

@@ -55,12 +55,16 @@
     if (global && window[global]) return Promise.resolve();
     if (!promessas[arquivo]) {
       promessas[arquivo] = new Promise((ok, falha) => {
-        const s = document.createElement('script');
-        s.src = PASTA + arquivo;
-        s.async = false;
-        s.onload = ok;
-        s.onerror = () => falha(new Error('Globo HGM: não carregou ' + arquivo));
-        document.head.appendChild(s);
+        // O logo 3D da abertura pode já estar baixando o Three: espera por ele em vez de baixar de novo.
+        let s = document.querySelector('script[src$="globo/' + arquivo + '"]');
+        if (!s) {
+          s = document.createElement('script');
+          s.src = PASTA + arquivo;
+          s.async = false;
+          document.head.appendChild(s);
+        }
+        s.addEventListener('load', ok);
+        s.addEventListener('error', () => falha(new Error('Globo HGM: não carregou ' + arquivo)));
       });
     }
     return promessas[arquivo];

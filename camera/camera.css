@@ -259,7 +259,6 @@
 
 .camera-foto-categoria {
   font-family: var(--fonte-titulo, inherit);
-  font-style: italic;
   font-stretch: 68%;
   font-weight: 760;
   font-size: 1.22rem;
@@ -419,7 +418,6 @@
 
 .camera-leve-marca {
   font-family: var(--fonte-titulo, sans-serif);
-  font-style: italic;
   font-stretch: 68%;
   font-weight: 760;
   font-size: 22px;
