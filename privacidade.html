@@ -20,9 +20,27 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/icone.png" type="image/png">
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+/* Tela de carregamento, decidida antes do primeiro desenho: a completa no primeiro acesso em 24 h ou com ?intro, senão a rápida (js/carregamento.js). */
+(function (h) {
+  h.classList.add('js');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var agora = Date.now(), antes = 0;
+  try {
+    antes = +localStorage.getItem('hgm-visita') || 0;
+    localStorage.setItem('hgm-visita', agora);
+  } catch (e) {
+    // Sem armazenamento (Safari antigo em navegação privada): quem veio de outra página do site já viu a completa.
+    if (document.referrer.indexOf(location.protocol + '//' + location.host + '/') === 0) antes = agora;
+  }
+  var completa = /[?&]intro(=|&|$)/.test(location.search) || agora - antes > 864e5;
+  h.classList.add('carregando', completa ? 'carrega-completo' : 'carrega-rapido');
+})(document.documentElement);
+</script>
 </head>
 <body>
+<script src="dados/logo-3d.js"></script>
+<script src="js/carregamento.js"></script>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo">

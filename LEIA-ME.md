@@ -30,6 +30,16 @@ Usa o Three.js do globo (`globo\lib\three.min.js`), baixado só no computador; n
 `js\logo-3d.js` troca a imagem do logo, no topo do início, por um logo 3D com espessura, que gira de leve com o mouse, pode ser arrastado (solto, volta devagar) e balança devagar. Usa o Three.js do globo, baixado depois que a página carrega. No celular gira com o dedo de lado (o arrasto vertical continua rolando a página); sem WebGL e com movimento reduzido fica a imagem.
 O contorno vem de `dados\logo-3d.js`. Se o logo mudar, troque `drive\LOGOTIPO HGM\só ícone.png` (PNG transparente) e, na raiz do site, rode `node ferramentas\gerar-logo-3d.mjs`.
 
+## Tela de carregamento
+O script curto no `<head>` de cada página escolhe a versão antes do primeiro desenho; `js\carregamento.js` (no começo do `<body>`) faz o resto.
+- **Completa:** quando a pessoa não passou pelo site nas últimas 24 horas (a hora da visita fica no navegador, em `hgm-visita`). O ícone se desenha, o nome do logo Extenso aparece ao lado e a barra mostra o progresso real (página, fonte, imagens, `load`). Dura de 1,5 s a 3,5 s, e mais ~1 s de saída. Para ver quando quiser: acrescente `?intro` ao endereço (`index.html?intro`).
+- **Rápida:** nas outras aberturas, ao recarregar e na troca de página. Ícone pequeno e uma linha; no máximo ~0,7 s.
+- Clique, toque, tecla ou rolagem pulam. Com movimento reduzido, ou sem JS, não há tela. Se o JS falhar, o CSS tira a tela sozinho (4,5 s na completa, 1,4 s na rápida).
+- O ícone vem do contorno de `dados\logo-3d.js`: trocou o logo, rode o gerador do logo 3D e a tela acompanha.
+
+## Barra de rolagem
+As cores e a largura ficam no `:root` de `css\site.css`: `--rolagem-largura`, `--rolagem-largura-firefox`, `--rolagem-trilho`, `--rolagem-polegar` e `--rolagem-polegar-foco`.
+
 ## Ao ir para hgmdesign.com.br
 - Tire `<meta name="robots" content="noindex">` de todas as páginas (`index`, `projetos`, `sobre`, `contato`, `privacidade`).
 - Troque `https://rafael-garlant.github.io/agencia-hgm/` por `https://hgmdesign.com.br/` no `og:image` das mesmas páginas.

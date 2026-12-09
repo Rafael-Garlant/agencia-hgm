@@ -48,20 +48,7 @@
 
   // ---------- transição entre páginas ----------
 
-  const CHAVE_CORTINA = 'hgm-cortina';
-  const cortina = document.createElement('div');
-  cortina.className = 'cortina';
-  cortina.setAttribute('aria-hidden', 'true');
-  cortina.innerHTML = '<i></i><i></i>';
-  document.body.appendChild(cortina);
-  try {
-    if (sessionStorage.getItem(CHAVE_CORTINA) && comMovimento()) {
-      document.documentElement.classList.add('chegando');
-      setTimeout(() => document.documentElement.classList.remove('chegando'), 900);
-    }
-    sessionStorage.removeItem(CHAVE_CORTINA);
-  } catch (e) { /* sem sessionStorage: só não há cortina na chegada */ }
-
+  // A chegada é da tela de carregamento (js/carregamento.js); aqui só a saída, que fecha a mesma tela antes de trocar.
   function linkInterno(a) {
     if (!a || a.target || a.hasAttribute('download') || a.dataset.semTransicao !== undefined) return false;
     const url = new URL(a.href, location.href);
@@ -74,13 +61,12 @@
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !linkInterno(a)) return;
     if (!comMovimento()) return;
     e.preventDefault();
-    try { sessionStorage.setItem(CHAVE_CORTINA, '1'); } catch (err) { /* segue sem cortina */ }
     document.documentElement.classList.add('saindo');
     setTimeout(() => { location.href = a.href; }, 360);
   });
-  // Voltar do navegador com a página guardada na memória: tira a cortina que ficou fechada.
+  // Voltar do navegador com a página guardada na memória: abre a tela que ficou fechada.
   addEventListener('pageshow', (e) => {
-    if (e.persisted) document.documentElement.classList.remove('saindo', 'chegando');
+    if (e.persisted) document.documentElement.classList.remove('saindo', 'carregando', 'carrega-completo', 'carrega-rapido', 'carregamento-sai');
   });
 
   // ---------- revelar ao entrar na tela ----------
@@ -98,12 +84,23 @@
         });
       }, { rootMargin: '0px 0px -12% 0px' })
     : null;
+  // Com a tela de carregamento na frente, o que já está na tela só se revela quando ela sai.
+  function quandoLivre(fn) {
+    const html = document.documentElement;
+    if (!html.classList.contains('carregando')) return fn();
+    let feito = false;
+    const uma = () => { if (!feito) { feito = true; fn(); } };
+    document.addEventListener('hgm:carregado', uma, { once: true });
+    // Se o js/carregamento.js falhar, o conteúdo aparece junto com o limite do CSS.
+    setTimeout(uma, html.classList.contains('carrega-completo') ? 4600 : 1500);
+  }
   function observarRevelar(raiz) {
     prepararTitulos(raiz);
-    $$('.revela, .titulo-revela, .faixa-revela', raiz).forEach((el) => {
+    const els = $$('.revela, .titulo-revela, .faixa-revela', raiz);
+    quandoLivre(() => els.forEach((el) => {
       if (revelador && comMovimento()) revelador.observe(el);
       else el.classList.add('visivel');
-    });
+    }));
   }
 
   // ---------- frase que acende palavra por palavra com a rolagem ----------

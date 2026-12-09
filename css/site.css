@@ -34,6 +34,11 @@
   --fonte: 'Saira', system-ui, sans-serif;
   --fonte-titulo: 'Saira', system-ui, sans-serif;
   --fonte-numero: 'Saira Stencil', 'Saira', system-ui, sans-serif;
+  --rolagem-largura: 10px;          /* Chrome, Edge, Safari, Opera e Samsung Internet */
+  --rolagem-largura-firefox: thin;  /* o Firefox só aceita auto, thin ou none */
+  --rolagem-trilho: var(--preto);
+  --rolagem-polegar: #3d3d3d;
+  --rolagem-polegar-foco: #8c8c8c;  /* com o mouse em cima ou arrastando */
   color-scheme: dark;
 }
 
@@ -58,6 +63,16 @@ figure, blockquote { margin: 0; }
 h1, h2, h3, h4 { margin: 0; font-weight: 700; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--branco); color: var(--preto); }
+
+/* Barra de rolagem: os tokens ficam no :root. O Chrome e o Edge 121+ ignoram o ::-webkit-scrollbar quando há
+   scrollbar-color, por isso as propriedades padrão só entram onde o ::-webkit-scrollbar não existe (Firefox). */
+::-webkit-scrollbar { width: var(--rolagem-largura); height: var(--rolagem-largura); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--rolagem-trilho); }
+::-webkit-scrollbar-thumb { background: var(--rolagem-polegar); border: 2px solid var(--rolagem-trilho); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--rolagem-polegar-foco); }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--rolagem-polegar) var(--rolagem-trilho); scrollbar-width: var(--rolagem-largura-firefox); }
+}
 
 :focus-visible { outline: 2px solid var(--branco); outline-offset: 4px; border-radius: 2px; }
 .claro :focus-visible { outline-color: var(--preto); }
@@ -209,20 +224,83 @@ button { font: inherit; color: inherit; }
 .brilho.ativo { opacity: 1; }
 main, .rodape { position: relative; z-index: 1; }
 
-/* Transição entre páginas: duas faixas oblíquas, como as do logo, cobrem a tela e saem. */
-.cortina { position: fixed; inset: 0; z-index: 95; pointer-events: none; overflow: hidden; }
-.cortina i {
-  position: absolute; left: -20%; width: 140%; height: 52%; background: var(--branco);
-  transform: translateX(-110%) skewX(var(--inclinacao));
+/* ---------- tela de carregamento (js/carregamento.js) ---------- */
+
+/* O script do <head> põe no <html> a versão (carrega-completo ou carrega-rapido) e carregando, que cobre a página desde o
+   primeiro desenho. Se o JS quebrar, carregamento-limite tira a tela sozinho; sem JS, nada disso existe. */
+.carregando body::before { content: ''; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 79; background: var(--preto); }
+.carregando.carrega-completo body::before, .carrega-completo .carregamento { animation: carregamento-limite 0.3s 4.5s forwards; }
+.carregando.carrega-rapido body::before, .carrega-rapido .carregamento { animation: carregamento-limite 0.3s 1.4s forwards; }
+@keyframes carregamento-limite { to { opacity: 0; visibility: hidden; } }
+
+/* Duas faixas oblíquas, como as do logo, cobrem a tela; o fio claro na borda marca a passagem. */
+.carregamento { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 80; overflow: hidden; pointer-events: none; }
+.carrega-completo .carregamento, .carrega-rapido .carregamento, .saindo .carregamento { pointer-events: auto; }
+.carregamento-sai .carregamento { pointer-events: none; }
+.carregamento-faixa {
+  position: absolute; left: -20%; width: 140%; height: 52%; background: var(--preto);
+  transform: translateX(-100%) skewX(var(--inclinacao));
 }
-.cortina i:first-child { top: -2%; }
-.cortina i:last-child { bottom: -2%; background: #1c1c1c; }
-.saindo .cortina { pointer-events: auto; }
-.saindo .cortina i { transform: translateX(0) skewX(var(--inclinacao)); transition: transform 0.32s var(--sai); }
-.saindo .cortina i:last-child { transition-delay: 40ms; }
-.chegando .cortina i { animation: cortina-sai 0.6s var(--mola) backwards; transform: translateX(110%) skewX(var(--inclinacao)); }
-.chegando .cortina i:last-child { animation-delay: 50ms; }
-@keyframes cortina-sai { from { transform: translateX(0) skewX(var(--inclinacao)); } }
+/* O fio fica numa camada própria: com borda, a faixa deixa de ser cor lisa e o navegador demora a pintá-la, deixando buracos. */
+.carregamento-faixa::before, .carregamento-faixa::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: rgba(255, 255, 255, 0.5); will-change: transform; }
+.carregamento-faixa::after { left: auto; right: 0; }
+.carregamento-faixa:first-child { top: -2%; }
+.carregamento-faixa + .carregamento-faixa { bottom: -2%; }
+.carrega-completo .carregamento-faixa, .carrega-rapido .carregamento-faixa { transform: skewX(var(--inclinacao)); }
+.carregamento-sai .carregamento-faixa { transform: translateX(100%) skewX(var(--inclinacao)); transition: transform 0.8s var(--mola) 0.16s; }
+.carregamento-sai .carregamento-faixa + .carregamento-faixa { transition-delay: 0.23s; }
+
+.carregamento-centro { position: absolute; left: 50%; top: 50%; width: 46px; opacity: 0; transform: translate(-50%, -50%); }
+.carrega-completo .carregamento-centro, .carrega-rapido .carregamento-centro { opacity: 1; }
+.carregamento-sai .carregamento-centro { opacity: 0; transform: translate(-50%, calc(-50% - 12px)); transition: opacity 0.2s ease-out, transform 0.3s ease-out; }
+.carregamento-icone { width: 100%; height: auto; fill: var(--branco); overflow: visible; }
+.carregamento-barra { display: block; height: 1px; margin-top: 14px; background: var(--fio); overflow: hidden; }
+.carregamento-barra i { display: block; height: 100%; background: var(--branco); transform: scaleX(0); transform-origin: left; }
+.carrega-rapido .carregamento-barra i { transform: scaleX(0.35); }
+.carregamento-sai .carregamento-barra i { transform: none; transition: transform 0.18s var(--sai); }
+.carregamento-nome, .carregamento-numero { display: none; }
+
+/* Completa: o ícone se contorna e se preenche, peça por peça, e o nome do logo Extenso aparece ao lado, no mesmo desenho. */
+.carrega-completo .carregamento-centro { width: min(640px, 76vw); }
+.carrega-completo .carregamento-peca { display: flex; align-items: flex-start; }
+.carrega-completo .carregamento-icone { flex: none; width: 25.43%; }
+.carrega-completo .carregamento-icone path {
+  fill-opacity: 0; stroke: var(--branco); stroke-width: 3.5; stroke-linejoin: round;
+  stroke-dasharray: var(--c); stroke-dashoffset: var(--c);
+  animation: carregamento-traco 0.9s cubic-bezier(0.33, 0, 0.2, 1) forwards, carregamento-preenche 0.5s ease-out forwards;
+}
+/* Só o fim nas animações: o começo vem do --c de cada peça, que o js/carregamento.js mede. */
+@keyframes carregamento-traco { to { stroke-dashoffset: 0; } }
+@keyframes carregamento-preenche { to { fill-opacity: 1; stroke-opacity: 0; } }
+/* Recorte do Extenso só com o nome e a frase; as frações são as medidas do arquivo (1793 x 342, o nome começa em x 515). */
+.carrega-completo .carregamento-nome { display: block; position: relative; overflow: hidden; flex: none; width: 71.27%; height: 0; padding-bottom: 13.16%; margin: 1.9% 0 0 3.29%; }
+/* A imagem só aparece quando a faixa começa a sair: parada atrás dela, a borda do recorte vazava um fio claro. */
+.carregamento-nome img { position: absolute; left: -40.3%; top: -14.41%; width: 140.3%; max-width: none; opacity: 0; }
+.carregamento-nome::after {
+  content: ''; position: absolute; top: -20%; bottom: -20%; left: -20%; right: -20%; background: var(--preto);
+  transform: skewX(var(--inclinacao)); transition: transform 1s var(--mola);
+}
+.nome-visivel .carregamento-nome::after { transform: translateX(110%) skewX(var(--inclinacao)); }
+.nome-visivel .carregamento-nome img { opacity: 1; }
+.carrega-completo .carregamento-barra { margin-top: clamp(28px, 4vw, 48px); }
+.carrega-completo .carregamento-barra i { transition: transform 0.1s linear; }
+.carrega-completo .carregamento-numero { display: block; margin-top: 10px; text-align: right; font-size: 0.8125rem; line-height: 1; color: var(--suave); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+@media (max-width: 600px) {
+  .carrega-completo .carregamento-centro { width: min(78vw, 340px); }
+  .carrega-completo .carregamento-peca { flex-direction: column; align-items: center; }
+  .carrega-completo .carregamento-icone { width: 46%; }
+  .carrega-completo .carregamento-nome { width: 100%; padding-bottom: 18.47%; margin: 10% 0 0; }
+}
+.carrega-rapido.carregamento-sai .carregamento-faixa { transition-duration: 0.42s; transition-delay: 0s; }
+.carrega-rapido.carregamento-sai .carregamento-faixa + .carregamento-faixa { transition-delay: 40ms; }
+.carrega-rapido.carregamento-sai .carregamento-centro { transform: translate(-50%, -50%); transition-duration: 0.18s; }
+
+/* Saída da página ao clicar num link (js/site.js): as faixas fecham e o ícone pequeno aparece, como na chegada. */
+/* Fecha em 0,33 s, antes da troca (360 ms em js/site.js). */
+.saindo .carregamento-faixa { transform: skewX(var(--inclinacao)); transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1); }
+.saindo .carregamento-faixa + .carregamento-faixa { transition-delay: 30ms; }
+.saindo .carregamento-centro { opacity: 1; transform: translate(-50%, -50%); transition: opacity 0.12s 0.24s; }
+.saindo .carregamento-barra i { transform: scaleX(0.35); transition: transform 0.3s var(--mola) 0.24s; }
 
 /* ---------- revelar com a rolagem (só com JS e com movimento) ---------- */
 
@@ -278,6 +356,8 @@ main, .rodape { position: relative; z-index: 1; }
 @keyframes entra { from { opacity: 0; transform: translateY(24px); } }
 .js .abertura .entra-logo { animation: entra-logo 1.4s var(--mola) backwards; }
 @keyframes entra-logo { from { opacity: 0; transform: translateX(-40px) skewX(-10deg); } }
+/* Com a tela de carregamento na frente, a abertura só anima quando ela sai (js/carregamento.js tira o carregando). */
+.js.carregando .abertura .entra, .js.carregando .abertura .entra-logo { animation-name: none; }
 
 /* ---------- boas-vindas ---------- */
 
@@ -405,7 +485,12 @@ main, .rodape { position: relative; z-index: 1; }
   .js .horizontal.ligada .horizontal-cabeca { margin-bottom: 32px; }
 }
 /* Sem a galeria presa (celular, toque ou animação desligada), a fileira corre com o dedo, o trackpad ou o Tab. */
-.horizontal:not(.ligada) .horizontal-trilho { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--m); scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.35) transparent; padding-bottom: 14px; }
+.horizontal:not(.ligada) .horizontal-trilho { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--m); padding-bottom: 14px; }
+.horizontal-trilho::-webkit-scrollbar-track, .horizontal-trilho::-webkit-scrollbar-corner { background: transparent; }
+.horizontal-trilho::-webkit-scrollbar-thumb { border-color: var(--preto); }
+@supports not selector(::-webkit-scrollbar) {
+  .horizontal:not(.ligada) .horizontal-trilho { scrollbar-color: var(--rolagem-polegar) transparent; }
+}
 @media (hover: none) { .horizontal:not(.ligada) .horizontal-trilho { scrollbar-width: none; } .horizontal:not(.ligada) .horizontal-trilho::-webkit-scrollbar { display: none; } }
 .horizontal:not(.ligada) .peca { scroll-snap-align: start; }
 .horizontal:not(.ligada) { padding: clamp(88px, 12vw, 180px) 0 0; }
@@ -710,5 +795,5 @@ main, .rodape { position: relative; z-index: 1; }
   .js .revela, .js .titulo-revela .linha > span { opacity: 1; transform: none; }
   .js .faixa-revela::after { display: none; }
   .js .frase-rolagem .palavra { opacity: 1; }
-  .brilho, .cortina { display: none; }
+  .brilho, .carregamento, .carregando body::before { display: none; }
 }

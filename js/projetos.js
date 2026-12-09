@@ -206,8 +206,13 @@
     css.rel = 'stylesheet';
     css.href = 'camera/camera.css';
     document.head.appendChild(css);
-    const js = document.createElement('script');
-    js.src = 'camera/camera.js';
-    document.body.appendChild(js);
+    const baixar = () => {
+      const js = document.createElement('script');
+      js.src = 'camera/camera.js';
+      document.body.appendChild(js);
+    };
+    // Montar a câmera trava o desenho da tela de carregamento (js/carregamento.js): com ela na frente, espera ela sair.
+    if (document.documentElement.classList.contains('carregando')) document.addEventListener('hgm:carregado', baixar, { once: true });
+    else baixar();
   }
 })();

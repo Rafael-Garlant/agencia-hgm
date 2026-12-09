@@ -220,6 +220,11 @@
   }
 
   const depois = () => (window.requestIdleCallback ? requestIdleCallback(iniciar, { timeout: 2000 }) : setTimeout(iniciar, 200));
-  if (document.readyState === 'complete') depois();
-  else addEventListener('load', depois, { once: true });
+  // Montar o 3D trava o desenho da tela de carregamento (js/carregamento.js): com ela na frente, espera ela sair.
+  function aposCarregamento() {
+    if (!document.documentElement.classList.contains('carregando')) return depois();
+    document.addEventListener('hgm:carregado', depois, { once: true });
+  }
+  if (document.readyState === 'complete') aposCarregamento();
+  else addEventListener('load', aposCarregamento, { once: true });
 })();
