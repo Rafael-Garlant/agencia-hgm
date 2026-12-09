@@ -651,8 +651,8 @@ main, .rodape { position: relative; z-index: 1; }
 }
 .campo textarea { min-height: 160px; resize: vertical; }
 .campo input:hover, .campo textarea:hover { border-color: rgba(255, 255, 255, 0.6); }
-.campo input:focus, .campo textarea:focus { outline: none; border-color: var(--branco); background: var(--superficie-2); }
-.campo input:focus-visible, .campo textarea:focus-visible { outline: 2px solid var(--branco); outline-offset: 2px; }
+/* Foco numa borda só: a própria borda fica branca e mais grossa por dentro, sem contorno afastado. */
+.campo input:focus, .campo textarea:focus { outline: none; border-color: var(--branco); box-shadow: inset 0 0 0 1px var(--branco); background: var(--superficie-2); }
 .campo [aria-invalid='true'] { border-color: #ff8a8a; }
 .erro-campo { min-height: 0; margin: 0; color: #ff9d9d; font-size: 0.9rem; }
 .erro-campo:empty { display: none; }

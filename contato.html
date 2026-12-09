@@ -74,8 +74,9 @@
           <p class="erro-campo" id="erro-celular"></p>
         </div>
         <div class="campo">
-          <label for="empresa">Nome da empresa</label>
-          <input id="empresa" name="empresa" type="text" autocomplete="organization">
+          <label for="empresa">Nome da empresa <span class="obrigatorio">*</span></label>
+          <input id="empresa" name="empresa" type="text" autocomplete="organization" required aria-describedby="erro-empresa">
+          <p class="erro-campo" id="erro-empresa"></p>
         </div>
         <div class="campo">
           <label for="mensagem">Mensagem <span class="obrigatorio">*</span></label>

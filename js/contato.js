@@ -22,6 +22,7 @@
       const d = v.replace(/\D/g, '');
       return d.length >= 10 && d.length <= 13 ? '' : 'Escreva o celular com DDD, como (11) 91234-5678.';
     },
+    empresa: (v) => (v.length >= 2 ? '' : 'Escreva o nome da empresa.'),
     mensagem: (v) => (v.length >= 3 ? '' : 'Escreva a sua mensagem.'),
   };
   const valor = (n) => form.elements[n].value.trim();
@@ -83,7 +84,7 @@
         'Último nome': valor('ultimo_nome'),
         Email: valor('email'),
         Celular: valor('celular'),
-        'Nome da empresa': valor('empresa') || '(não informado)',
+        'Nome da empresa': valor('empresa'),
         Mensagem: valor('mensagem'),
       }),
     })
