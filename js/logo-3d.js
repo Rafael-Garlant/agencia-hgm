@@ -1,15 +1,16 @@
 /* Agência HGM: logo em 3D na abertura do início. Uma peça com espessura, que gira de leve com o mouse e balança devagar;
    arrastada, gira como a câmera da Fotografia (camera/camera.js) e, solta, volta devagar ao descanso.
-   Só no computador, com WebGL e sem movimento reduzido; senão fica a imagem. O Three.js (o do globo) e o contorno
+   Com WebGL e sem movimento reduzido; senão fica a imagem. No celular gira com o dedo de lado: o arrasto vertical
+   continua rolando a página (touch-action: pan-y no CSS). O Three.js (o do globo) e o contorno
    (dados/logo-3d.js, de ferramentas/gerar-logo-3d.mjs) só baixam depois do load, e o 3D entra no lugar da imagem. */
 (function () {
   'use strict';
 
   const caixa = document.querySelector('.abertura-logo');
   const img = caixa && caixa.querySelector('img');
-  const computador = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
   const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!img || !computador.matches || reduzido.matches || !temWebgl()) return;
+  const fino = matchMedia('(pointer: fine)').matches;
+  if (!img || reduzido.matches || !temWebgl()) return;
 
   const PASTA = (function () {
     const src = document.currentScript && document.currentScript.src;
@@ -105,7 +106,7 @@
       if (!L || !A) return;
       const lc = L + 2 * m, ac = A + 2 * m;
       Object.assign(canvas.style, { left: img.offsetLeft - m + 'px', top: img.offsetTop - m + 'px', width: lc + 'px', height: ac + 'px' });
-      renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+      renderer.setPixelRatio(Math.min(fino ? 2 : 1.5, devicePixelRatio || 1));
       renderer.setSize(lc, ac, false);
       camera.aspect = lc / ac;
       // A câmera fica à distância em que a frente do logo, parada de frente, cobre a imagem pixel a pixel.
