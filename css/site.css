@@ -295,19 +295,15 @@ main, .rodape { position: relative; z-index: 1; }
 /* ---------- números e globo ---------- */
 
 .numeros-grade { display: grid; gap: clamp(40px, 5vw, 64px); }
-@media (min-width: 1000px) { .numeros-grade { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; } }
+@media (min-width: 1000px) { .numeros-grade { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); align-items: center; } }
 .numeros { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.numero { display: grid; gap: 6px; padding: 24px 0; border-top: 1px solid rgba(0, 0, 0, 0.16); }
-.numero:last-child { border-bottom: 1px solid rgba(0, 0, 0, 0.16); }
+.numero { display: grid; gap: 6px; padding: 24px 0; border-top: 1px solid var(--fio); }
+.numero:last-child { border-bottom: 1px solid var(--fio); }
 .numero b { font-family: var(--fonte-numero); font-weight: 400; font-size: clamp(3.2rem, 6.4vw, 5.6rem); line-height: 0.9; letter-spacing: -0.01em; min-width: 3.2ch; font-variant-numeric: tabular-nums; }
-.numero span { font-size: 1.05rem; color: var(--suave-claro); max-width: 18ch; }
+.numero span { font-size: 1.05rem; color: var(--suave); max-width: 18ch; }
 .paises { position: relative; display: flex; flex-direction: column; gap: 8px; }
-.paises-cabeca { display: flex; align-items: baseline; gap: 18px; }
-.paises-cabeca b { font-family: var(--fonte-numero); font-weight: 400; font-size: clamp(3.2rem, 6.4vw, 5.6rem); line-height: 0.9; }
-.paises-cabeca span { color: var(--suave-claro); max-width: 22ch; }
-.paises .globo { --globo-fio: rgba(0, 0, 0, 0.14); }
 .paises .globo-titulo { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (min-width: 768px) { .paises [data-globo] { height: min(640px, 78vh); } }
+@media (min-width: 768px) { .paises [data-globo] { height: min(900px, 92vh); } }
 
 /* ---------- áreas ---------- */
 
