@@ -102,6 +102,90 @@
   // ---------- utilidades ----------
 
   const limitar = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // Trabalho em fatias: tarefa de mais de 50 ms trava o toque no celular. A montagem da cena devolve a vez ao navegador
+  // a cada ~8 ms (await fatiar()). O mesmo bloco está em capa-3d/nucleo.js, globo/globo.js e js/logo-3d.js.
+  const canal = new MessageChannel();
+  const fila = [];
+  let fatiaDesde = 0;
+  canal.port1.onmessage = () => {
+    fatiaDesde = performance.now();
+    fila.shift()();
+  };
+  function fatiar() {
+    if (performance.now() - fatiaDesde < 8) return Promise.resolve();
+    return new Promise((ok) => {
+      fila.push(ok);
+      canal.port2.postMessage(0);
+    });
+  }
+
+  const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+  // O Three.js (r149) espera cada shader terminar de compilar antes de criar o seguinte, e na primeira visita cada um deixa
+  // a thread parada por centenas de ms. Aqui o compile() só dispara todos (a placa compila em paralelo), a espera é em
+  // pausas curtas e só depois o Three.js lê os resultados: sem os uniformes na hora, ele guarda a lista vazia, que se refaz abaixo.
+  async function compilar(renderer, cena, camera) {
+    const gl = renderer.getContext();
+    const paralelo = gl.getExtension('KHR_parallel_shader_compile');
+    if (!paralelo || !renderer.properties || !renderer.info.programs) return;
+    const proto = Object.getPrototypeOf(gl);
+    const checar = renderer.debug.checkShaderErrors;
+    const antes = new Set(renderer.info.programs);
+    renderer.debug.checkShaderErrors = false;
+    gl.getProgramParameter = (p, n) => (n === gl.ACTIVE_UNIFORMS ? 0 : proto.getProgramParameter.call(gl, p, n));
+    try {
+      renderer.compile(cena, camera);
+    } finally {
+      delete gl.getProgramParameter;
+      renderer.debug.checkShaderErrors = checar;
+    }
+    const novos = renderer.info.programs.filter((p) => !antes.has(p));
+    const prontos = () => novos.every((p) => gl.getProgramParameter(p.program, paralelo.COMPLETION_STATUS_KHR));
+    for (let i = 0; i < 2000 && !prontos(); i++) await esperar(4);
+    novos.forEach((p) => {
+      if (!gl.getProgramParameter(p.program, gl.LINK_STATUS)) console.error('THREE.WebGLProgram: ' + gl.getProgramInfoLog(p.program));
+      const u = p.getUniforms();
+      const lido = new u.constructor(gl, p.program);
+      u.seq = lido.seq;
+      u.map = lido.map;
+    });
+    cena.traverse((o) => [].concat(o.material || []).forEach((m) => renderer.properties.remove(m)));
+  }
+
+  // Deixa a cena pronta antes do primeiro quadro, um material por vez: cada desenho de teste compila o shader e sobe a geometria
+  // e as texturas só do que acabou de aparecer, com a vez devolvida ao navegador entre eles. O canvas ainda está invisível.
+  async function aquecer(renderer, cena, camera) {
+    await compilar(renderer, cena, camera);
+    const antes = new Map();
+    const grupos = new Map();
+    cena.traverse((o) => {
+      if (!o.isMesh && !o.isPoints && !o.isLine) return;
+      antes.set(o, { material: o.material, visible: o.visible, frustumCulled: o.frustumCulled });
+      if (o.visible) [].concat(o.material).forEach((m) => grupos.set(m, (grupos.get(m) || []).concat(o)));
+      o.visible = false;
+      o.frustumCulled = false; // a câmera ainda não está no lugar: sem isto, o que ficou fora do quadro não compilaria
+    });
+    for (const [material, objetos] of grupos) {
+      objetos.forEach((o) => {
+        o.material = material;
+        o.visible = true;
+      });
+      renderer.render(cena, camera);
+      objetos.forEach((o) => (o.visible = false));
+      await fatiar();
+    }
+    antes.forEach((e, o) => Object.assign(o, e));
+  }
+
+  // Espera a página terminar de abrir e o navegador ficar livre, para o 3D não disputar o primeiro desenho.
+  function quandoLivre() {
+    return new Promise((ok) => {
+      const livre = () => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1500 }) : setTimeout(ok, 200));
+      if (document.readyState === 'complete') livre();
+      else addEventListener('load', livre, { once: true });
+    });
+  }
   const sai = (t) => 1 - Math.pow(1 - t, 3);
   const entraSai = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const envolver = (a) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI;
@@ -285,17 +369,17 @@
     iniciar() {
       if (this.iniciado) return;
       this.iniciado = true;
-      carregarThree()
-        .then(() => {
-          try {
-            this.montarTresD();
-          } catch (e) {
-            console.warn('Câmera HGM: ' + e.message);
-            this.semTresD();
-            return;
-          }
-          this.ajustarLaco();
-        })
+      quandoLivre()
+        .then(carregarThree)
+        .then(() =>
+          this.montarTresD().then(
+            () => this.ajustarLaco(),
+            (e) => {
+              console.warn('Câmera HGM: ' + e.message);
+              this.semTresD();
+            }
+          )
+        )
         .catch((e) => {
           console.warn(e.message);
           this.semTresD();
@@ -327,7 +411,7 @@
       const f = (this.seguinte = this.sortear());
       const pre = new Image();
       pre.decoding = 'async';
-      pre.src = f.im.src;
+      pre.src = f.im.m || f.im.src;
     }
 
     definirModo(m) {
@@ -438,7 +522,7 @@
       img.width = foto.im.l;
       img.height = foto.im.a;
       img.decoding = 'async';
-      img.src = foto.im.src;
+      img.src = foto.im.m || foto.im.src; // a foto revelada é pequena; 800 px basta
       const legenda = criar('span', 'camera-foto-legenda', a);
       criar('span', 'camera-foto-categoria', legenda, foto.cat.nome);
       criar('span', 'camera-vh', legenda, ', foto ' + (foto.i + 1) + ' de ' + n + ', ' + TEXTO.verGaleria);
@@ -466,7 +550,7 @@
 
     // ---------- cena 3D ----------
 
-    montarTresD() {
+    async montarTresD() {
       const THREE = window.THREE;
       this.THREE = THREE;
       const canvas = criar('canvas', 'camera-canvas', this.palco);
@@ -480,7 +564,9 @@
       renderer.setPixelRatio(this.pixelRatio);
 
       const cena = (this.cena3d = new THREE.Scene());
-      cena.environment = this.ambienteDeEstudio();
+      await fatiar();
+      cena.environment = await this.ambienteDeEstudio();
+      await fatiar();
       this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
 
       const chave = new THREE.DirectionalLight(0xffffff, 1.3);
@@ -496,8 +582,9 @@
       this.mira.add(this.giro);
       cena.add(this.raiz);
 
-      this.modelo = this.montarModelo();
+      this.modelo = await this.montarModelo();
       this.giro.add(this.modelo);
+      await aquecer(renderer, cena, this.camera);
 
       this.raycaster = new THREE.Raycaster();
       this.vTemp = new THREE.Vector3();
@@ -509,7 +596,7 @@
     }
 
     // Luz de estúdio refletida nos metais e no vidro: caixas de luz numa sala escura, gerada uma vez.
-    ambienteDeEstudio() {
+    async ambienteDeEstudio() {
       const THREE = this.THREE;
       const sala = new THREE.Scene();
       const geos = [], mats = [];
@@ -530,7 +617,15 @@
       caixa(1.6, 9, -8, 1, -4, 2.5); // recorte à esquerda
       caixa(12, 2.5, 0, -7, 3, 0.7); // rebatedor de baixo
       caixa(3, 3, 6, 4, 7, 2); // preenchimento
-      const pmrem = new THREE.PMREMGenerator(this.renderer);
+      // O PMREM desenha a sala sem tom nem sRGB: compila assim antes, para o desenho dele achar os shaders prontos.
+      const renderer = this.renderer;
+      const { toneMapping, outputEncoding } = renderer;
+      renderer.toneMapping = THREE.NoToneMapping;
+      renderer.outputEncoding = THREE.LinearEncoding;
+      await compilar(renderer, sala, new THREE.PerspectiveCamera());
+      renderer.toneMapping = toneMapping;
+      renderer.outputEncoding = outputEncoding;
+      const pmrem = new THREE.PMREMGenerator(renderer);
       const alvo = pmrem.fromScene(sala, 0.03);
       pmrem.dispose();
       geos.forEach((g) => g.dispose());
@@ -538,7 +633,7 @@
       return alvo.texture;
     }
 
-    texturas() {
+    async texturas() {
       const THREE = this.THREE;
       const tex = (canvas, rx, ry, cor) => {
         const t = new THREE.CanvasTexture(canvas);
@@ -565,6 +660,7 @@
           }
         }
       });
+      await fatiar();
       const escovado = tela(512, 128, (g, l, a) => {
         g.fillStyle = '#c8c8c8';
         g.fillRect(0, 0, l, a);
@@ -575,6 +671,7 @@
           g.fillRect(x - l, y, c, 1);
         }
       });
+      await fatiar();
       const serrilhado = tela(512, 4, (g, l, a) => {
         for (let x = 0; x < l; x++) {
           const v = Math.round(128 + 127 * Math.sin((x / l) * Math.PI * 2 * 90));
@@ -582,6 +679,7 @@
           g.fillRect(x, 0, 1, a);
         }
       });
+      await fatiar();
       const fresnel = tela(128, 64, (g, l, a) => {
         const gr = g.createLinearGradient(0, 0, 0, a);
         gr.addColorStop(0, '#f2f2f2');
@@ -591,6 +689,7 @@
         g.fillStyle = 'rgba(0,0,0,0.16)';
         for (let x = 3; x < l; x += 7) g.fillRect(x, 0, 2, a);
       });
+      await fatiar();
       const mostrador = tela(256, 256, (g, l) => {
         const c = l / 2;
         g.fillStyle = '#b9bcc0';
@@ -613,6 +712,7 @@
         g.arc(c, c - 98, 9, 0, 7);
         g.fill();
       });
+      await fatiar();
       const escala = tela(1024, 32, (g, l, a) => {
         g.fillStyle = '#c3c6ca';
         g.fillRect(0, 0, l, a);
@@ -631,9 +731,9 @@
       };
     }
 
-    montarModelo() {
+    async montarModelo() {
       const THREE = this.THREE;
-      const T = (this.tex = this.texturas());
+      const T = (this.tex = await this.texturas());
       const M = {
         // Couro sem relevo: o grão vem da cor e do brilho, que não cintilam de longe como o relevo.
         couro: new THREE.MeshStandardMaterial({ color: 0x2a2a2a, map: T.couroCor, roughness: 1, roughnessMap: T.couro, metalness: 0 }),
@@ -694,16 +794,19 @@
       malha(bloco(3.46, 0.58, 1.06, 0.32, 0, 0.05), M.grafite, null, 0, 0.74);
       malha(bloco(3.46, 0.16, 1.06, 0, 0.32, 0.04), M.grafite, null, 0, -0.95);
       malha(bloco(0.58, 1.28, 0.3, 0.22, 0.22, 0.1), M.couro, null, -1.27, -0.22, 0.58);
+      await fatiar();
       // Sapata do flash externo e a fenda por onde sai a foto.
       malha(bloco(0.56, 0.07, 0.46, 0.02, 0.02, 0.015), M.grafite, null, 0.62, 1.06, -0.05);
       malha(bloco(1.0, 0.025, 0.08, 0.01, 0.01, 0.008), M.preto, null, 0.25, 1.035, 0.32);
 
+      await fatiar();
       // Tela de trás e botões.
       malha(bloco(2.06, 1.36, 0.05, 0.08, 0.08, 0.015), M.preto, null, -0.2, -0.1, -0.52);
       malha(new THREE.PlaneGeometry(1.9, 1.2), M.tela, null, -0.2, -0.1, -0.547).rotation.y = Math.PI;
       [-0.05, -0.35, -0.65].forEach((y) => malha(cilindro(0.075, 0.075, 0.05, 24), M.preto, null, 1.25, y, -0.53));
       malha(cilindro(0.15, 0.15, 0.06, 32), M.prataSerrilhada, null, 1.25, 0.28, -0.53);
 
+      await fatiar();
       // Marca gravada na placa de cima, na letra do site.
       const marcaCanvas = tela(512, 128, () => {});
       const marcaTex = new THREE.CanvasTexture(marcaCanvas);
@@ -722,6 +825,7 @@
       if (document.fonts && document.fonts.load) document.fonts.load('760 104px "Saira"').then(desenharMarca, () => {});
       malha(new THREE.PlaneGeometry(0.72, 0.18), new THREE.MeshBasicMaterial({ map: marcaTex, transparent: true, opacity: 0.85, depthWrite: false }), null, -0.58, 0.75, 0.532);
 
+      await fatiar();
       // ---------- partes que acendem ----------
       this.partes = [];
       this.alvos = [];
@@ -739,6 +843,7 @@
         return p;
       };
 
+      await fatiar();
       // Lente: base fixa e o tubo que avança com a rolagem.
       const lente = new THREE.Group();
       lente.position.set(0.25, -0.22, 0.5);
@@ -764,6 +869,7 @@
       malha(capa(1.0, 0.47), M.vidro, tubo, 0, 0, 0.5);
       parte('lente', lente, new THREE.Vector3(0.45, 0.45, 1.05));
 
+      await fatiar();
       // Flash e visor, na frente da placa de cima; o visor tem a ocular atrás.
       const flash = new THREE.Group();
       flash.position.set(0.66, 0.76, 0.53);
@@ -785,6 +891,7 @@
       malha(bloco(0.5, 0.36, 0.14, 0.12, 0.12, 0.04), M.borracha, visor, 0, 0, -0.58);
       parte('visor', visor, new THREE.Vector3(0.12, 0.1, 0.56));
 
+      await fatiar();
       // Obturador sobre a empunhadura, com colar serrilhado.
       const obturador = new THREE.Group();
       obturador.position.set(-1.27, 1.03, 0.12);
@@ -800,6 +907,7 @@
       parte('obturador', obturador, new THREE.Vector3(0, 0.2, 0));
       this.ancoras = { saida: new THREE.Vector3(0.25, 1.1, 0.32), flash: new THREE.Vector3(0.66, 0.76, 0.6) };
 
+      await fatiar();
       // Seletor de modo: gira um passo a cada modo.
       const seletor = (this.seletor = new THREE.Group());
       seletor.position.set(-0.52, 1.03, 0.08);
@@ -809,6 +917,7 @@
       topo.rotation.x = -Math.PI / 2;
       parte('seletor', seletor, new THREE.Vector3(0, 0.18, 0.1));
 
+      await fatiar();
       // Ilhoses e alça de cordão, presa num eixo que balança.
       [-1.76, 1.76].forEach((x) => malha(new THREE.TorusGeometry(0.08, 0.024, 12, 28), M.prata, null, x, 0.7, 0));
       const alca = (this.alca = new THREE.Group());

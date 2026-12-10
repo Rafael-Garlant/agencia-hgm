@@ -147,13 +147,14 @@
   // ---------- 3D ----------
 
   // Divide cada triângulo em quatro, n vezes, para a pena poder se curvar sem quinas.
-  function subdividir(THREE, geo, n) {
+  async function subdividir(THREE, geo, n) {
     let p = geo.attributes.position.array;
     for (let k = 0; k < n; k++) {
       const s = new Float32Array(p.length * 4);
       let j = 0;
       const pt = (a, b) => [(p[a] + p[b]) / 2, (p[a + 1] + p[b + 1]) / 2, (p[a + 2] + p[b + 2]) / 2];
       for (let i = 0; i < p.length; i += 9) {
+        if (i % 2304 === 0) await H.fatiar();
         const a = [p[i], p[i + 1], p[i + 2]], b = [p[i + 3], p[i + 4], p[i + 5]], c = [p[i + 6], p[i + 7], p[i + 8]];
         const ab = pt(i, i + 3), bc = pt(i + 3, i + 6), ca = pt(i + 6, i);
         [a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca].forEach((v) => { s[j++] = v[0]; s[j++] = v[1]; s[j++] = v[2]; });
@@ -166,13 +167,14 @@
   }
 
   // Normais suaves entre faces de até `angulo` graus: o chanfro fica redondo e as quinas de verdade continuam quinas.
-  function suavizar(THREE, geo, angulo) {
+  async function suavizar(THREE, geo, angulo) {
     const p = geo.attributes.position.array;
     const nTri = p.length / 9;
     const fn = new Float32Array(nTri * 3);
     const lista = new Map();
     const chave = (i) => Math.round(p[i] * 1e4) + ',' + Math.round(p[i + 1] * 1e4) + ',' + Math.round(p[i + 2] * 1e4);
     for (let t = 0; t < nTri; t++) {
+      if (t % 256 === 0) await H.fatiar();
       const i = t * 9;
       const ux = p[i + 3] - p[i], uy = p[i + 4] - p[i + 1], uz = p[i + 5] - p[i + 2];
       const vx = p[i + 6] - p[i], vy = p[i + 7] - p[i + 1], vz = p[i + 8] - p[i + 2];
@@ -191,6 +193,7 @@
     const lim = Math.cos((angulo * Math.PI) / 180);
     const n = new Float32Array(p.length);
     for (let t = 0; t < nTri; t++) {
+      if (t % 256 === 0) await H.fatiar();
       for (let v = 0; v < 3; v++) {
         let x = 0, y = 0, z = 0;
         lista.get(chave(t * 9 + v * 3)).forEach((u) => {
@@ -207,7 +210,7 @@
   }
 
   // A pena: o contorno com a fenda e o furo, chanfrado e curvado como uma pena de verdade.
-  function pena(THREE) {
+  async function pena(THREE) {
     const forma = new THREE.Shape();
     forma.moveTo(-PENA.base, 0);
     forma.lineTo(PENA.base, 0);
@@ -225,9 +228,11 @@
     forma.holes.push(furo);
     const PROF = 0.06, CHANFRO = 0.035;
     const base = new THREE.ExtrudeGeometry(forma, { depth: PROF, bevelEnabled: true, bevelThickness: CHANFRO, bevelSize: 0.022, bevelSegments: 3, curveSegments: 14 });
-    const geo = subdividir(THREE, base, 2);
+    await H.fatiar();
+    const geo = await subdividir(THREE, base, 2);
     base.dispose();
     // Curva a pena em volta de um cilindro de raio R: a frente fica em z = FRENTE.
+    await H.fatiar();
     const R = 1.5, FRENTE = 0.36, p = geo.attributes.position.array;
     // Frente e verso, antes de curvar: 1 e -1.
     const tampa = new Int8Array(p.length / 9);
@@ -241,7 +246,7 @@
       p[i] = r * Math.sin(a);
       p[i + 2] = r * Math.cos(a) - R + FRENTE;
     }
-    suavizar(THREE, geo, 50);
+    await suavizar(THREE, geo, 50);
     // Na frente e no verso, a normal exata do cilindro: a média com o chanfro, puxada pelos triângulos compridos, mancha a pena.
     const n = geo.attributes.normal.array;
     for (let t = 0; t < tampa.length; t++) {
@@ -271,7 +276,7 @@
     return new THREE.LatheGeometry(pts, 72);
   }
 
-  function montar(o) {
+  async function montar(o) {
     const THREE = o.THREE;
     const cena = o.cena3d;
     const mov = o.mov;
@@ -299,7 +304,7 @@
     // Corpo: pena e colar, que sobe junto quando a caneta clica.
     const corpo = new THREE.Group();
     modelo.add(corpo);
-    const malhaPena = new THREE.Mesh(pena(THREE), metal);
+    const malhaPena = new THREE.Mesh(await pena(THREE), metal);
     malhaPena.position.y = -0.05;
     const anel1 = new THREE.Mesh(anel(THREE, 0.7, 0.3, 0.11), branco);
     anel1.position.y = -0.14;
@@ -308,6 +313,7 @@
     const miolo = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 48), escuro);
     miolo.position.y = -0.36;
     corpo.add(malhaPena, anel1, anel2, miolo);
+    await H.fatiar();
 
     // A curva de Bézier, a âncora e as alças.
     const RAIO_BOLA = 0.14, Z = 0.12;
@@ -337,6 +343,7 @@
     modelo.add(ancora);
     const fio = new THREE.Mesh(new THREE.BufferGeometry(), branco);
     modelo.add(fio);
+    await H.fatiar();
 
     const v3 = (p) => new THREE.Vector3(p[0], p[1], Z);
     let ultimo = '';

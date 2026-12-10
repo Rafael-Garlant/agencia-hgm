@@ -15,9 +15,14 @@
     return 'projetos.html?' + p.join('&');
   }
 
+  // Cartão: no celular a imagem aparece com ~370 px; o tamanho declarado é menor de propósito, para a versão de 800 px bastar mesmo em tela 2,6x.
+  const TAMANHO_CARTAO = '(min-width: 700px) 400px, 300px';
+
+  // src fica na original (o visualizador lê dele); srcset deixa o navegador pegar a versão de 800 px (campo m) quando ela serve.
   function img(i, alt, extra) {
     const e = extra || {};
-    return '<img src="' + i.src + '" alt="' + esc(alt) + '" width="' + i.l + '" height="' + i.a + '"' +
+    const srcset = i.m ? ' srcset="' + i.m + ' 800w, ' + i.src + ' ' + i.l + 'w" sizes="' + (e.tamanhos || TAMANHO_CARTAO) + '"' : '';
+    return '<img src="' + i.src + '"' + srcset + ' alt="' + esc(alt) + '" width="' + i.l + '" height="' + i.a + '"' +
       (e.cedo ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' +
       (e.atributos ? ' ' + e.atributos : '') + '>';
   }

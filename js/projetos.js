@@ -85,7 +85,7 @@
   function miniaturas(lista, grupo, alt, classe) {
     return '<div class="colunas' + (classe ? ' ' + classe : '') + '">' + lista.map((im, i) =>
       '<button type="button" class="miniatura faixa-revela" style="--atraso:' + (i % 4) * 60 + 'ms" data-vis="' + grupo + '" data-legenda="' + esc(alt(im, i)) + '" aria-label="Ampliar: ' + esc(alt(im, i)) + '">' +
-      P.img(im, alt(im, i)) + '</button>'
+      P.img(im, alt(im, i), { tamanhos: '(min-width: 700px) 450px, 300px' }) + '</button>'
     ).join('') + '</div>';
   }
 
@@ -147,12 +147,12 @@
     } else if (cat.modo === 'apresentacao' && projeto.forma === 'continua') {
       // As fatias são uma imagem só, cortada para carregar aos poucos: emendadas, sem espaço.
       corpo = '<div class="continua revela">' + projeto.imagens.map((im, i) =>
-        P.img(im, i === 0 ? 'Apresentação da identidade visual de ' + projeto.nome : '', { cedo: i === 0 })).join('') + '</div>';
+        P.img(im, i === 0 ? 'Apresentação da identidade visual de ' + projeto.nome : '', { cedo: i === 0, tamanhos: '(min-width: 1160px) 1120px, 100vw' })).join('') + '</div>';
       dados = 'Criação de identidade visual';
     } else if (cat.modo === 'apresentacao') {
       corpo = '<div class="paginas">' + projeto.imagens.map((im, i) =>
         '<button type="button" class="faixa-revela" data-vis="paginas" data-legenda="Página ' + (i + 1) + ' de ' + n + '" aria-label="Ampliar a página ' + (i + 1) + ' de ' + n + '">' +
-        P.img(im, projeto.nome + ', página ' + (i + 1) + ' de ' + n + ' da apresentação', { cedo: i === 0 }) + '</button>').join('') + '</div>';
+        P.img(im, projeto.nome + ', página ' + (i + 1) + ' de ' + n + ' da apresentação', { cedo: i === 0, tamanhos: '(min-width: 1320px) 1280px, 100vw' }) + '</button>').join('') + '</div>';
       dados = n + ' páginas';
     } else if (cat.modo === 'camisas') {
       const cores = [];
@@ -161,7 +161,7 @@
         '<div class="vitrine revela" data-luz>' + projeto.imagens.filter((im) => im.cor === cor).map((im) =>
           '<button type="button" data-vis="camisas" data-legenda="' + esc(projeto.nome + ', ' + im.nome.toLowerCase()) + '" aria-label="Ampliar: ' + esc(im.nome) + '">' +
           '<span class="vitrine-rotulo">' + esc(im.lado ? im.lado.charAt(0).toUpperCase() + im.lado.slice(1) : im.nome) + '</span>' +
-          P.img(im, 'Camisa ' + projeto.nome + ', ' + im.nome.toLowerCase()) + '</button>').join('') +
+          P.img(im, 'Camisa ' + projeto.nome + ', ' + im.nome.toLowerCase(), { tamanhos: '(min-width: 900px) 450px, 45vw' }) + '</button>').join('') +
         '<p class="vitrine-legenda"><span>' + (cor ? 'Camisa ' + cor : 'Camisa') + '</span><span>' + esc(projeto.nome) + '</span></p></div>'
       ).join('') + '</div>';
       dados = n + (n === 1 ? ' imagem' : ' imagens');

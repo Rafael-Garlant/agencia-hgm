@@ -1,7 +1,7 @@
-// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-09. Não edite à mão: rode o gerador de novo.
+// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-10. Não edite à mão: rode o gerador de novo.
 // Script comum (não JSON) para o site abrir também com duplo clique, por file://.
 window.HGM_PORTFOLIO = {
- "gerado": "2026-12-09",
+ "gerado": "2026-12-10",
  "areas": [
   {
    "id": "design",
@@ -21,13 +21,15 @@ window.HGM_PORTFOLIO = {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Alza%20Izidorio%20Boutique/fatia-01.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-01"
+         "nome": "fatia-01",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Alza%20Izidorio%20Boutique/fatia-01.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Alza%20Izidorio%20Boutique/fatia-02.webp",
          "l": 1600,
          "a": 1328,
-         "nome": "fatia-02"
+         "nome": "fatia-02",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Alza%20Izidorio%20Boutique/fatia-02.webp"
         }
        ]
       },
@@ -40,49 +42,57 @@ window.HGM_PORTFOLIO = {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-01.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-01"
+         "nome": "fatia-01",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-01.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-02.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-02"
+         "nome": "fatia-02",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-02.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-03.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-03"
+         "nome": "fatia-03",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-03.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-04.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-04"
+         "nome": "fatia-04",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-04.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-05.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-05"
+         "nome": "fatia-05",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-05.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-06.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-06"
+         "nome": "fatia-06",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-06.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-07.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-07"
+         "nome": "fatia-07",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-07.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-08.webp",
          "l": 1600,
          "a": 430,
-         "nome": "fatia-08"
+         "nome": "fatia-08",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-08.webp"
         }
        ]
       },
@@ -95,31 +105,36 @@ window.HGM_PORTFOLIO = {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-01.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-01"
+         "nome": "fatia-01",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-01.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-02.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-02"
+         "nome": "fatia-02",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-02.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-03.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-03"
+         "nome": "fatia-03",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-03.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-04.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-04"
+         "nome": "fatia-04",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-04.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-05.webp",
          "l": 1600,
          "a": 414,
-         "nome": "fatia-05"
+         "nome": "fatia-05",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-05.webp"
         }
        ]
       },
@@ -132,25 +147,29 @@ window.HGM_PORTFOLIO = {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Havoc%20Esports/fatia-01.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-01"
+         "nome": "fatia-01",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Havoc%20Esports/fatia-01.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Havoc%20Esports/fatia-02.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-02"
+         "nome": "fatia-02",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Havoc%20Esports/fatia-02.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Havoc%20Esports/fatia-03.webp",
          "l": 1600,
          "a": 1800,
-         "nome": "fatia-03"
+         "nome": "fatia-03",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Havoc%20Esports/fatia-03.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Havoc%20Esports/fatia-04.webp",
          "l": 1600,
          "a": 1213,
-         "nome": "fatia-04"
+         "nome": "fatia-04",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Havoc%20Esports/fatia-04.webp"
         }
        ]
       },
@@ -163,55 +182,64 @@ window.HGM_PORTFOLIO = {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-01.webp",
          "l": 2000,
          "a": 1125,
-         "nome": "pagina-01"
+         "nome": "pagina-01",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-01.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-02.webp",
          "l": 2000,
          "a": 1125,
-         "nome": "pagina-02"
+         "nome": "pagina-02",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-02.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-03.webp",
          "l": 2000,
          "a": 1125,
-         "nome": "pagina-03"
+         "nome": "pagina-03",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-03.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-04.webp",
          "l": 2000,
          "a": 1125,
-         "nome": "pagina-04"
+         "nome": "pagina-04",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-04.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-05.webp",
          "l": 2000,
          "a": 1125,
-         "nome": "pagina-05"
+         "nome": "pagina-05",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-05.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-06.webp",
          "l": 2000,
          "a": 1125,
-         "nome": "pagina-06"
+         "nome": "pagina-06",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-06.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-07.webp",
          "l": 2000,
          "a": 1125,
-         "nome": "pagina-07"
+         "nome": "pagina-07",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-07.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-08.webp",
          "l": 2000,
          "a": 1125,
-         "nome": "pagina-08"
+         "nome": "pagina-08",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-08.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-09.webp",
          "l": 2000,
          "a": 1125,
-         "nome": "pagina-09"
+         "nome": "pagina-09",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-09.webp"
         }
        ]
       },
@@ -224,55 +252,64 @@ window.HGM_PORTFOLIO = {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-01.webp",
          "l": 1388,
          "a": 1800,
-         "nome": "fatia-01"
+         "nome": "fatia-01",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-01.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-02.webp",
          "l": 1388,
          "a": 1800,
-         "nome": "fatia-02"
+         "nome": "fatia-02",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-02.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-03.webp",
          "l": 1388,
          "a": 1800,
-         "nome": "fatia-03"
+         "nome": "fatia-03",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-03.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-04.webp",
          "l": 1388,
          "a": 1800,
-         "nome": "fatia-04"
+         "nome": "fatia-04",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-04.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-05.webp",
          "l": 1388,
          "a": 1800,
-         "nome": "fatia-05"
+         "nome": "fatia-05",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-05.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-06.webp",
          "l": 1388,
          "a": 1800,
-         "nome": "fatia-06"
+         "nome": "fatia-06",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-06.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-07.webp",
          "l": 1388,
          "a": 1800,
-         "nome": "fatia-07"
+         "nome": "fatia-07",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-07.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-08.webp",
          "l": 1388,
          "a": 1800,
-         "nome": "fatia-08"
+         "nome": "fatia-08",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-08.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-09.webp",
          "l": 1388,
          "a": 600,
-         "nome": "fatia-09"
+         "nome": "fatia-09",
+         "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-09.webp"
         }
        ]
       }
@@ -281,7 +318,8 @@ window.HGM_PORTFOLIO = {
       "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/CAPA%20CATEGORIA%20CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL.webp",
       "l": 1200,
       "a": 904,
-      "nome": "Capa categoria criação de identidade visual"
+      "nome": "Capa categoria criação de identidade visual",
+      "m": "web/800/DESIGN/CAPAS/CAPA%20CATEGORIA%20CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL.webp"
      }
     },
     {
@@ -298,6 +336,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente branca",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20DUX/C%C3%B3pia%20de%20FRENTE%20BRANCA%202.webp",
          "lado": "frente",
          "cor": "branca"
         },
@@ -306,6 +345,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas branca",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20DUX/C%C3%B3pia%20de%20COSTAS%20BRANCA%202.webp",
          "lado": "costas",
          "cor": "branca"
         },
@@ -314,6 +354,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente preta",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20DUX/C%C3%B3pia%20de%20FRENTE%20PRETA%202.webp",
          "lado": "frente",
          "cor": "preta"
         },
@@ -322,6 +363,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas preta",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20DUX/C%C3%B3pia%20de%20COSTAS%20PRETA%202.webp",
          "lado": "costas",
          "cor": "preta"
         }
@@ -336,6 +378,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20FG7/C%C3%B3pia%20de%20FRENTE%20FG7%20SEM%20FUNDO.webp",
          "lado": "frente",
          "cor": ""
         },
@@ -344,6 +387,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20FG7/C%C3%B3pia%20de%20COSTAS%20FG7%20SEM%20FUNDO.webp",
          "lado": "costas",
          "cor": ""
         }
@@ -358,6 +402,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20GHOSTS%20TEAM%20BRASIL/C%C3%B3pia%20de%20FRENTE%20ghosts%20team%20brasil%20sem%20fundo.webp",
          "lado": "frente",
          "cor": ""
         },
@@ -366,6 +411,7 @@ window.HGM_PORTFOLIO = {
          "l": 1286,
          "a": 1286,
          "nome": "Costas",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20GHOSTS%20TEAM%20BRASIL/C%C3%B3pia%20de%20COSTAS%20ghosts%20team%20brasil%20sem%20fundo.webp",
          "lado": "costas",
          "cor": ""
         }
@@ -380,6 +426,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente branca",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20NATION/C%C3%B3pia%20de%20FRENTE%20BRANCA%20SEM%20FUNDO.webp",
          "lado": "frente",
          "cor": "branca"
         },
@@ -388,6 +435,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas branca",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20NATION/C%C3%B3pia%20de%20COSTAS%20BRANCA%20SEM%20FUNDO.webp",
          "lado": "costas",
          "cor": "branca"
         },
@@ -396,6 +444,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente preta",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20NATION/C%C3%B3pia%20de%20FRENTE%20PRETA%20SEM%20FUNDO.webp",
          "lado": "frente",
          "cor": "preta"
         },
@@ -404,6 +453,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas preta",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20NATION/C%C3%B3pia%20de%20COSTAS%20PRETA%20SEM%20FUNDO.webp",
          "lado": "costas",
          "cor": "preta"
         }
@@ -418,6 +468,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20NTP/C%C3%B3pia%20de%20FRENTE.webp",
          "lado": "frente",
          "cor": ""
         },
@@ -426,6 +477,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20NTP/C%C3%B3pia%20de%20COSTAS.webp",
          "lado": "costas",
          "cor": ""
         }
@@ -440,6 +492,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20OFFSIDE/C%C3%B3pia%20de%20FRENTE%20offside%20sem%20fundo.webp",
          "lado": "frente",
          "cor": ""
         },
@@ -448,6 +501,7 @@ window.HGM_PORTFOLIO = {
          "l": 1286,
          "a": 1286,
          "nome": "Costas",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20OFFSIDE/C%C3%B3pia%20de%20COSTAS%20offside%20sem%20fundo.webp",
          "lado": "costas",
          "cor": ""
         }
@@ -462,6 +516,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente branca",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20SCFC/C%C3%B3pia%20de%20FRENTE%20BRANCA.webp",
          "lado": "frente",
          "cor": "branca"
         },
@@ -470,6 +525,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas branca",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20SCFC/C%C3%B3pia%20de%20COSTAS%20BRANCA.webp",
          "lado": "costas",
          "cor": "branca"
         },
@@ -478,6 +534,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20SCFC/C%C3%B3pia%20de%20FRENTE.webp",
          "lado": "frente",
          "cor": ""
         },
@@ -486,6 +543,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20SCFC/C%C3%B3pia%20de%20COSTAS.webp",
          "lado": "costas",
          "cor": ""
         }
@@ -500,6 +558,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente preta",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20VIVAZ/C%C3%B3pia%20de%20Black%20Front%20Side.webp",
          "lado": "frente",
          "cor": "preta"
         },
@@ -508,6 +567,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas preta",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20VIVAZ/C%C3%B3pia%20de%20Black%20Back%20Side.webp",
          "lado": "costas",
          "cor": "preta"
         }
@@ -522,6 +582,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente preta",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20VORTEX/C%C3%B3pia%20de%20FRENTE%20PRETA.webp",
          "lado": "frente",
          "cor": "preta"
         },
@@ -530,6 +591,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas preta",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20VORTEX/C%C3%B3pia%20de%20COSTAS%20PRETA.webp",
          "lado": "costas",
          "cor": "preta"
         }
@@ -544,6 +606,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente branca",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20WFX/C%C3%B3pia%20de%20FRENTE%20BRANCA.webp",
          "lado": "frente",
          "cor": "branca"
         },
@@ -552,6 +615,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas branca",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20WFX/C%C3%B3pia%20de%20COSTAS%20BRANCA.webp",
          "lado": "costas",
          "cor": "branca"
         },
@@ -560,6 +624,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Frente preta",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20WFX/C%C3%B3pia%20de%20FRENTE%20PRETA.webp",
          "lado": "frente",
          "cor": "preta"
         },
@@ -568,6 +633,7 @@ window.HGM_PORTFOLIO = {
          "l": 2000,
          "a": 2000,
          "nome": "Costas preta",
+         "m": "web/800/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20WFX/C%C3%B3pia%20de%20COSTAS%20PRETA.webp",
          "lado": "costas",
          "cor": "preta"
         }
@@ -578,7 +644,8 @@ window.HGM_PORTFOLIO = {
       "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/CAPA%20DESIGN%20DE%20UNIFORME.webp",
       "l": 1200,
       "a": 904,
-      "nome": "Capa design de uniforme"
+      "nome": "Capa design de uniforme",
+      "m": "web/800/DESIGN/CAPAS/CAPA%20DESIGN%20DE%20UNIFORME.webp"
      }
     },
     {
@@ -594,50 +661,58 @@ window.HGM_PORTFOLIO = {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/CARROSSEL-1_01.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Carrossel-1 1"
+         "nome": "Carrossel-1 1",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/CARROSSEL-1_01.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/CARROSSEL-1_02.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Carrossel-1 2"
+         "nome": "Carrossel-1 2",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/CARROSSEL-1_02.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/CARROSSEL-1_03.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Carrossel-1 3"
+         "nome": "Carrossel-1 3",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/CARROSSEL-1_03.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/FEIRA%20CUIAB%C3%81%20GASTRON%C3%94MICA%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Feira cuiabá gastronômica"
+         "nome": "Feira cuiabá gastronômica",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/FEIRA%20CUIAB%C3%81%20GASTRON%C3%94MICA%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/FEIRA%20JARDIM%20IMPERIAL%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Feira jardim imperial"
+         "nome": "Feira jardim imperial",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/FEIRA%20JARDIM%20IMPERIAL%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/ONDE%20ENCONTRAR%20A%20NINA%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Onde encontrar a nina"
+         "nome": "Onde encontrar a nina",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/ONDE%20ENCONTRAR%20A%20NINA%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/ONDE%20ENCONTRAR%20A%20NINA%202%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Onde encontrar a nina 2"
+         "nome": "Onde encontrar a nina 2",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/EMPRESARIAL/ONDE%20ENCONTRAR%20A%20NINA%202%20-%20FEED.webp"
         }
        ],
        "capa": {
         "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/CAPA%20EMPRESARIAL.webp",
         "l": 1200,
         "a": 904,
-        "nome": "Capa empresarial"
+        "nome": "Capa empresarial",
+        "m": "web/800/DESIGN/CAPAS/CAPA%20EMPRESARIAL.webp"
        }
       },
       {
@@ -648,265 +723,309 @@ window.HGM_PORTFOLIO = {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BACKGROUND%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Background"
+         "nome": "Background",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BACKGROUND%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BACKGROUND%20-%20STORY.webp",
          "l": 1080,
          "a": 1920,
-         "nome": "Background"
+         "nome": "Background",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BACKGROUND%20-%20STORY.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/Banner%20de%20divulga%C3%A7%C3%A3o%20copa%20alto%20solim%C3%B5es.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Banner de divulgação copa alto solimões"
+         "nome": "Banner de divulgação copa alto solimões",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/Banner%20de%20divulga%C3%A7%C3%A3o%20copa%20alto%20solim%C3%B5es.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20BOLACHA.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Bem vindo bolacha"
+         "nome": "Bem vindo bolacha",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20BOLACHA.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20EASY.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Bem vindo easy"
+         "nome": "Bem vindo easy",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20EASY.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20GUIFOX.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Bem vindo guifox"
+         "nome": "Bem vindo guifox",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20GUIFOX.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20JOKER.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Bem vindo joker"
+         "nome": "Bem vindo joker",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20JOKER.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20KINGZJ.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Bem vindo kingzj"
+         "nome": "Bem vindo kingzj",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20KINGZJ.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20LOBATO.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Bem vindo lobato"
+         "nome": "Bem vindo lobato",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20LOBATO.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20NODAX.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Bem vindo nodax"
+         "nome": "Bem vindo nodax",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20NODAX.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20PH7.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Bem vindo ph7"
+         "nome": "Bem vindo ph7",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20PH7.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20SEUPAI.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Bem vindo seupai"
+         "nome": "Bem vindo seupai",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20SEUPAI.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20SEUTIO.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Bem vindo seutio"
+         "nome": "Bem vindo seutio",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BEM%20VINDO%20SEUTIO.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BOOYAH%201.webp",
          "l": 1080,
          "a": 1920,
-         "nome": "Booyah 1"
+         "nome": "Booyah 1",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BOOYAH%201.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BOOYAH%202.webp",
          "l": 1080,
          "a": 1920,
-         "nome": "Booyah 2"
+         "nome": "Booyah 2",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BOOYAH%202.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BOOYAH%203.webp",
          "l": 1080,
          "a": 1920,
-         "nome": "Booyah 3"
+         "nome": "Booyah 3",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BOOYAH%203.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BOOYAH%204.webp",
          "l": 1080,
          "a": 1920,
-         "nome": "Booyah 4"
+         "nome": "Booyah 4",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/BOOYAH%204.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/CAMPE%C3%83O.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Campeão"
+         "nome": "Campeão",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/CAMPE%C3%83O.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/CAMPEOES%20-%20FEED%20LINE%20UP.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Campeoes line up"
+         "nome": "Campeoes line up",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/CAMPEOES%20-%20FEED%20LINE%20UP.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/CAMPEOES%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Campeoes"
+         "nome": "Campeoes",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/CAMPEOES%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/EQUIPE%20CONFIRMADA%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Equipe confirmada"
+         "nome": "Equipe confirmada",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/EQUIPE%20CONFIRMADA%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/ESTAMOS%20AO%20VIVO.webp",
          "l": 1080,
          "a": 1920,
-         "nome": "Estamos ao vivo"
+         "nome": "Estamos ao vivo",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/ESTAMOS%20AO%20VIVO.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/GAMEDAY.webp",
          "l": 1080,
          "a": 1920,
-         "nome": "Gameday"
+         "nome": "Gameday",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/GAMEDAY.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/HEADMANAGER%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Headmanager"
+         "nome": "Headmanager",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/HEADMANAGER%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/LINE%20UP%20ACADEMY%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Line up academy"
+         "nome": "Line up academy",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/LINE%20UP%20ACADEMY%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/LINE%20UP%20ATUALIZADA%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Line up atualizada"
+         "nome": "Line up atualizada",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/LINE%20UP%20ATUALIZADA%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/line%20up%20Team%20Fusion.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "line up Team Fusion"
+         "nome": "line up Team Fusion",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/line%20up%20Team%20Fusion.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/LINE%20UP%20WAZE%201.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Line up waze 1"
+         "nome": "Line up waze 1",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/LINE%20UP%20WAZE%201.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/LINE%20UP%20WS.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Line up ws"
+         "nome": "Line up ws",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/LINE%20UP%20WS.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/MOSAICO_01.webp",
          "l": 1080,
          "a": 1440,
-         "nome": "Mosaico 1"
+         "nome": "Mosaico 1",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/MOSAICO_01.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/MOSAICO_02.webp",
          "l": 1080,
          "a": 1440,
-         "nome": "Mosaico 2"
+         "nome": "Mosaico 2",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/MOSAICO_02.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/MOSAICO_03.webp",
          "l": 1080,
          "a": 1440,
-         "nome": "Mosaico 3"
+         "nome": "Mosaico 3",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/MOSAICO_03.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/NOVA%20JORNADA%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Nova jornada"
+         "nome": "Nova jornada",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/NOVA%20JORNADA%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/OFERECIMENTO%20-%20STORY.webp",
          "l": 1080,
          "a": 1920,
-         "nome": "Oferecimento"
+         "nome": "Oferecimento",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/OFERECIMENTO%20-%20STORY.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PARAB%C3%89NS%20AMORIM%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Parabéns amorim"
+         "nome": "Parabéns amorim",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PARAB%C3%89NS%20AMORIM%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PATROCINADOR%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Patrocinador"
+         "nome": "Patrocinador",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PATROCINADOR%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PREMIA%C3%87%C3%83O%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Premiação"
+         "nome": "Premiação",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PREMIA%C3%87%C3%83O%20-%20FEED.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PROJETO%20DUX%20ACADEMY%20-%20LINE%20UP.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Projeto dux academy - line up"
+         "nome": "Projeto dux academy - line up",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PROJETO%20DUX%20ACADEMY%20-%20LINE%20UP.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PROJETO%20DUX%20INVICTUS%20-%20LINE%20UP%20OFICIAL.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Projeto dux invictus - line up oficial"
+         "nome": "Projeto dux invictus - line up oficial",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PROJETO%20DUX%20INVICTUS%20-%20LINE%20UP%20OFICIAL.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PROJETO%20DUX%20INVICTUS%20-%20LINE%20UP.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Projeto dux invictus - line up"
+         "nome": "Projeto dux invictus - line up",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PROJETO%20DUX%20INVICTUS%20-%20LINE%20UP.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PROPOSITO%20-%20STORY.webp",
          "l": 1080,
          "a": 1920,
-         "nome": "Proposito"
+         "nome": "Proposito",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/PROPOSITO%20-%20STORY.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/QUEM%20SOMOS%20-%20STORY.webp",
          "l": 1080,
          "a": 1920,
-         "nome": "Quem somos"
+         "nome": "Quem somos",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/QUEM%20SOMOS%20-%20STORY.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/Sorteio%20Jersey.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Sorteio Jersey"
+         "nome": "Sorteio Jersey",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/Sorteio%20Jersey.webp"
         },
         {
          "src": "web/PORTF%C3%93LIO/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/TOP%203%20-%20FEED.webp",
          "l": 1080,
          "a": 1350,
-         "nome": "Top 3"
+         "nome": "Top 3",
+         "m": "web/800/DESIGN/ARTES%20PARA%20M%C3%8DDIAS%20SOCIAIS/ESPORTS/TOP%203%20-%20FEED.webp"
         }
        ]
       }
@@ -915,7 +1034,8 @@ window.HGM_PORTFOLIO = {
       "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/CAPA%20DESIGN%20PARA%20M%C3%8DDIAS%20SOCIAIS.webp",
       "l": 1200,
       "a": 904,
-      "nome": "Capa design para mídias sociais"
+      "nome": "Capa design para mídias sociais",
+      "m": "web/800/DESIGN/CAPAS/CAPA%20DESIGN%20PARA%20M%C3%8DDIAS%20SOCIAIS.webp"
      }
     }
    ],
@@ -923,7 +1043,8 @@ window.HGM_PORTFOLIO = {
     "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/CAPA%20CATEGORIA%20DESIGN.webp",
     "l": 1000,
     "a": 1078,
-    "nome": "Capa categoria design"
+    "nome": "Capa categoria design",
+    "m": "web/800/DESIGN/CAPAS/CAPA%20CATEGORIA%20DESIGN.webp"
    }
   },
   {
@@ -1099,25 +1220,29 @@ window.HGM_PORTFOLIO = {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/CASAMENTOS%20E%20PR%C3%89-CASAMENTOS/IMG_7477%20(1).webp",
        "l": 1023,
        "a": 1537,
-       "nome": "Img 7477"
+       "nome": "Img 7477",
+       "m": "web/800/FOTOGRAFIA/CASAMENTOS%20E%20PR%C3%89-CASAMENTOS/IMG_7477%20(1).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/CASAMENTOS%20E%20PR%C3%89-CASAMENTOS/IMG_7495%20(1).webp",
        "l": 1023,
        "a": 1537,
-       "nome": "Img 7495"
+       "nome": "Img 7495",
+       "m": "web/800/FOTOGRAFIA/CASAMENTOS%20E%20PR%C3%89-CASAMENTOS/IMG_7495%20(1).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/CASAMENTOS%20E%20PR%C3%89-CASAMENTOS/IMG_7554%20(1).webp",
        "l": 1024,
        "a": 1536,
-       "nome": "Img 7554"
+       "nome": "Img 7554",
+       "m": "web/800/FOTOGRAFIA/CASAMENTOS%20E%20PR%C3%89-CASAMENTOS/IMG_7554%20(1).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/CASAMENTOS%20E%20PR%C3%89-CASAMENTOS/IMG_7556%20(1).webp",
        "l": 1024,
        "a": 1536,
-       "nome": "Img 7556"
+       "nome": "Img 7556",
+       "m": "web/800/FOTOGRAFIA/CASAMENTOS%20E%20PR%C3%89-CASAMENTOS/IMG_7556%20(1).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/CASAMENTOS%20E%20PR%C3%89-CASAMENTOS/IMG_7560.webp",
@@ -1148,79 +1273,92 @@ window.HGM_PORTFOLIO = {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_7765-Aprimorado-NR.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "IMG 7765-Aprimorado-NR"
+       "nome": "IMG 7765-Aprimorado-NR",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_7765-Aprimorado-NR.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_7845-Aprimorado-NR.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "IMG 7845-Aprimorado-NR"
+       "nome": "IMG 7845-Aprimorado-NR",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_7845-Aprimorado-NR.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_7854-Aprimorado-NR.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "IMG 7854-Aprimorado-NR"
+       "nome": "IMG 7854-Aprimorado-NR",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_7854-Aprimorado-NR.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8005-Aprimorado-NR.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "IMG 8005-Aprimorado-NR"
+       "nome": "IMG 8005-Aprimorado-NR",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8005-Aprimorado-NR.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8010-Aprimorado-NR.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "IMG 8010-Aprimorado-NR"
+       "nome": "IMG 8010-Aprimorado-NR",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8010-Aprimorado-NR.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8101-Aprimorado-NR.webp",
        "l": 2000,
        "a": 1333,
-       "nome": "IMG 8101-Aprimorado-NR"
+       "nome": "IMG 8101-Aprimorado-NR",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8101-Aprimorado-NR.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8161-Aprimorado-SR.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "IMG 8161-Aprimorado-SR"
+       "nome": "IMG 8161-Aprimorado-SR",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8161-Aprimorado-SR.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8163-Aprimorado-NR.webp",
        "l": 2000,
        "a": 1333,
-       "nome": "IMG 8163-Aprimorado-NR"
+       "nome": "IMG 8163-Aprimorado-NR",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8163-Aprimorado-NR.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8202.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "Img 8202"
+       "nome": "Img 8202",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8202.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8348.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "Img 8348"
+       "nome": "Img 8348",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8348.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8350.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "Img 8350"
+       "nome": "Img 8350",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8350.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8392.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "Img 8392"
+       "nome": "Img 8392",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8392.webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8429.webp",
        "l": 1333,
        "a": 2000,
-       "nome": "Img 8429"
+       "nome": "Img 8429",
+       "m": "web/800/FOTOGRAFIA/ENSAIOS%20PARA%20MARCAS/IMG_8429.webp"
       }
      ]
     },
@@ -1233,43 +1371,50 @@ window.HGM_PORTFOLIO = {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/EVENTOS/c%C3%A3o%202%20(1).webp",
        "l": 1024,
        "a": 1536,
-       "nome": "cão 2"
+       "nome": "cão 2",
+       "m": "web/800/FOTOGRAFIA/EVENTOS/c%C3%A3o%202%20(1).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/EVENTOS/c%C3%A3o%2016%20(2).webp",
        "l": 1024,
        "a": 1536,
-       "nome": "cão 16"
+       "nome": "cão 16",
+       "m": "web/800/FOTOGRAFIA/EVENTOS/c%C3%A3o%2016%20(2).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/EVENTOS/c%C3%A3o%2017%20(3).webp",
        "l": 1024,
        "a": 1536,
-       "nome": "cão 17"
+       "nome": "cão 17",
+       "m": "web/800/FOTOGRAFIA/EVENTOS/c%C3%A3o%2017%20(3).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/EVENTOS/c%C3%A3o%2022%20(2).webp",
        "l": 1333,
        "a": 2000,
-       "nome": "cão 22"
+       "nome": "cão 22",
+       "m": "web/800/FOTOGRAFIA/EVENTOS/c%C3%A3o%2022%20(2).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/EVENTOS/EMI%201%20(2).webp",
        "l": 1333,
        "a": 2000,
-       "nome": "Emi 1"
+       "nome": "Emi 1",
+       "m": "web/800/FOTOGRAFIA/EVENTOS/EMI%201%20(2).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/EVENTOS/IMG_7021-Aprimorado-NR%20(3).webp",
        "l": 1333,
        "a": 2000,
-       "nome": "IMG 7021-Aprimorado-NR"
+       "nome": "IMG 7021-Aprimorado-NR",
+       "m": "web/800/FOTOGRAFIA/EVENTOS/IMG_7021-Aprimorado-NR%20(3).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/EVENTOS/IMG_29312.webp",
        "l": 1024,
        "a": 1536,
-       "nome": "Img 29312"
+       "nome": "Img 29312",
+       "m": "web/800/FOTOGRAFIA/EVENTOS/IMG_29312.webp"
       }
      ]
     }

@@ -37,6 +37,55 @@
     }
   }
 
+  // Trabalho em fatias: tarefa de mais de 50 ms trava o toque no celular. A montagem da cena devolve a vez ao navegador
+  // a cada ~8 ms (await fatiar()). O mesmo bloco está em capa-3d/nucleo.js, camera/camera.js e globo/globo.js.
+  const canal = new MessageChannel();
+  const fila = [];
+  let fatiaDesde = 0;
+  canal.port1.onmessage = () => {
+    fatiaDesde = performance.now();
+    fila.shift()();
+  };
+  function fatiar() {
+    if (performance.now() - fatiaDesde < 8) return Promise.resolve();
+    return new Promise((ok) => {
+      fila.push(ok);
+      canal.port2.postMessage(0);
+    });
+  }
+  const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+  // O Three.js (r149) espera cada shader terminar de compilar antes de criar o seguinte, e na primeira visita cada um deixa
+  // a thread parada por centenas de ms. Aqui o compile() só dispara todos (a placa compila em paralelo), a espera é em
+  // pausas curtas e só depois o Three.js lê os resultados: sem os uniformes na hora, ele guarda a lista vazia, que se refaz abaixo.
+  async function compilar(renderer, cena, camera) {
+    const gl = renderer.getContext();
+    const paralelo = gl.getExtension('KHR_parallel_shader_compile');
+    if (!paralelo || !renderer.properties || !renderer.info.programs) return;
+    const proto = Object.getPrototypeOf(gl);
+    const checar = renderer.debug.checkShaderErrors;
+    const antes = new Set(renderer.info.programs);
+    renderer.debug.checkShaderErrors = false;
+    gl.getProgramParameter = (p, n) => (n === gl.ACTIVE_UNIFORMS ? 0 : proto.getProgramParameter.call(gl, p, n));
+    try {
+      renderer.compile(cena, camera);
+    } finally {
+      delete gl.getProgramParameter;
+      renderer.debug.checkShaderErrors = checar;
+    }
+    const novos = renderer.info.programs.filter((p) => !antes.has(p));
+    const prontos = () => novos.every((p) => gl.getProgramParameter(p.program, paralelo.COMPLETION_STATUS_KHR));
+    for (let i = 0; i < 2000 && !prontos(); i++) await esperar(4);
+    novos.forEach((p) => {
+      if (!gl.getProgramParameter(p.program, gl.LINK_STATUS)) console.error('THREE.WebGLProgram: ' + gl.getProgramInfoLog(p.program));
+      const u = p.getUniforms();
+      const lido = new u.constructor(gl, p.program);
+      u.seq = lido.seq;
+      u.map = lido.map;
+    });
+    cena.traverse((o) => [].concat(o.material || []).forEach((m) => renderer.properties.remove(m)));
+  }
+
   // Se o globo já está baixando o Three, espera por ele em vez de baixar de novo.
   function carregar(caminho, global) {
     if (window[global]) return Promise.resolve();
@@ -52,7 +101,7 @@
     });
   }
 
-  function montar() {
+  async function montar() {
     const THREE = window.THREE;
     const dados = window.HGM_LOGO_3D;
     const canvas = document.createElement('canvas');
@@ -87,17 +136,23 @@
       f.buracos.forEach((b) => forma.holes.push(new THREE.Path(pontos(b))));
       return forma;
     });
-    // O chanfro entra para dentro do contorno: de frente, o logo tem o tamanho exato da imagem.
-    const geo = new THREE.ExtrudeGeometry(formas, {
-      depth: PROF, curveSegments: 1,
-      bevelEnabled: true, bevelThickness: CHANFRO, bevelSize: CHANFRO, bevelOffset: -CHANFRO, bevelSegments: 2,
-    });
-    geo.translate(0, 0, -PROF / 2);
     const FRENTE = PROF / 2 + CHANFRO;
     const face = new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.55, metalness: 0 });
     const parede = new THREE.MeshStandardMaterial({ color: 0x9a9a9a, roughness: 0.4, metalness: 0.15 });
-    const logo = new THREE.Mesh(geo, [face, parede]);
+    const logo = new THREE.Group();
     cena.add(logo);
+    // Uma peça por vez, para cada extrusão caber numa fatia.
+    for (const forma of formas) {
+      await fatiar();
+      // O chanfro entra para dentro do contorno: de frente, o logo tem o tamanho exato da imagem.
+      const geo = new THREE.ExtrudeGeometry(forma, {
+        depth: PROF, curveSegments: 1,
+        bevelEnabled: true, bevelThickness: CHANFRO, bevelSize: CHANFRO, bevelOffset: -CHANFRO, bevelSegments: 2,
+      });
+      geo.translate(0, 0, -PROF / 2);
+      logo.add(new THREE.Mesh(geo, [face, parede]));
+    }
+    await compilar(renderer, cena, camera);
 
     let L = 0;
     function medir() {

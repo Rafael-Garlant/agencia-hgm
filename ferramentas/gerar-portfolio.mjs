@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORTFOLIO = join(RAIZ, 'web', 'PORTFÓLIO');
+const VERSOES_800 = join(RAIZ, 'web', '800'); // feita por ferramentas/gerar-versoes-800.py
 const SAIDA = join(RAIZ, 'dados', 'portfolio.js');
 const DRIVE_VIDEOS = join(RAIZ, 'drive', 'PORTFÓLIO', 'AUDIOVISUAL');
 
@@ -159,7 +160,12 @@ function imagem(pasta, arquivo) {
   const c = join(pasta, arquivo);
   const medida = extname(arquivo).toLowerCase() === '.webp' ? medidaWebp(c) : null;
   if (!medida) avisos.push('Sem medida (só WebP é lido): ' + c.slice(RAIZ.length + 1));
-  return { src: caminhoWeb(c), l: medida ? medida.l : 1600, a: medida ? medida.a : 1200, nome: rotuloDoArquivo(arquivo) };
+  const saida = { src: caminhoWeb(c), l: medida ? medida.l : 1600, a: medida ? medida.a : 1200, nome: rotuloDoArquivo(arquivo) };
+  // m: versão de 800 px, só quando existe (imagem que já cabe em 800 px usa a original).
+  const pequena = join(VERSOES_800, c.slice(PORTFOLIO.length + 1)).replace(/\.[^.\\/]+$/, '.webp');
+  if (existsSync(pequena)) saida.m = caminhoWeb(pequena);
+  else if (saida.l > 800) avisos.push('Sem versão de 800 px, rode ferramentas/gerar-versoes-800.py: ' + c.slice(RAIZ.length + 1));
+  return saida;
 }
 
 // ---------- projetos por modo ----------

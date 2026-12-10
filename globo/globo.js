@@ -77,6 +77,80 @@
     ]);
   }
 
+  // ---------- trabalho em fatias ----------
+  // Tarefa de mais de 50 ms trava o toque no celular. A montagem da cena devolve a vez ao navegador a cada ~8 ms: await fatiar().
+  const canal = new MessageChannel();
+  const fila = [];
+  let fatiaDesde = 0;
+  canal.port1.onmessage = () => {
+    fatiaDesde = performance.now();
+    fila.shift()();
+  };
+  function fatiar() {
+    if (performance.now() - fatiaDesde < 8) return Promise.resolve();
+    return new Promise((ok) => {
+      fila.push(ok);
+      canal.port2.postMessage(0);
+    });
+  }
+  const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+  // O Three.js (r149) espera cada shader terminar de compilar antes de criar o seguinte, e na primeira visita cada um deixa
+  // a thread parada por centenas de ms. Aqui o compile() só dispara todos (a placa compila em paralelo), a espera é em
+  // pausas curtas e só depois o Three.js lê os resultados: sem os uniformes na hora, ele guarda a lista vazia, que se refaz abaixo.
+  async function compilar(renderer, cena, camera) {
+    const gl = renderer.getContext();
+    const paralelo = gl.getExtension('KHR_parallel_shader_compile');
+    if (!paralelo || !renderer.properties || !renderer.info.programs) return;
+    const proto = Object.getPrototypeOf(gl);
+    const checar = renderer.debug.checkShaderErrors;
+    const antes = new Set(renderer.info.programs);
+    renderer.debug.checkShaderErrors = false;
+    gl.getProgramParameter = (p, n) => (n === gl.ACTIVE_UNIFORMS ? 0 : proto.getProgramParameter.call(gl, p, n));
+    try {
+      renderer.compile(cena, camera);
+    } finally {
+      delete gl.getProgramParameter;
+      renderer.debug.checkShaderErrors = checar;
+    }
+    const novos = renderer.info.programs.filter((p) => !antes.has(p));
+    const prontos = () => novos.every((p) => gl.getProgramParameter(p.program, paralelo.COMPLETION_STATUS_KHR));
+    for (let i = 0; i < 2000 && !prontos(); i++) await esperar(4);
+    novos.forEach((p) => {
+      if (!gl.getProgramParameter(p.program, gl.LINK_STATUS)) console.error('THREE.WebGLProgram: ' + gl.getProgramInfoLog(p.program));
+      const u = p.getUniforms();
+      const lido = new u.constructor(gl, p.program);
+      u.seq = lido.seq;
+      u.map = lido.map;
+    });
+    cena.traverse((o) => [].concat(o.material || []).forEach((m) => renderer.properties.remove(m)));
+  }
+
+  // Deixa a cena pronta antes do primeiro quadro, um material por vez: cada desenho de teste compila o shader e sobe a geometria
+  // e as texturas só do que acabou de aparecer, com a vez devolvida ao navegador entre eles. O canvas ainda está invisível.
+  async function aquecer(renderer, cena, camera) {
+    await compilar(renderer, cena, camera);
+    const antes = new Map();
+    const grupos = new Map();
+    cena.traverse((o) => {
+      if (!o.isMesh && !o.isPoints && !o.isLine) return;
+      antes.set(o, { material: o.material, visible: o.visible, frustumCulled: o.frustumCulled });
+      if (o.visible) [].concat(o.material).forEach((m) => grupos.set(m, (grupos.get(m) || []).concat(o)));
+      o.visible = false;
+      o.frustumCulled = false; // a câmera ainda não está no lugar: sem isto, o que ficou fora do quadro não compilaria
+    });
+    for (const [material, objetos] of grupos) {
+      objetos.forEach((o) => {
+        o.material = material;
+        o.visible = true;
+      });
+      renderer.render(cena, camera);
+      objetos.forEach((o) => (o.visible = false));
+      await fatiar();
+    }
+    antes.forEach((e, o) => Object.assign(o, e));
+  }
+
   function temWebgl() {
     try {
       const c = document.createElement('canvas');
@@ -112,7 +186,7 @@
     return dentro;
   }
 
-  function prepararPaises() {
+  async function prepararPaises() {
     const topo = window.HGM_GLOBO_MUNDO;
     const colecao = window.topojson.feature(topo, topo.objects.countries);
     const porNumero = {};
@@ -122,7 +196,10 @@
       nomes = new Intl.DisplayNames(['pt-BR'], { type: 'region' });
     } catch (e) {}
 
-    return colecao.features.map((f, i) => {
+    await fatiar();
+    const paises = [];
+    for (const [i, f] of colecao.features.entries()) {
+      if (i % 4 === 0) await fatiar();
       const extra = SEM_CODIGO[f.properties.name];
       const codigo = f.id && porNumero[f.id] ? porNumero[f.id] : extra ? extra.codigo : '';
       let nome = extra ? extra.nome : f.properties.name;
@@ -142,8 +219,9 @@
         });
         return { aneis, caixa };
       });
-      return { indice: i, codigo, nome, poligonos, pontos: 0, soma: [0, 0, 0], centro: null, alcance: 0 };
-    });
+      paises.push({ indice: i, codigo, nome, poligonos, pontos: 0, soma: [0, 0, 0], centro: null, alcance: 0 });
+    }
+    return paises;
   }
 
   function paisEm(paises, lat, lon) {
@@ -508,16 +586,15 @@
       if (this.iniciado) return;
       this.iniciado = true;
       carregarPesados()
-        .then(() => {
-          try {
-            this.montarTresD();
-          } catch (e) {
-            console.warn('Globo HGM: ' + e.message);
-            this.semTresD();
-            return;
-          }
-          this.ajustarLaco();
-        })
+        .then(() =>
+          this.montarTresD().then(
+            () => this.ajustarLaco(),
+            (e) => {
+              console.warn('Globo HGM: ' + e.message);
+              this.semTresD();
+            }
+          )
+        )
         .catch((e) => {
           console.warn(e.message);
           this.semTresD();
@@ -539,7 +616,7 @@
 
     // ---------- cena 3D ----------
 
-    montarTresD() {
+    async montarTresD() {
       const THREE = window.THREE;
       this.THREE = THREE;
       const canvas = criar('canvas', 'globo-canvas', this.palco);
@@ -588,8 +665,10 @@
       const material = (vert, frag, extra) =>
         new THREE.ShaderMaterial(Object.assign({ uniforms: u, vertexShader: vert, fragmentShader: frag, transparent: true, depthWrite: false }, extra));
 
+      await fatiar();
       // Dados geográficos
-      const paises = (this.paises = prepararPaises());
+      const paises = (this.paises = await prepararPaises());
+      await fatiar();
       const porCodigo = {};
       paises.forEach((p) => p.codigo && (porCodigo[p.codigo] = p));
       this.lista.forEach((item) => {
@@ -621,6 +700,7 @@
       const pos = [], pais = [], dest = [], atraso = [];
       let fileira = 0;
       for (let lat = -90 + passo / 2; lat < 90; lat += passo, fileira++) {
+        await fatiar();
         const n = Math.max(1, Math.round((360 * Math.cos(lat * GRAU)) / passo));
         const desloca = (fileira % 2) * 0.5;
         // Só os países que cruzam esta latitude: a fileira inteira não testa o mundo todo ponto a ponto.
@@ -666,6 +746,7 @@
       // Alcance: maior distância angular entre o centro e um ponto do país (para o zoom ao clicar).
       const centros = paises.map((p) => vetor(p.centro.lat, p.centro.lon, 1));
       for (let i = 0; i < pais.length; i++) {
+        if (i % 1024 === 0) await fatiar();
         const k = pais[i];
         const a = angulo([pos[i * 3] / 1.003, pos[i * 3 + 1] / 1.003, pos[i * 3 + 2] / 1.003], centros[k]);
         if (a > paises[k].alcance) paises[k].alcance = a;
@@ -673,7 +754,8 @@
 
       // Fronteiras: o contorno de cada país, em trechos curtos para seguir a curva da esfera.
       const lpos = [], lpais = [], ldest = [], latraso = [];
-      paises.forEach((p) => {
+      for (const p of paises) {
+        await fatiar();
         p.poligonos.forEach((pl) =>
           pl.aneis.forEach((anel) => {
             for (let i = 0; i < anel.length - 1; i++) {
@@ -697,7 +779,7 @@
             }
           })
         );
-      });
+      }
       const geoLinhas = new THREE.BufferGeometry();
       geoLinhas.setAttribute('position', new THREE.Float32BufferAttribute(lpos, 3));
       geoLinhas.setAttribute('pais', new THREE.Float32BufferAttribute(lpais, 1));
@@ -791,6 +873,11 @@
 
       this.brilho = brilho;
       this.raycaster = new THREE.Raycaster();
+      // O canvas do globo não nasce invisível: esconde enquanto o aquecimento desenha pedaços da cena.
+      canvas.style.visibility = 'hidden';
+      await aquecer(renderer, this.cena3d, this.camera);
+      canvas.style.visibility = '';
+      this.pronto = true;
       this.montarRotulos(destinos);
       this.prepararEstado();
       this.ligarEventos();
@@ -1185,7 +1272,7 @@
     }
 
     ajustarLaco() {
-      const rodar = this.mundo && this.visivel && !document.hidden;
+      const rodar = this.pronto && this.visivel && !document.hidden;
       if (rodar && !this.raf) {
         this.ultimo = performance.now();
         this.raf = requestAnimationFrame(this.proximo);

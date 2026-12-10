@@ -32,7 +32,7 @@
       const ini = x;
       lista.forEach((v) => {
         videos.push({
-          nome: v.nome, cat: c.nome, x0: x, x1: x + CW, capa: v.capa.src,
+          nome: v.nome, cat: c.nome, x0: x, x1: x + CW, capa: v.capa.m || v.capa.src, // 800 px basta na textura e nas miniaturas
           link: 'projetos.html?area=audiovisual&categoria=' + encodeURIComponent(c.id) + '&projeto=' + encodeURIComponent(v.id),
         });
         x += CW + VAO;
@@ -144,7 +144,12 @@
   // ---------- 3D ----------
 
   // A capa só entra no 3D se o navegador deixar ler a imagem; senão, null e o bloco fica sem ela.
+  // Baixar como blob e decodificar com createImageBitmap tira a decodificação da thread principal (no celular, 60 ms por capa).
   function imagemLivre(src) {
+    // Por file:// o fetch não existe e a imagem já cai no caminho antigo (a capa fica de fora, como antes).
+    if (window.fetch && window.createImageBitmap && location.protocol !== 'file:') {
+      return fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('capa')))).then((b) => createImageBitmap(b)).catch(() => null);
+    }
     return new Promise((ok) => {
       const i = new Image();
       i.decoding = 'async';
@@ -228,7 +233,7 @@
     return Promise.all([fontes].concat(d.videos.map((v) => imagemLivre(v.capa)))).then((r) => r.slice(1));
   }
 
-  function montar(o, imagens) {
+  async function montar(o, imagens) {
     const THREE = o.THREE;
     const d = o.dados;
     const n = d.videos.length;
@@ -260,21 +265,25 @@
 
     const ladoMat = new THREE.MeshStandardMaterial({ color: 0x3a3a3a, roughness: 0.5 });
     const frenteMat = new THREE.MeshStandardMaterial({ color: 0x9a9a9a, roughness: 0.45 });
-    const blocos = d.videos.map((v, i) => {
+    const blocos = [];
+    for (let i = 0; i < n; i++) {
+      const v = d.videos[i];
+      await H.fatiar();
       const topo = new THREE.MeshStandardMaterial({ map: textura(faceDoBloco(imagens[i], v.nome)), roughness: 0.55, emissive: 0xffffff, emissiveIntensity: 0.3 });
       topo.emissiveMap = topo.map;
       const m = new THREE.Mesh(new THREE.BoxGeometry(CW, ALT, FUNDO), [ladoMat, ladoMat, topo, ladoMat, frenteMat, ladoMat]);
       m.position.set(v.x0 + CW / 2, ALT / 2 + 0.01, 0);
       trilho.add(m);
-      return { m, topo, sobe: 0, vsobe: 0 };
-    });
-    d.cats.forEach((c) => {
+      blocos.push({ m, topo, sobe: 0, vsobe: 0 });
+    }
+    for (const c of d.cats) {
+      await H.fatiar();
       const comp = c.x1 - c.x0;
       const mat = new THREE.MeshStandardMaterial({ map: textura(faixaDaCategoria(c.nome, comp)), roughness: 0.6 });
       const m = new THREE.Mesh(new THREE.BoxGeometry(comp, 0.08, 0.42), [ladoMat, ladoMat, mat, ladoMat, ladoMat, ladoMat]);
       m.position.set(c.x0 + comp / 2, 0.05, Z_CAT);
       trilho.add(m);
-    });
+    }
 
     // Agulha: fica parada no meio; a linha corre embaixo dela.
     const agulhaMat = new THREE.MeshBasicMaterial({ color: 0xffffff });

@@ -7,8 +7,15 @@ HTML, CSS e JS puros, sem build e sem servidor. Abre com duplo clique no `index.
    - Identidade visual: `pagina-01.webp`, `pagina-02.webp`... para páginas separadas; `fatia-01.webp`, `fatia-02.webp`... para uma página alta cortada em pedaços (o site emenda as fatias).
    - Uniformes: a pasta `JERSEY <TIME>`, com `FRENTE`/`COSTAS` e `BRANCA`/`PRETA` no nome dos arquivos.
    - Fotografia: as fotos direto na pasta da categoria (cada categoria é uma galeria).
-2. Na raiz do site, rode `node ferramentas\gerar-portfolio.mjs`. Ele reescreve `dados\portfolio.js`.
+2. Na raiz do site, rode `python ferramentas\gerar-versoes-800.py` e depois `node ferramentas\gerar-portfolio.mjs`, que reescreve `dados\portfolio.js` (ver "Versões de 800 px das imagens").
 3. Nome de exibição diferente do nome da pasta: acrescente em `NOMES`, no topo do gerador, e rode de novo.
+
+## Versões de 800 px das imagens
+Cada imagem de `web\PORTFÓLIO\` com mais de 800 px de largura tem uma versão de 800 px em `web\800\`, no mesmo caminho (sempre `.webp`), para o celular não baixar 300 KB por cartão. O site usa `srcset`: a versão pequena nos cartões e a original onde a imagem aparece grande (apresentações) e no visualizador. Imagem de até 800 px usa a original.
+Ao acrescentar ou trocar qualquer imagem, rode, nesta ordem e na raiz do site:
+1. `python ferramentas\gerar-versoes-800.py` (precisa do Pillow; só refaz o que mudou, e apaga a versão de imagem que saiu);
+2. `node ferramentas\gerar-portfolio.mjs`, que grava o caminho da versão no campo `m` de `dados\portfolio.js`. Se faltar a versão, ele avisa.
+O tamanho que o navegador deve esperar de cada imagem (`sizes`) fica em `js\portfolio.js` (`TAMANHO_CARTAO`) e, nas imagens grandes, em `js\projetos.js` (opção `tamanhos`).
 
 ## Trocar uma capa
 As capas que a HGM escolhe ficam na pasta `CAPAS` da área, no Drive (`DESIGN\CAPAS`), e não viram categoria. Ponha o `.webp` (até 1200 px de largura) em `web\PORTFÓLIO\<ÁREA>\CAPAS\`, diga em `CAPAS`, no topo do gerador, o que ele cobre (a área, uma categoria ou um projeto) e rode o gerador. Sem capa, vale a primeira imagem.

@@ -443,7 +443,8 @@
     const grupo = $$('[data-vis="' + b.dataset.vis + '"]');
     const lista = grupo.map((g) => {
       const img = $('img', g);
-      return { src: g.dataset.src || img.currentSrc || img.src, alt: img.alt, legenda: g.dataset.legenda || '', l: img.width, a: img.height };
+      // src é sempre a original; currentSrc seria a versão de 800 px do srcset.
+      return { src: g.dataset.src || img.src, alt: img.alt, legenda: g.dataset.legenda || '', l: img.width, a: img.height };
     });
     abrirVisualizador(lista, grupo.indexOf(b), b);
   });

@@ -16,6 +16,90 @@
   const fino = matchMedia('(pointer: fine)').matches;
   const limitar = (v, a, b) => Math.max(a, Math.min(b, v));
 
+  // ---------- trabalho em fatias ----------
+  // Tarefa de mais de 50 ms trava o toque no celular. A montagem da cena devolve a vez ao navegador a cada ~8 ms: await fatiar().
+  // O mesmo bloco está em camera/camera.js, globo/globo.js e js/logo-3d.js, que não carregam este arquivo.
+  const canal = new MessageChannel();
+  const fila = [];
+  let fatiaDesde = 0;
+  canal.port1.onmessage = () => {
+    fatiaDesde = performance.now();
+    fila.shift()();
+  };
+  function fatiar() {
+    if (performance.now() - fatiaDesde < 8) return Promise.resolve();
+    return new Promise((ok) => {
+      fila.push(ok);
+      canal.port2.postMessage(0);
+    });
+  }
+  const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+  // O Three.js (r149) espera cada shader terminar de compilar antes de criar o seguinte, e na primeira visita cada um deixa
+  // a thread parada por centenas de ms. Aqui o compile() só dispara todos (a placa compila em paralelo), a espera é em
+  // pausas curtas e só depois o Three.js lê os resultados: sem os uniformes na hora, ele guarda a lista vazia, que se refaz abaixo.
+  async function compilar(renderer, cena, camera) {
+    const gl = renderer.getContext();
+    const paralelo = gl.getExtension('KHR_parallel_shader_compile');
+    if (!paralelo || !renderer.properties || !renderer.info.programs) return;
+    const proto = Object.getPrototypeOf(gl);
+    const checar = renderer.debug.checkShaderErrors;
+    const antes = new Set(renderer.info.programs);
+    renderer.debug.checkShaderErrors = false;
+    gl.getProgramParameter = (p, n) => (n === gl.ACTIVE_UNIFORMS ? 0 : proto.getProgramParameter.call(gl, p, n));
+    try {
+      renderer.compile(cena, camera);
+    } finally {
+      delete gl.getProgramParameter;
+      renderer.debug.checkShaderErrors = checar;
+    }
+    const novos = renderer.info.programs.filter((p) => !antes.has(p));
+    const prontos = () => novos.every((p) => gl.getProgramParameter(p.program, paralelo.COMPLETION_STATUS_KHR));
+    for (let i = 0; i < 2000 && !prontos(); i++) await esperar(4);
+    novos.forEach((p) => {
+      if (!gl.getProgramParameter(p.program, gl.LINK_STATUS)) console.error('THREE.WebGLProgram: ' + gl.getProgramInfoLog(p.program));
+      const u = p.getUniforms();
+      const lido = new u.constructor(gl, p.program);
+      u.seq = lido.seq;
+      u.map = lido.map;
+    });
+    cena.traverse((o) => [].concat(o.material || []).forEach((m) => renderer.properties.remove(m)));
+  }
+
+  // Deixa a cena pronta antes do primeiro quadro, um material por vez: cada desenho de teste compila o shader e sobe a geometria
+  // e as texturas só do que acabou de aparecer, com a vez devolvida ao navegador entre eles. O canvas ainda está invisível.
+  async function aquecer(renderer, cena, camera) {
+    await compilar(renderer, cena, camera);
+    const antes = new Map();
+    const grupos = new Map();
+    cena.traverse((o) => {
+      if (!o.isMesh && !o.isPoints && !o.isLine) return;
+      antes.set(o, { material: o.material, visible: o.visible, frustumCulled: o.frustumCulled });
+      if (o.visible) [].concat(o.material).forEach((m) => grupos.set(m, (grupos.get(m) || []).concat(o)));
+      o.visible = false;
+      o.frustumCulled = false; // a câmera ainda não está no lugar: sem isto, o que ficou fora do quadro não compilaria
+    });
+    for (const [material, objetos] of grupos) {
+      objetos.forEach((o) => {
+        o.material = material;
+        o.visible = true;
+      });
+      renderer.render(cena, camera);
+      objetos.forEach((o) => (o.visible = false));
+      await fatiar();
+    }
+    antes.forEach((e, o) => Object.assign(o, e));
+  }
+
+  // Espera a página terminar de abrir e o navegador ficar livre, para o 3D não disputar o primeiro desenho.
+  function quandoLivre() {
+    return new Promise((ok) => {
+      const livre = () => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1500 }) : setTimeout(ok, 200));
+      if (document.readyState === 'complete') livre();
+      else addEventListener('load', livre, { once: true });
+    });
+  }
+
   // ---------- carregamento ----------
 
   let promessaThree = null;
@@ -66,7 +150,7 @@
   }
 
   // Luz de estúdio refletida nas superfícies: caixas de luz numa sala escura, gerada uma vez (o mesmo recurso da câmera).
-  function ambienteDeEstudio(THREE, renderer) {
+  async function ambienteDeEstudio(THREE, renderer) {
     const sala = new THREE.Scene();
     const lixo = [];
     const malha = (geo, mat) => (lixo.push(geo, mat), new THREE.Mesh(geo, mat));
@@ -82,6 +166,13 @@
     caixa(1.6, 9, -8, 1, -4, 2.2);
     caixa(12, 2.5, 0, -7, 3, 0.6);
     caixa(3, 3, 6, 4, 7, 1.8);
+    // O PMREM desenha a sala sem tom nem sRGB: compila assim antes, para o desenho dele achar os shaders prontos.
+    const { toneMapping, outputEncoding } = renderer;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.outputEncoding = THREE.LinearEncoding;
+    await compilar(renderer, sala, new THREE.PerspectiveCamera());
+    renderer.toneMapping = toneMapping;
+    renderer.outputEncoding = outputEncoding;
     const pmrem = new THREE.PMREMGenerator(renderer);
     const alvo = pmrem.fromScene(sala, 0.03);
     pmrem.dispose();
@@ -228,7 +319,8 @@
     iniciar() {
       if (this.iniciado) return;
       this.iniciado = true;
-      carregarThree()
+      quandoLivre()
+        .then(carregarThree)
         .then(() => (this.def.preparar3d ? this.def.preparar3d(this) : null))
         .then((extra) => this.montar(extra))
         .catch((e) => {
@@ -246,7 +338,7 @@
       this.montarLeve();
     }
 
-    montar(extra) {
+    async montar(extra) {
       const THREE = (this.THREE = window.THREE);
       const canvas = criar('canvas', 'objeto-canvas', this.palco);
       canvas.setAttribute('aria-hidden', 'true');
@@ -257,13 +349,18 @@
       this.pixelRatio = Math.min(window.devicePixelRatio || 1, fino ? 2 : 1.5);
       renderer.setPixelRatio(this.pixelRatio);
       this.cena3d = new THREE.Scene();
-      if (this.def.ambiente !== false) this.cena3d.environment = ambienteDeEstudio(THREE, renderer);
-      this.camera = new THREE.PerspectiveCamera(this.def.fov || 30, 1, 0.1, 80);
-      this.raycaster = new THREE.Raycaster();
-      this.obj = this.def.montar(this, extra);
-      this.ligarEventos();
       this.quadros = [];
       this.espera = 0;
+      await fatiar();
+      if (this.def.ambiente !== false) this.cena3d.environment = await ambienteDeEstudio(THREE, renderer);
+      await fatiar();
+      this.camera = new THREE.PerspectiveCamera(this.def.fov || 30, 1, 0.1, 80);
+      this.raycaster = new THREE.Raycaster();
+      // O objeto pode montar em etapas (montar assíncrono, com await H.fatiar()); this.obj só existe quando a cena está inteira.
+      const obj = await this.def.montar(this, extra);
+      await aquecer(renderer, this.cena3d, this.camera);
+      this.obj = obj;
+      this.ligarEventos();
       this.redimensionar();
       this.dica.hidden = false;
       this.el.classList.add('objeto--pronto');
@@ -365,7 +462,7 @@
     }
 
     ajustarLaco() {
-      const rodar = this.renderer && this.visivel && !document.hidden;
+      const rodar = this.renderer && this.obj && this.visivel && !document.hidden;
       if (rodar && !this.raf) {
         this.ultimo = performance.now();
         this.raf = requestAnimationFrame((t) => this.quadro(t));
@@ -416,5 +513,5 @@
     else montar();
   }
 
-  window.HGM3D = { registrar, Giro, criar, tela, limitar, movimentoReduzido };
+  window.HGM3D = { registrar, Giro, criar, tela, limitar, movimentoReduzido, fatiar };
 })();
