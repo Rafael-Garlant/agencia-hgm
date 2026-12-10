@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camisa FG7: teste de tecido | Agência HGM</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/icone.png" type="image/png">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="teste.css">
+</head>
+<body>
+<main id="conteudo">
+  <section class="teste-topo">
+    <div class="moldura">
+      <h1 class="titulo t-medio">Camisa FG7: teste de tecido</h1>
+      <p class="apoio" data-dica>Passe o mouse na camisa.</p>
+      <fieldset class="intensidade">
+        <legend class="rotulo">Intensidade</legend>
+        <div class="intensidade-opcoes">
+          <label><input type="radio" name="intensidade" value="sutil"><span>Sutil</span></label>
+          <label><input type="radio" name="intensidade" value="media" checked><span>Média</span></label>
+          <label><input type="radio" name="intensidade" value="marcada"><span>Marcada</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="bloco-projeto" aria-label="FG7">
+    <div class="moldura">
+      <div class="vitrines">
+        <div class="vitrine" data-luz>
+          <div class="peca" data-tecido>
+            <span class="vitrine-rotulo">Frente</span>
+            <img src="../web/PORTF%C3%93LIO/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20FG7/C%C3%B3pia%20de%20FRENTE%20FG7%20SEM%20FUNDO.webp" width="2000" height="2000" alt="Camisa FG7, frente">
+          </div>
+          <div class="peca" data-tecido>
+            <span class="vitrine-rotulo">Costas</span>
+            <img src="../web/PORTF%C3%93LIO/DESIGN/DESIGN%20DE%20UNIFORMES/JERSEY%20FG7/C%C3%B3pia%20de%20COSTAS%20FG7%20SEM%20FUNDO.webp" width="2000" height="2000" alt="Camisa FG7, costas">
+          </div>
+          <p class="vitrine-legenda"><span>Camisa</span><span>FG7</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas class="tecido-tela" aria-hidden="true"></canvas>
+<script src="../globo/lib/three.min.js"></script>
+<script src="tecido.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* Página de teste do tecido da camisa. A vitrine vem de ../css/site.css; aqui só o que muda. */
+
+.teste-topo { padding: clamp(40px, 7vw, 96px) 0 clamp(28px, 4vw, 48px); }
+.teste-topo .apoio { margin: 18px 0 28px; }
+.bloco-projeto { padding-bottom: clamp(48px, 8vw, 120px); }
+
+/* Seletor de intensidade: rádios nativos, para funcionar no teclado (setas) e no toque. */
+.intensidade { margin: 0; padding: 0; border: 0; min-width: 0; }
+.intensidade legend { padding: 0; margin-bottom: 10px; }
+.intensidade-opcoes { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; border: 1px solid var(--fio); border-radius: 999px; }
+.intensidade label { position: relative; cursor: pointer; }
+.intensidade input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.intensidade span {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border-radius: 999px; color: var(--suave); font-weight: 500; transition: background-color 0.25s, color 0.25s;
+}
+/* Marca de escolhido além da cor: o círculo vazio vira um sinal de certo. */
+.intensidade span::before {
+  content: ''; width: 14px; height: 14px; flex: none; border: 1.5px solid currentColor; border-radius: 50%; box-sizing: border-box;
+}
+.intensidade label:hover span { color: var(--branco); }
+.intensidade input:checked + span { background: var(--branco); color: var(--preto); font-weight: 650; }
+.intensidade input:checked + span::before {
+  width: 6px; height: 11px; margin: 0 4px 3px; border: solid currentColor; border-width: 0 2px 2px 0; border-radius: 0; transform: rotate(45deg);
+}
+.intensidade input:focus-visible + span { outline: 2px solid var(--branco); outline-offset: 3px; }
+
+/* A peça faz o papel do botão da vitrine do site, sem ampliar. */
+.vitrine .peca { position: relative; padding: clamp(28px, 3vw, 44px) clamp(12px, 6vw, 110px) clamp(12px, 2vw, 28px); touch-action: pan-y; }
+.vitrine .peca img { width: 100%; }
+.vitrine .peca.tecido img { opacity: 0; }
+
+.tecido-tela { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
