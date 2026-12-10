@@ -210,9 +210,11 @@
             caminho.rect(x, ln.y, c, ln.esp);
             continue;
           }
-          ctx.globalAlpha = 0.09 + perto * 0.55;
-          // Afasta para cima ou para baixo sem salto quando o mouse cruza a linha.
-          ctx.fillRect(x, ln.y + perto * 26 * Math.tanh(dyBase / 30), c, ln.esp + perto * 1.5);
+          // Afasta para cima ou para baixo e deixa o mouse sem nada; a faixa que ele cruza some antes de trocar de lado
+          // e reaparece do outro, para a troca não aparecer como pulo.
+          const s = Math.min(1, Math.abs(dyBase) / 10);
+          ctx.globalAlpha = (0.09 + perto * 0.55) * (1 - perto * (1 - s * s * (3 - 2 * s)));
+          ctx.fillRect(x, ln.y + perto * 26 * (dyBase < 0 ? -1 : 1), c, ln.esp + perto * 1.5);
         }
         if (caminho !== longe) {
           ctx.globalAlpha = 0.09 * e;
