@@ -184,6 +184,11 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--fio-forte); border-radius: 999px; background: transparent; cursor: pointer; font-weight: 600;
 }
 .abrir-menu svg { width: 18px; height: 18px; }
+/* Aberto, as três linhas viram um X: a de cima e a de baixo vão ao centro e giram, a do meio some. */
+.abrir-menu path { transform-origin: 10px 10px; transition: transform 0.35s var(--mola), opacity 0.2s; }
+.abrir-menu[aria-expanded="true"] path:nth-child(1) { transform: rotate(45deg) translateY(4px); }
+.abrir-menu[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
+.abrir-menu[aria-expanded="true"] path:nth-child(3) { transform: rotate(-45deg) translateY(-4px); }
 
 @media (max-width: 900px) {
   .abrir-menu { display: inline-flex; position: relative; z-index: 2; }
@@ -368,7 +373,8 @@ main, .rodape { position: relative; z-index: 1; }
   margin-top: clamp(32px, 5vw, 64px); max-width: 26ch; margin-inline: auto; text-align: center;
   font-size: clamp(1.75rem, 3.6vw, 3.2rem); line-height: 1.15; font-weight: 500; letter-spacing: -0.01em;
 }
-.palavra { display: inline-block; white-space: pre; }
+/* Inline, e não inline-block: dividir o parágrafo em palavras não muda as quebras de linha, e o texto não pula ao carregar. */
+.palavra { display: inline; white-space: pre; }
 .js .frase-rolagem .palavra { opacity: 0.18; transition: opacity 0.35s; }
 .js .frase-rolagem .palavra.acesa { opacity: 1; }
 
@@ -521,12 +527,27 @@ main, .rodape { position: relative; z-index: 1; }
 .foto { margin: 0; overflow: hidden; display: block; }
 .foto img { width: 100%; height: auto; transition: transform 1.2s var(--mola); }
 .foto:hover img { transform: scale(1.035); }
+/* Celular: as duas fotos de cada categoria lado a lado, no mesmo formato, para a seção não ocupar seis telas. */
+@media (max-width: 599px) {
+  .fotos-coluna { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .fotos-coluna > a.titulo-coluna { grid-column: 1 / -1; margin-bottom: 4px; }
+  .foto img { aspect-ratio: 3 / 4; object-fit: cover; }
+}
 .paralaxe { will-change: transform; }
 
 /* ---------- depoimentos ---------- */
 
 .depoimentos { display: grid; gap: 16px; }
 @media (min-width: 900px) { .depoimentos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Abaixo de 900 px, os depoimentos correm de lado, com o próximo aparecendo na borda para mostrar que tem mais. */
+@media (max-width: 899px) {
+  .depoimentos {
+    grid-auto-flow: column; grid-auto-columns: min(85%, 420px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    overscroll-behavior-x: contain; margin: 0 calc(-1 * var(--m)); padding: 0 var(--m) 4px; scroll-padding-inline: var(--m);
+  }
+  .depoimentos::-webkit-scrollbar { display: none; }
+  .depoimento { scroll-snap-align: start; }
+}
 .cartao {
   position: relative; padding: clamp(28px, 3.4vw, 48px); background: var(--superficie); border: 1px solid var(--fio);
   overflow: hidden; isolation: isolate; transform-style: preserve-3d; transition: transform 0.6s var(--mola);
@@ -576,6 +597,15 @@ main, .rodape { position: relative; z-index: 1; }
 .trilha a:hover { color: var(--branco); }
 .trilha li + li::before { content: ''; display: inline-block; width: 10px; height: 2px; margin-right: 10px; vertical-align: middle; background: var(--fio-forte); transform: skewX(var(--inclinacao)); }
 .trilha [aria-current] { color: var(--branco); }
+/* Tela de toque: área de toque de 44 px nos links pequenos, sem mudar o desenho (o enchimento é devolvido pela margem). */
+@media (pointer: coarse) {
+  .trilha { row-gap: 18px; }
+  .trilha a, .marca { display: inline-block; padding: 10px 0; margin: -10px 0; }
+  .rodape nav ul { gap: 0; }
+  .rodape nav a { display: inline-block; padding: 9px 0; }
+  .rodape .final a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+  .objeto-modos .objeto-modo { min-height: 44px; }
+}
 .capa .apoio { margin-top: 24px; }
 .capa-linha { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
 .capa-dados { color: var(--suave); font-size: 0.95rem; }
@@ -833,7 +863,14 @@ main, .rodape { position: relative; z-index: 1; }
   :root { --topo: 64px; }
   .marca img { height: 24px; }
   .secao { padding: 80px 0; }
-  .area { min-height: 360px; padding: 22px; }
+  /* Imagem em cima e texto embaixo: por cima da imagem, o nome e as categorias ficavam difíceis de ler. */
+  .area { min-height: 0; padding: 0 22px 22px; }
+  .area::before { display: none; }
+  .area-fundo { position: relative; inset: auto; z-index: 0; height: 200px; margin: 0 -22px 20px; overflow: hidden; }
+  .area-fundo img { height: 100%; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+  .area-fundo--video { padding-bottom: 0; }
+  .area-fundo--video img { -webkit-mask-image: none; mask-image: none; }
+  .area .ir { top: 18px; right: 18px; background: rgba(0, 0, 0, 0.55); }
   .visor-nome strong { font-size: 1.2rem; }
   .visor { padding: 12px; }
   .numero { gap: 14px; }

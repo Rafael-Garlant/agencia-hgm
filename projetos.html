@@ -19,6 +19,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/icone.png" type="image/png">
+<script>
+/* A fonte começa a baixar junto com a página. Por file:// o navegador recusa o pedido antecipado de fonte e ela nem carregaria. */
+if (location.protocol !== 'file:') { var f = document.createElement('link'); f.rel = 'preload'; f.as = 'font'; f.type = 'font/woff2'; f.crossOrigin = ''; f.href = 'fontes/saira-larguras.woff2'; document.head.appendChild(f); }
+</script>
 <link rel="stylesheet" href="css/site.css">
 <script>
 /* Tela de carregamento, decidida antes do primeiro desenho: a completa no primeiro acesso em 24 h ou com ?intro, senão a rápida (js/carregamento.js). */
@@ -46,7 +50,7 @@
 <header class="topo">
   <div class="moldura">
     <a class="marca" href="index.html" aria-label="Agência HGM, início"><img src="web/LOGOTIPO%20HGM/Ag%C3%AAncia%20HGM%20Extenso.webp" alt="Agência HGM" width="1793" height="342"></a>
-    <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span>Menu</span></button>
+    <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14"/><path d="M3 10h14"/><path d="M3 14h14"/></svg><span>Menu</span></button>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="index.html">Início</a>
       <a href="projetos.html?area=design">Design</a>
