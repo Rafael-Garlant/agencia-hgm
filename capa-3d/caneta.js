@@ -229,12 +229,30 @@
     base.dispose();
     // Curva a pena em volta de um cilindro de raio R: a frente fica em z = FRENTE.
     const R = 1.5, FRENTE = 0.36, p = geo.attributes.position.array;
+    // Frente e verso, antes de curvar: 1 e -1.
+    const tampa = new Int8Array(p.length / 9);
+    for (let t = 0; t < tampa.length; t++) {
+      const z = [p[t * 9 + 2], p[t * 9 + 5], p[t * 9 + 8]];
+      if (z.every((v) => Math.abs(v - PROF - CHANFRO) < 1e-5)) tampa[t] = 1;
+      else if (z.every((v) => Math.abs(v + CHANFRO) < 1e-5)) tampa[t] = -1;
+    }
     for (let i = 0; i < p.length; i += 3) {
       const a = p[i] / R, r = R + (p[i + 2] - PROF - CHANFRO);
       p[i] = r * Math.sin(a);
       p[i + 2] = r * Math.cos(a) - R + FRENTE;
     }
     suavizar(THREE, geo, 50);
+    // Na frente e no verso, a normal exata do cilindro: a média com o chanfro, puxada pelos triângulos compridos, mancha a pena.
+    const n = geo.attributes.normal.array;
+    for (let t = 0; t < tampa.length; t++) {
+      if (!tampa[t]) continue;
+      for (let i = t * 9; i < t * 9 + 9; i += 3) {
+        const a = Math.atan2(p[i], p[i + 2] - FRENTE + R);
+        n[i] = tampa[t] * Math.sin(a);
+        n[i + 1] = 0;
+        n[i + 2] = tampa[t] * Math.cos(a);
+      }
+    }
     return geo;
   }
 
@@ -360,7 +378,12 @@
 
     const giro = new H.Giro({ pitchMin: -0.4, pitchMax: 0.4 });
     let tempo = 0, entrada = 0;
-    const alvos = [modelo];
+    // Alvo invisível do toque, do tamanho da caneta: o raio passaria pela fenda e entre as alças. O Raycaster não olha visible.
+    const alvo = new THREE.Mesh(new THREE.BoxGeometry(2 * MEIA_LARGURA, TOPO - FUNDO, 0.9));
+    alvo.position.y = (TOPO + FUNDO) / 2;
+    alvo.visible = false;
+    modelo.add(alvo);
+    const alvos = [alvo];
 
     return {
       tracar: () => tracar(true),

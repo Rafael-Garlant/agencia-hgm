@@ -83,11 +83,13 @@
 
 /* ---------- caneta, versão leve ---------- */
 
+/* Flex, não grid: na linha automática do grid, a altura em % do SVG não vale e ele sai do tamanho natural. */
 .caneta-leve {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
@@ -154,6 +156,22 @@
   color: var(--suave);
   font-size: 0.75rem;
   line-height: 1.2;
+}
+
+/* Celular: monitor menor, para a linha do tempo ter lugar e o nome do vídeo não passar da cena. */
+@media (max-width: 559px) {
+  .objeto--linha .objeto-canvas {
+    --linha-mascara: linear-gradient(to right, transparent var(--sangra), #000 calc(var(--sangra) + 60px), #000 calc(100% - var(--sangra) - 150px), transparent calc(100% - var(--sangra) - 100px));
+  }
+  .linha-monitor {
+    width: 88px;
+  }
+  .linha-monitor-nome {
+    font-size: 0.9rem;
+  }
+  .linha-monitor-cat {
+    display: none;
+  }
 }
 
 /* ---------- linha do tempo, versão leve: o monitor em cima e os blocos numa faixa que desliza ---------- */

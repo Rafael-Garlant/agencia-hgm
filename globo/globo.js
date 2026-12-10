@@ -603,7 +603,7 @@
 
       // Corpo
       const corpo = (this.corpo = new THREE.Mesh(
-        new THREE.SphereGeometry(1, 96, 64),
+        new THREE.SphereGeometry(1, mouseFino.matches ? 96 : 64, mouseFino.matches ? 64 : 40),
         new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT_CORPO, fragmentShader: FRAG_CORPO, transparent: true, depthWrite: true })
       ));
       corpo.renderOrder = 0;

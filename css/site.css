@@ -577,6 +577,8 @@ main, .rodape { position: relative; z-index: 1; }
 /* Páginas das áreas: o objeto 3D (camera/ na Fotografia, capa-3d/ no Design e no Audiovisual) fica na capa, à direita
    do título; abaixo de 900 px, sob ele. --objeto-altura é a altura da cena; o mínimo reserva o lugar enquanto ele não monta. */
 .capa--objeto .capa-linha { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px clamp(32px, 4vw, 72px); align-items: center; }
+/* O clarão da câmera é maior que a cena e alargava a página de lado. */
+.capa--objeto { overflow-x: clip; }
 .capa--objeto .capa-dados { margin-top: 20px; }
 .capa-objeto { --objeto-altura: clamp(220px, 60vw, 360px); --objeto-rodape: 140px; position: relative; z-index: 3; min-height: calc(var(--objeto-altura) + var(--objeto-rodape)); }
 .capa-objeto[data-capa3d] { --objeto-rodape: 56px; }
