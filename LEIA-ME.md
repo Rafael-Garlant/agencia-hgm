@@ -58,6 +58,6 @@ O script curto no `<head>` de cada página escolhe a versão antes do primeiro d
 As cores e a largura ficam no `:root` de `css\site.css`: `--rolagem-largura`, `--rolagem-largura-firefox`, `--rolagem-trilho`, `--rolagem-polegar` e `--rolagem-polegar-foco`.
 
 ## Ao ir para hgmdesign.com.br
-- Tire `<meta name="robots" content="noindex">` de todas as páginas (`index`, `projetos`, `sobre`, `contato`, `privacidade`).
+- Tire `<meta name="robots" content="noindex">` de todas as páginas (`index`, `projetos`, `sobre`, `contato`, `privacidade`). O `404.html` fica com ele: é a página de endereço que não existe.
 - Troque `https://rafael-garlant.github.io/agencia-hgm/` por `https://hgmdesign.com.br/` no `og:image` das mesmas páginas.
 - A política de privacidade é provisória: a HGM revisa o texto em `privacidade.html`.

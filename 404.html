@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* O GitHub Pages serve esta página em qualquer endereço que não existe, até em pasta funda: a base leva os caminhos para a raiz do site. */
+(function () {
+  if (location.protocol === 'file:') return;
+  var b = document.createElement('base');
+  b.href = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
+  document.head.appendChild(b);
+})();
+</script>
+<title>Página não encontrada | Agência HGM</title>
+<!-- Esta fica com noindex mesmo depois do lançamento: é a página de endereço que não existe. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icone.png" type="image/png">
+<script>
+/* A fonte começa a baixar junto com a página. Por file:// o navegador recusa o pedido antecipado de fonte e ela nem carregaria. */
+if (location.protocol !== 'file:') { var f = document.createElement('link'); f.rel = 'preload'; f.as = 'font'; f.type = 'font/woff2'; f.crossOrigin = ''; f.href = 'fontes/saira-larguras.woff2'; document.head.appendChild(f); }
+</script>
+<link rel="stylesheet" href="css/site.css">
+<script>
+/* Tela de carregamento, decidida antes do primeiro desenho: a completa no primeiro acesso em 24 h ou com ?intro, senão a rápida (js/carregamento.js). */
+(function (h) {
+  h.classList.add('js');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var agora = Date.now(), antes = 0;
+  try {
+    antes = +localStorage.getItem('hgm-visita') || 0;
+    localStorage.setItem('hgm-visita', agora);
+  } catch (e) {
+    // Sem armazenamento (Safari antigo em navegação privada): quem veio de outra página do site já viu a completa.
+    if (document.referrer.indexOf(location.protocol + '//' + location.host + '/') === 0) antes = agora;
+  }
+  var completa = /[?&]intro(=|&|$)/.test(location.search) || agora - antes > 864e5;
+  h.classList.add('carregando', completa ? 'carrega-completo' : 'carrega-rapido');
+})(document.documentElement);
+</script>
+</head>
+<body>
+<script src="dados/logo-3d.js"></script>
+<script src="js/carregamento.js"></script>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<script>
+/* Com a base na raiz, "#conteudo" apontaria para o início do site em vez de descer nesta página. */
+document.querySelector('.pular').setAttribute('href', location.pathname + location.search + '#conteudo');
+</script>
+
+<header class="topo">
+  <div class="moldura">
+    <a class="marca" href="index.html" aria-label="Agência HGM, início"><img src="web/LOGOTIPO%20HGM/Ag%C3%AAncia%20HGM%20Extenso.webp" alt="Agência HGM" width="1793" height="342"></a>
+    <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14"/><path d="M3 10h14"/><path d="M3 14h14"/></svg><span>Menu</span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="index.html">Início</a>
+      <a href="projetos.html?area=design">Design</a>
+      <a href="projetos.html?area=audiovisual">Audiovisual</a>
+      <a href="projetos.html?area=fotografia">Fotografia</a>
+      <span class="separador" aria-hidden="true"></span>
+      <a href="sobre.html">Sobre nós</a>
+      <a class="botao botao--vazado" href="contato.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14v10H3z"/><path d="M3 5l7 6 7-6"/></svg>Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="capa chamada" style="padding-bottom:clamp(88px, 12vw, 180px)">
+    <img class="chamada-fundo" src="web/LOGOTIPO%20HGM/s%C3%B3%20%C3%ADcone.webp" alt="" width="448" height="336">
+    <div class="moldura">
+      <p class="rotulo revela">Erro 404</p>
+      <h1 class="titulo t-grande titulo-revela" style="margin-top:20px">
+        <span class="linha"><span>Página não</span></span>
+        <span class="linha"><span>encontrada</span></span>
+      </h1>
+      <p class="apoio revela">O endereço pode ter mudado ou estar digitado errado.</p>
+      <div class="botoes revela">
+        <a class="botao" href="index.html" data-ima="0.45"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9.5 10 4l7 5.5"/><path d="M5 8v8h10V8"/></svg>Voltar ao início</a>
+      </div>
+      <div class="revela" style="margin-top:44px">
+        <p class="rotulo">Ou veja os projetos</p>
+        <div class="botoes" style="margin-top:12px;gap:8px 28px">
+          <a class="link-seta" href="projetos.html?area=design">Design<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="link-seta" href="projetos.html?area=audiovisual">Audiovisual<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="link-seta" href="projetos.html?area=fotografia">Fotografia<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="moldura">
+    <div><img src="web/LOGOTIPO%20HGM/Ag%C3%AAncia%20HGM%20Extenso.webp" alt="Agência HGM" width="1793" height="342" loading="lazy"></div>
+    <nav aria-label="Projetos no rodapé">
+      <h2>Projetos</h2>
+      <ul>
+        <li><a href="projetos.html?area=design">Design</a></li>
+        <li><a href="projetos.html?area=audiovisual">Audiovisual</a></li>
+        <li><a href="projetos.html?area=fotografia">Fotografia</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Agência no rodapé">
+      <h2>Agência</h2>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre nós</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="privacidade.html">Política de privacidade</a></li>
+      </ul>
+    </nav>
+    <p class="final"><span>© <span data-ano>2026</span> Agência HGM</span><span>Site por <a href="https://www.instagram.com/rafaelgarlant/" target="_blank" rel="noopener">@rafaelgarlant<span class="vh"> (Instagram, abre em outra aba)</span></a></span><span>Criando o extraordinário a partir do comum</span></p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
