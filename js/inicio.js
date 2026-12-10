@@ -113,6 +113,8 @@
     let L = 0, A = 0, dpr = 1, linhas = [], espaco = 16;
     let mx = -9999, my = -9999, alvoX = -9999, alvoY = -9999;
     let visivel = true, raf = 0, inicio = 0, antes = 0, lentos = 0, quadros = 0, ultimo = 0, mexeu = 0;
+    // forca: o quanto o mouse afasta as faixas agora; sobe ao entrar e desce ao sair, sem liga e desliga seco.
+    let dentro = false, forca = 0;
 
     function gerar() {
       const r = secao.getBoundingClientRect();
@@ -152,9 +154,13 @@
       if (!inicio) inicio = t;
       const dt = antes ? t - antes : 16;
       antes = t;
-      // Sem mouse (ou parado há 1 s) e com a entrada pronta, as faixas só deslizam, menos de 1 px por quadro: 30 quadros bastam.
-      if (movimento && (mx < -999 || t - mexeu > 1000) && t - inicio > linhas.length * 9 + 1100 && t - ultimo < 30) return seguir();
+      // Sem mouse (ou parado há 1 s, já assentado) e com a entrada pronta, as faixas só deslizam, menos de 1 px por quadro: 30 quadros bastam.
+      const assentado = t - mexeu > 1000 && Math.abs(forca - (dentro ? 1 : 0)) < 0.01;
+      if (movimento && assentado && t - inicio > linhas.length * 9 + 1100 && t - ultimo < 30) return seguir();
+      const passo = Math.min(100, t - ultimo);
       ultimo = t;
+      forca = movimento ? forca + ((dentro ? 1 : 0) - forca) * (1 - Math.exp(-passo / 220)) : 0;
+      if (!dentro && forca < 0.005) { forca = 0; mx = my = alvoX = alvoY = -9999; }
       // Computador fraco: se os quadros demoram, metade das linhas.
       if (movimento) {
         quadros++;
@@ -198,14 +204,15 @@
           if (!linhaLonge) {
             const dx = x + c / 2 - rx;
             const d2 = dx * dx + dyBase * dyBase;
-            perto = d2 < R * R * 4 ? Math.exp(-d2 / (R * R)) : 0;
+            perto = d2 < R * R * 4 ? forca * Math.exp(-d2 / (R * R)) : 0;
           }
           if (perto < 0.02) {
             caminho.rect(x, ln.y, c, ln.esp);
             continue;
           }
           ctx.globalAlpha = 0.09 + perto * 0.55;
-          ctx.fillRect(x, ln.y + perto * 26 * (dyBase < 0 ? -1 : 1), c, ln.esp + perto * 1.5);
+          // Afasta para cima ou para baixo sem salto quando o mouse cruza a linha.
+          ctx.fillRect(x, ln.y + perto * 26 * Math.tanh(dyBase / 30), c, ln.esp + perto * 1.5);
         }
         if (caminho !== longe) {
           ctx.globalAlpha = 0.09 * e;
@@ -216,7 +223,7 @@
       ctx.fill(longe);
       ctx.globalAlpha = 1;
       // Logo gira de leve para o mouse; com o logo 3D (js/logo-3d.js) quem gira é ele.
-      if (fino && movimento && mx > -999 && !caixaLogo.classList.contains('tem-3d')) {
+      if (fino && movimento && dentro && !caixaLogo.classList.contains('tem-3d')) {
         const px = mx / L - 0.5, py = my / A - 0.5;
         logo.style.transform = 'rotateY(' + (px * 16).toFixed(2) + 'deg) rotateX(' + (-py * 12).toFixed(2) + 'deg) translate3d(' + (px * 18).toFixed(1) + 'px,' + (py * 12).toFixed(1) + 'px,0)';
       }
@@ -239,9 +246,11 @@
         alvoX = e.clientX - r.left;
         alvoY = e.clientY - r.top;
         mexeu = performance.now();
+        dentro = true;
         if (mx < -999) { mx = alvoX; my = alvoY; }
       }, { passive: true });
-      secao.addEventListener('pointerleave', () => { alvoX = -9999; alvoY = -9999; mx = -9999; my = -9999; logo.style.transform = ''; });
+      // Ao sair, as faixas voltam devagar ao lugar, a partir de onde o mouse estava.
+      secao.addEventListener('pointerleave', () => { dentro = false; logo.style.transform = ''; });
     }
     let espera = 0;
     addEventListener('resize', () => {
