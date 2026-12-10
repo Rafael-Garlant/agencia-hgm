@@ -677,6 +677,8 @@ main, .rodape { position: relative; z-index: 1; }
 .item-imagem--video { display: flex; justify-content: center; align-items: center; gap: 12px; }
 .item-imagem--video i { position: relative; overflow: hidden; width: 22%; aspect-ratio: 9 / 16; border: 1px solid var(--fio-forte); transform: skewX(var(--inclinacao)); transition: transform 0.8s var(--mola); }
 .item-imagem--video i:nth-child(2) { width: 27%; background: rgba(255, 255, 255, 0.06); }
+/* Categoria com menos de três vídeos: a moldura sem capa some, para não parecer imagem que não carregou. */
+.item-imagem--video i:empty, .area-fundo--video i:empty { visibility: hidden; }
 .item:hover .item-imagem--video i:nth-child(1) { transform: skewX(var(--inclinacao)) translateX(-10px); }
 .item:hover .item-imagem--video i:nth-child(3) { transform: skewX(var(--inclinacao)) translateX(10px); }
 .item-imagem--video img { position: absolute; inset: 0; object-fit: cover; opacity: 0.75; transform: skewX(calc(var(--inclinacao) * -1)) scale(1.3); }
