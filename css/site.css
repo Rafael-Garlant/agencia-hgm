@@ -552,8 +552,13 @@ main, .rodape { position: relative; z-index: 1; }
 /* ---------- rodapé ---------- */
 
 .rodape { border-top: 1px solid var(--fio); padding: 56px 0 40px; }
-.rodape .moldura { display: grid; gap: 40px; }
-@media (min-width: 900px) { .rodape .moldura { grid-template-columns: 1.4fr 1fr 1fr; } }
+.rodape .moldura { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+/* No celular, a marca em cima e as duas listas lado a lado, para o rodapé não ficar comprido. */
+.rodape .moldura > div:first-child { grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .rodape .moldura { grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+  .rodape .moldura > div:first-child { grid-column: auto; }
+}
 .rodape img { height: 34px; width: auto; }
 .rodape nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .rodape nav a { text-decoration: none; color: var(--suave); transition: color 0.2s; }
@@ -606,6 +611,20 @@ main, .rodape { position: relative; z-index: 1; }
   .objeto-modo:not([aria-pressed="true"]):hover, .objeto-seta:hover { border-color: var(--fio-forte); background: rgba(255, 255, 255, 0.06); }
 }
 .objeto-dica { grid-row: 1; grid-column: 2; margin: 0; font-size: 12.5px; line-height: 1.35; color: var(--suave); }
+/* Celular: sem a dica, e as opções numa linha só, que desliza de lado até a borda da tela; o título fica só para leitor de tela. */
+@media (max-width: 559px) {
+  .objeto-dica { display: none; }
+  .objeto-modos {
+    flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin: 0 calc(-1 * var(--m)); padding: 2px 48px 2px var(--m);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  }
+  .objeto-modos::-webkit-scrollbar { display: none; }
+  .objeto-modo { flex: none; }
+  .objeto-modos-titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Sem a dica e com as opções numa linha, os controles da câmera ocupam menos. */
+  .capa-objeto { --objeto-rodape: 104px; }
+}
 
 /* Cartões de categoria e de projeto. */
 .grade { display: grid; gap: clamp(16px, 2vw, 28px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
