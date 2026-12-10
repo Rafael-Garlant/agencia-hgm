@@ -234,8 +234,6 @@
     const n = d.videos.length;
     const cena = o.cena3d;
     o.renderer.toneMappingExposure = 1;
-    // Sem o reflexo de estúdio: aqui ele clareia demais as superfícies escuras.
-    cena.environment = null;
     const chave = new THREE.DirectionalLight(0xffffff, 0.8);
     chave.position.set(-2, 6, 4);
     cena.add(chave, new THREE.HemisphereLight(0xffffff, 0x202020, 0.4));
@@ -411,6 +409,8 @@
     descricao: TEXTO.descricao,
     dica: TEXTO.dica,
     fov: 32,
+    // Sem o reflexo de estúdio: aqui ele clareia demais as superfícies escuras.
+    ambiente: false,
     ler,
     controles,
     leve,

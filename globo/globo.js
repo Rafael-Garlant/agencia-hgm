@@ -156,7 +156,7 @@
         if (!dentroDoAnel(lon, lat, aneis[0])) continue;
         let buraco = false;
         for (let h = 1; h < aneis.length && !buraco; h++) buraco = dentroDoAnel(lon, lat, aneis[h]);
-        if (!buraco) return i;
+        if (!buraco) return paises[i].indice;
       }
     }
     return -1;
@@ -623,9 +623,11 @@
       for (let lat = -90 + passo / 2; lat < 90; lat += passo, fileira++) {
         const n = Math.max(1, Math.round((360 * Math.cos(lat * GRAU)) / passo));
         const desloca = (fileira % 2) * 0.5;
+        // Só os países que cruzam esta latitude: a fileira inteira não testa o mundo todo ponto a ponto.
+        const naFaixa = paises.filter((p) => p.poligonos.some((pl) => lat >= pl.caixa[1] && lat <= pl.caixa[3]));
         for (let i = 0; i < n; i++) {
           const lon = -180 + ((i + desloca) * 360) / n;
-          const k = paisEm(paises, lat, lon);
+          const k = paisEm(naFaixa, lat, lon);
           if (k < 0) continue;
           const v = vetor(lat, lon, 1.003);
           pos.push(v[0], v[1], v[2]);
@@ -863,6 +865,8 @@
       this.inicioEntrada = null;
       this.tempo = 0;
       this.ultimo = 0;
+      this.calmo = false;
+      this.proximo = (t) => this.quadro(t);
       this.quadros = [];
       this.sujo = true;
     }
@@ -1184,7 +1188,7 @@
       const rodar = this.mundo && this.visivel && !document.hidden;
       if (rodar && !this.raf) {
         this.ultimo = performance.now();
-        this.raf = requestAnimationFrame((t) => this.quadro(t));
+        this.raf = requestAnimationFrame(this.proximo);
       } else if (!rodar && this.raf) {
         cancelAnimationFrame(this.raf);
         this.raf = 0;
@@ -1192,12 +1196,14 @@
     }
 
     quadro(agora) {
-      this.raf = requestAnimationFrame((t) => this.quadro(t));
+      this.raf = requestAnimationFrame(this.proximo);
+      // Só o pulso dos arcos e o giro sozinho: 30 quadros por segundo bastam e poupam a placa de vídeo.
+      if (this.calmo && !this.sujo && !this.precisaEscolher && !this.voo && !this.arrasto && agora - this.ultimo < 30) return;
       const dt = Math.min(0.05, Math.max(0, (agora - this.ultimo) / 1000));
       this.ultimo = agora;
       if (!this.largura) return;
       const mov = !movimentoReduzido.matches;
-      let mudou = this.sujo;
+      let mudou = this.sujo, anima = false;
       this.sujo = false;
 
       // Entrada
@@ -1248,7 +1254,7 @@
         if (mov && !this.cartaoAberto && this.entrada >= 1 && agora - this.ultimaInteracao > ESPERA_GIRO && this.hover < 0) {
           this.giro = Math.min(1, this.giro + dt * 0.5);
           this.lon -= GIRO * this.giro * dt;
-          mudou = true;
+          anima = true;
         }
       }
 
@@ -1271,7 +1277,7 @@
       }
 
       // Passar o mouse (também quando o globo gira sob o mouse parado)
-      if (this.mouse && (this.precisaEscolher || mudou) && !this.arrasto && !this.voo) {
+      if (this.mouse && (this.precisaEscolher || mudou || anima) && !this.arrasto && !this.voo) {
         this.precisaEscolher = false;
         const k = this.paisNoPonto(this.mouse);
         this.definirHover(k);
@@ -1285,10 +1291,11 @@
 
       if (mov) {
         this.tempo += dt;
-        mudou = true; // pulso e luz dos arcos
+        anima = true; // pulso e luz dos arcos
       }
 
-      if (mudou) this.desenhar();
+      if (mudou || anima) this.desenhar();
+      this.calmo = !mudou;
       this.medir(dt);
     }
 
@@ -1335,8 +1342,12 @@
         const x = (v.x * 0.5 + 0.5) * this.largura;
         const y = (-v.y * 0.5 + 0.5) * this.altura;
         const mostra = visivelRotulo && frente > 0.25 && (!r.item || r.item !== this.cartaoAberto);
-        r.el.style.opacity = mostra ? String(Math.min(1, (frente - 0.25) * 5)) : '0';
-        r.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+        // Só escreve o que mudou: rótulo escondido atrás do globo não pede estilo novo a cada quadro.
+        const op = mostra ? String(Math.min(1, (frente - 0.25) * 5)) : '0';
+        if (op !== r.op) r.el.style.opacity = r.op = op;
+        if (op === '0') return;
+        const tr = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+        if (tr !== r.tr) r.el.style.transform = r.tr = tr;
       });
     }
 

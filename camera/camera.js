@@ -644,7 +644,8 @@
         borracha: new THREE.MeshStandardMaterial({ color: 0x121212, roughness: 0.88, metalness: 0, bumpMap: T.serrilhado, bumpScale: 0.5 }),
         escala: new THREE.MeshStandardMaterial({ map: T.escala, metalness: 0.85, roughness: 0.38 }),
         tunel: new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.9, side: THREE.BackSide }),
-        vidro: new THREE.MeshPhysicalMaterial({ color: 0x07090c, metalness: 0, roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 3 }),
+        // Standard no lugar do verniz (clearcoat) do Physical: no vidro já liso, o mesmo reflexo, com o sombreamento mais barato.
+        vidro: new THREE.MeshStandardMaterial({ color: 0x07090c, metalness: 0, roughness: 0.03, envMapIntensity: 4 }),
         vidroInterno: new THREE.MeshStandardMaterial({ color: 0x10161c, metalness: 1, roughness: 0.12, envMapIntensity: 1.4 }),
         tela: new THREE.MeshStandardMaterial({ color: 0x060708, metalness: 0.3, roughness: 0.08, envMapIntensity: 1.6 }),
         janela: new THREE.MeshStandardMaterial({ map: T.fresnel, roughness: 0.3, metalness: 0, emissive: 0xffffff, emissiveIntensity: 0 }),
@@ -852,6 +853,7 @@
       this.tempo = 0;
       this.ultimo = 0;
       this.quadros = [];
+      this.espera = 0;
       this.sujo = true;
     }
 
@@ -1039,6 +1041,7 @@
       const mov = !movimentoReduzido.matches;
       let mudou = this.sujo;
       this.sujo = false;
+      let girou = false;
 
       // Entrada
       if (this.inicioEntrada !== null && this.entrada < 1) {
@@ -1079,7 +1082,7 @@
           this.yaw += GIRO * this.giroAuto * dt;
           // A inclinação volta devagar ao normal.
           this.pitch += (0 - this.pitch) * (1 - Math.exp(-dt * 0.8));
-          mudou = true;
+          girou = true;
         }
       }
 
@@ -1148,7 +1151,7 @@
       this.pitchAnterior = this.pitch;
 
       // Passar o mouse sobre as partes.
-      if (this.mouse && (this.precisaEscolher || mudou) && !this.arrasto) {
+      if (this.mouse && (this.precisaEscolher || mudou || girou) && !this.arrasto) {
         this.precisaEscolher = false;
         const p = this.parteNoPonto(this.mouse);
         this.definirHover(p || null);
@@ -1162,12 +1165,14 @@
         }
       });
 
-      if (mov) {
-        this.tempo += dt;
-        mudou = true; // flutuar
-      }
+      if (mov) this.tempo += dt; // flutuar
 
-      if (mudou) this.desenhar();
+      // Só flutuando e girando sozinha, ninguém vê diferença entre 60 e 30 quadros por segundo: desenha a metade.
+      this.espera += dt;
+      if (mudou || (mov && this.espera >= 1 / 30 - 0.004)) {
+        this.espera = 0;
+        this.desenhar();
+      }
       this.medir(dt);
     }
 

@@ -118,9 +118,14 @@
     let alvoY = BASE_Y, alvoX = BASE_X, giroY = alvoY, giroX = alvoX;
     let tempo = 0, antes = 0, raf = 0, visivel = true, ligado = true;
     // Giro do arrasto, somado ao do mouse; solto, segue com inércia e volta a zero devagar.
-    let arrasto = null, puxaY = 0, puxaX = 0, vY = 0, vX = 0;
+    let arrasto = null, puxaY = 0, puxaX = 0, vY = 0, vX = 0, calmo = false;
 
     function quadro(t) {
+      // Só o balanço lento se mexendo: 30 quadros por segundo bastam e poupam a placa de vídeo.
+      if (calmo && antes && t - antes < 30) {
+        raf = ligado && visivel && !document.hidden ? requestAnimationFrame(quadro) : 0;
+        return;
+      }
       const dt = antes ? Math.min(0.1, (t - antes) / 1000) : 0;
       antes = t;
       tempo += dt;
@@ -141,6 +146,8 @@
       // Balanço lento e pequeno, para o volume não sumir quando ninguém mexe.
       logo.rotation.set(giroX + puxaX + Math.sin(tempo * 0.37) * 1.5 * GRAU, giroY + puxaY + Math.sin(tempo * 0.29) * 3 * GRAU, 0);
       renderer.render(cena, camera);
+      calmo = !arrasto && Math.abs(vY) + Math.abs(vX) < 0.01 && Math.abs(alvoY - giroY) + Math.abs(alvoX - giroX) < 0.002 &&
+        Math.abs(puxaX) + Math.abs(puxaY - Math.round(puxaY / (2 * Math.PI)) * 2 * Math.PI) < 0.002;
       raf = ligado && visivel && !document.hidden ? requestAnimationFrame(quadro) : 0;
     }
 
@@ -164,6 +171,7 @@
       e.preventDefault();
       arrasto = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
       vY = vX = 0;
+      calmo = false;
       try {
         caixa.setPointerCapture(e.pointerId);
       } catch (x) {}
@@ -207,8 +215,9 @@
       const r = secao.getBoundingClientRect();
       alvoY = BASE_Y + ((e.clientX - r.left) / r.width - 0.5) * 2 * GIRO_Y;
       alvoX = BASE_X + ((e.clientY - r.top) / r.height - 0.5) * 2 * GIRO_X;
+      calmo = false;
     }, { passive: true });
-    secao.addEventListener('pointerleave', () => { alvoY = BASE_Y; alvoX = BASE_X; });
+    secao.addEventListener('pointerleave', () => { alvoY = BASE_Y; alvoX = BASE_X; calmo = false; });
     // Placa de vídeo reiniciada ou sem memória: volta a imagem.
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); desligar(); });
   }

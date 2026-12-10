@@ -134,8 +134,9 @@
   // ---------- objeto da capa ----------
 
   // O objeto (def) diz: rotulo, descricao e dica (textos), ler() (os dados; sem eles, nada aparece), controles(o) (os botões),
-  // leve(o) (a versão sem 3D), preparar3d(o) (opcional, promessa) e montar(o, extra) (a cena). leve e montar devolvem as ações
-  // que os botões chamam por o.acao(nome).
+  // leve(o) (a versão sem 3D), preparar3d(o) (opcional, promessa), ambiente (false: sem o reflexo de estúdio) e montar(o, extra)
+  // (a cena). leve e montar devolvem as ações que os botões chamam por o.acao(nome); com calmo() verdadeiro, a cena é desenhada
+  // a 30 quadros por segundo.
   let contador = 0;
 
   class Objeto {
@@ -256,12 +257,13 @@
       this.pixelRatio = Math.min(window.devicePixelRatio || 1, fino ? 2 : 1.5);
       renderer.setPixelRatio(this.pixelRatio);
       this.cena3d = new THREE.Scene();
-      this.cena3d.environment = ambienteDeEstudio(THREE, renderer);
+      if (this.def.ambiente !== false) this.cena3d.environment = ambienteDeEstudio(THREE, renderer);
       this.camera = new THREE.PerspectiveCamera(this.def.fov || 30, 1, 0.1, 80);
       this.raycaster = new THREE.Raycaster();
       this.obj = this.def.montar(this, extra);
       this.ligarEventos();
       this.quadros = [];
+      this.espera = 0;
       this.redimensionar();
       this.dica.hidden = false;
       this.el.classList.add('objeto--pronto');
@@ -384,6 +386,10 @@
     desenhar(dt) {
       if (!this.largura) return;
       this.obj.quadro(dt);
+      // Só balançando, ninguém vê diferença entre 60 e 30 quadros por segundo: desenha a metade.
+      this.espera += dt;
+      if (dt && this.obj.calmo && this.obj.calmo() && this.espera < 1 / 30 - 0.004) return;
+      this.espera = 0;
       this.renderer.render(this.cena3d, this.camera);
     }
 

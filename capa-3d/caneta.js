@@ -285,7 +285,8 @@
 
     const metal = new THREE.MeshStandardMaterial({ color: 0xdedede, metalness: 1, roughness: 0.2, envMapIntensity: 1.4 });
     const branco = new THREE.MeshStandardMaterial({ color: 0xf2f2f2, metalness: 0, roughness: 0.34, envMapIntensity: 0.9 });
-    const grafite = new THREE.MeshPhysicalMaterial({ color: 0x2b2b2b, metalness: 0.2, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 1.1 });
+    // Standard mais liso no lugar do verniz (clearcoat) do Physical: o mesmo brilho, com o sombreamento mais barato.
+    const grafite = new THREE.MeshStandardMaterial({ color: 0x2b2b2b, metalness: 0.2, roughness: 0.2, envMapIntensity: 1.3 });
     const escuro = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6 });
     const cinza = new THREE.MeshStandardMaterial({ color: 0x9a9a9a, metalness: 0.6, roughness: 0.35 });
 
@@ -399,6 +400,12 @@
       },
       mover(pt, arrastando) {
         return !arrastando && !!o.tocar(pt, alvos);
+      },
+      // Só balançando: parada há menos de 2,5 s ou já de volta de frente.
+      calmo() {
+        if (entrada < 1 || traco.t < 1 || giro.arrastando || giro.vYaw || giro.vPitch) return false;
+        const volta = Math.abs(giro.yaw - Math.round(giro.yaw / (2 * Math.PI)) * 2 * Math.PI);
+        return volta < 0.02 || performance.now() - giro.ultima < 2500;
       },
       quadro(dt) {
         tempo += dt;
