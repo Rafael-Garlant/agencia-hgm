@@ -1,6 +1,6 @@
-// Núcleo dos objetos 3D da capa do Design (logo.js) e do Audiovisual (linha.js), no mesmo padrão da câmera da Fotografia
+// Núcleo dos objetos 3D da capa do Design (caneta.js) e do Audiovisual (linha.js), no mesmo padrão da câmera da Fotografia
 // (camera/): sem fundo, à direita do título, com os botões embaixo. Script comum (sem import): abre por file:// e no GitHub Pages.
-// Uso: <div data-capa3d="logo"></div>, capa-3d/capa-3d.css, este arquivo e depois o do objeto, que chama HGM3D.registrar.
+// Uso: <div data-capa3d="caneta"></div>, capa-3d/capa-3d.css, este arquivo e depois o do objeto, que chama HGM3D.registrar.
 // O Three.js é o do globo (globo/lib/three.min.js), baixado perto de o objeto aparecer; com movimento reduzido
 // e sem WebGL, cada objeto monta a versão leve dele, sem 3D.
 (function () {
