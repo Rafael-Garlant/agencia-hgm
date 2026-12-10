@@ -3,13 +3,12 @@
 (function () {
   'use strict';
 
+  // A intensidade vale só para o movimento sozinho; o mouse é sempre leve.
   const INTENSIDADES = {
-    sutil: { balanco: 0.75, onda: 0.85, luz: 0.9 },
-    media: { balanco: 1, onda: 1, luz: 1 },
-    marcada: { balanco: 1.7, onda: 1.8, luz: 1.4 },
+    sutil: { balanco: 0.75, luz: 0.9 },
+    media: { balanco: 1, luz: 1 },
+    marcada: { balanco: 1.7, luz: 1.4 },
   };
-  const ONDAS = 6;          // ondulações do dedo ao mesmo tempo, por camisa
-  const VIDA_ONDA = 1800;   // ms até a ondulação sumir
   const QUADRO_PARADO = 1000 / 30;
 
   const pecas = [];
@@ -53,11 +52,10 @@
   const geometria = new THREE.PlaneGeometry(1, 1, 96, 96);
 
   // Uniformes de todas as camisas: a troca de intensidade vale para todas na hora.
-  const comuns = { uTempo: { value: 0 }, uBalanco: { value: 1 }, uOnda: { value: 1 }, uLuz: { value: 1 } };
+  const comuns = { uTempo: { value: 0 }, uBalanco: { value: 1 }, uLuz: { value: 1 } };
   function escolher(nome) {
-    const i = INTENSIDADES[nome] || INTENSIDADES.media;
+    const i = INTENSIDADES[nome] || INTENSIDADES.marcada;
     comuns.uBalanco.value = i.balanco;
-    comuns.uOnda.value = i.onda;
     comuns.uLuz.value = i.luz;
     acordar();
   }
@@ -65,9 +63,8 @@
   escolher((document.querySelector('input[name="intensidade"]:checked') || {}).value);
 
   const VERTICE = `
-    uniform float uTempo, uBalanco, uOnda, uFase, uAspecto, uPressao;
+    uniform float uTempo, uBalanco, uFase, uAspecto, uRajada, uVento;
     uniform vec2 uDedo;
-    uniform vec4 uOndas[${ONDAS}];
     varying vec2 vUv;
     varying vec2 vInclina;
     varying float vAltura;
@@ -78,23 +75,19 @@
       // Pendurado pelos ombros: embaixo balança mais.
       float solto = 0.2 + 0.8 * (1.0 - p.y);
       // Dobras quase verticais, largas, que andam devagar de lado: brisa, não onda do mar.
-      float h = sin(p.x * 6.5 + p.y * 1.8 + t * 0.85) * 0.6
-              + sin(p.x * 10.5 - p.y * 2.6 - t * 0.55 + 1.7) * 0.3
-              + sin(p.y * 4.5 + t * 0.6 + 0.4) * 0.2;
-      h *= solto * 0.0055 * uBalanco;
+      float h = sin(p.x * 6.5 + p.y * 1.8 + t * 1.1) * 0.6
+              + sin(p.x * 10.5 - p.y * 2.6 - t * 0.7 + 1.7) * 0.3
+              + sin(p.y * 4.5 + t * 0.75 + 0.4) * 0.2;
+      h *= solto * 0.0105 * uBalanco;
 
+      // O mouse é uma brisa: dobras quase verticais que correm para o lado em que ele anda, só perto dele.
+      // Dobra reta e não anel: anel em volta do mouse deixava círculos no rastro.
       vec2 q = vec2(p.x * uAspecto, p.y);
-      // O dedo afunda o pano onde está.
       vec2 d0 = q - vec2(uDedo.x * uAspecto, uDedo.y);
-      h -= uPressao * uOnda * 0.011 * exp(-dot(d0, d0) / 0.006);
-      // Cada ondulação é uma crista só, larga, que abre e some rápido: muitas cristas viram água.
-      for (int i = 0; i < ${ONDAS}; i++) {
-        vec4 o = uOndas[i];
-        float idade = uTempo - o.z;
-        if (o.w <= 0.0 || idade < 0.0) continue;
-        float x = distance(q, vec2(o.x * uAspecto, o.y)) - idade * 0.32;
-        h += o.w * uOnda * 0.009 * exp(-idade * 2.4) * exp(-x * x / 0.01) * cos(x * 20.0);
-      }
+      float perto = exp(-d0.x * d0.x / 0.08 - d0.y * d0.y / 0.05);
+      float dobra = sin(q.x * 17.0 + q.y * 2.5 + sin(q.y * 6.0) * 0.6 - uVento) * 0.7
+                  + sin(q.x * 29.0 - q.y * 3.0 - uVento * 1.6 + 1.3) * 0.3;
+      h += uRajada * 0.007 * perto * (0.4 + 0.6 * (1.0 - p.y)) * dobra;
       return h;
     }
 
@@ -106,7 +99,7 @@
       vec3 p = position;
       // O pano puxa o desenho para onde afunda, e o pé da camisa vai de leve de um lado para o outro.
       p.xy -= inclina * 0.1;
-      p.x += sin((uTempo + uFase) * 0.5) * 0.006 * uBalanco * (1.0 - uv.y) * (1.0 - uv.y);
+      p.x += sin((uTempo + uFase) * 0.6) * 0.011 * uBalanco * (1.0 - uv.y) * (1.0 - uv.y);
       vInclina = inclina;
       vAltura = h;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
@@ -133,8 +126,6 @@
 
   document.querySelectorAll('[data-tecido]').forEach((el, i) => {
     const img = el.querySelector('img');
-    const ondas = [];
-    for (let k = 0; k < ONDAS; k++) ondas.push(new THREE.Vector4(0, 0, 0, 0));
     const material = new THREE.ShaderMaterial({
       vertexShader: VERTICE,
       fragmentShader: FRAGMENTO,
@@ -147,60 +138,54 @@
         uFase: { value: i * 2.3 },
         uAspecto: { value: 1 },
         uDedo: { value: new THREE.Vector2(0.5, 0.5) },
-        uPressao: { value: 0 },
-        uOndas: { value: ondas },
+        uRajada: { value: 0 },
+        uVento: { value: 0 },
       }, comuns),
     });
     const cena = new THREE.Scene();
     cena.add(new THREE.Mesh(geometria, material));
-    const peca = { el, img, material, cena, ondas, proxima: 0, pronta: false, dedo: null, pressao: 0, alvoPressao: 0, ultimaOnda: 0, ultimoPonto: null };
+    // rajada: força da brisa (0 a 1); sentido: para que lado ela corre; vento: o quanto as dobras já andaram.
+    const peca = { el, img, material, cena, pronta: false, dedo: null, quando: 0, dentro: false, rajada: 0, alvoRajada: 0, sentido: 1, sentidoAgora: 1, vento: 0 };
     pecas.push(peca);
 
     function ponto(e) {
       const r = img.getBoundingClientRect();
       return { x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height };
     }
-    function ondular(p, forca) {
-      const o = peca.ondas[peca.proxima];
-      o.set(p.x, p.y, comuns.uTempo.value, forca);
-      peca.proxima = (peca.proxima + 1) % ONDAS;
-      peca.ultimaOnda = performance.now();
-      peca.ultimoPonto = p;
-      acordar(VIDA_ONDA);
+    function tocar(p) {
+      // Brisa que nasce agora começa onde o mouse está, e não onde ele esteve.
+      if (peca.rajada < 0.02) material.uniforms.uDedo.value.set(p.x, p.y);
+      peca.dedo = p;
+      peca.dentro = true;
+      acordar(600);
     }
-
-    el.addEventListener('pointerenter', (e) => {
+    function seguir(e) {
       if (e.pointerType !== 'mouse') return;
-      const p = ponto(e);
-      peca.dedo = p;
-      peca.alvoPressao = 1;
-      ondular(p, 0.8);
-    });
-    el.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const p = ponto(e);
-      peca.dedo = p;
-      peca.alvoPressao = 1;
-      acordar(VIDA_ONDA);
-      const u = peca.ultimoPonto;
-      const andou = u ? Math.hypot(p.x - u.x, p.y - u.y) : 1;
-      if (andou > 0.03 && performance.now() - peca.ultimaOnda > 110) ondular(p, Math.min(1, Math.max(0.35, andou / 0.1)));
-    });
+      const p = ponto(e), agora = performance.now();
+      const u = peca.dedo, dt = (agora - peca.quando) / 1000;
+      // Quanto mais rápido o mouse passa, mais forte a brisa; parado em cima, ela fica fraca, mas não some.
+      if (u && dt > 0 && dt < 0.2) {
+        const vx = (p.x - u.x) / dt;
+        const v = Math.hypot(vx, (p.y - u.y) / dt);
+        peca.alvoRajada = Math.max(peca.alvoRajada, Math.min(1, 0.3 + v / 3));
+        if (Math.abs(vx) > 0.05) peca.sentido = Math.sign(vx);
+      }
+      peca.quando = agora;
+      tocar(p);
+    }
+    el.addEventListener('pointerenter', seguir);
+    el.addEventListener('pointermove', seguir);
     el.addEventListener('pointerleave', (e) => {
       if (e.pointerType !== 'mouse') return;
-      peca.alvoPressao = 0;
-      peca.ultimoPonto = null;
-      acordar(VIDA_ONDA);
+      peca.dentro = false;
+      acordar(600);
     });
-    // No toque, sem impedir a rolagem: a ondulação nasce no ponto e o pano afunda por um instante.
+    // No toque, sem impedir a rolagem: uma rajada curta no ponto tocado.
     el.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse') return;
-      const p = ponto(e);
-      peca.dedo = p;
-      peca.pressao = 0;
-      peca.alvoPressao = 1;
-      ondular(p, 1);
-      setTimeout(() => { peca.alvoPressao = 0; }, 220);
+      peca.alvoRajada = 0.9;
+      tocar(ponto(e));
+      setTimeout(() => { peca.dentro = false; }, 400);
     });
   });
 
@@ -298,14 +283,24 @@
     render.setScissorTest(true);
 
     const base = tela.getBoundingClientRect();
-    const suave = 1 - Math.exp(-dt * 12);
+    // A brisa sobe rápido e assenta devagar; a área dela segue o mouse um pouco atrás.
+    const segue = 1 - Math.exp(-dt * 4);
+    const sobe = 1 - Math.exp(-dt * 6);
+    const assenta = 1 - Math.exp(-dt * 1.5);
+    const vira = 1 - Math.exp(-dt * 3);
     visiveis.forEach((peca) => {
       if (!peca.pronta) return;
-      peca.pressao += (peca.alvoPressao - peca.pressao) * suave;
-      if (peca.pressao > 0.01) ativoAte = Math.max(ativoAte, agora + 100);
+      const calma = peca.dentro ? 0.3 : 0;
+      peca.alvoRajada += (calma - peca.alvoRajada) * assenta;
+      peca.rajada += (peca.alvoRajada - peca.rajada) * sobe;
+      peca.sentidoAgora += (peca.sentido - peca.sentidoAgora) * vira;
+      peca.vento += dt * peca.sentidoAgora * (2.5 + 4 * peca.rajada);
       const u = peca.material.uniforms;
-      if (peca.dedo) u.uDedo.value.lerp(peca.dedo, Math.min(1, suave * 1.5));
-      u.uPressao.value = peca.pressao;
+      if (peca.dedo) u.uDedo.value.lerp(peca.dedo, segue);
+      u.uRajada.value = peca.rajada;
+      u.uVento.value = peca.vento;
+      // Mouse parado em cima, a brisa fraca anda devagar: 30 quadros bastam.
+      if (Math.abs(peca.rajada - calma) > 0.01 || (peca.dedo && u.uDedo.value.distanceTo(peca.dedo) > 0.002)) ativoAte = Math.max(ativoAte, agora + 100);
 
       const r = peca.img.getBoundingClientRect();
       const x = r.left - base.left, y = base.bottom - r.bottom;
