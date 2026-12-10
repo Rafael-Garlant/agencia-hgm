@@ -4,7 +4,7 @@
   'use strict';
 
   const INTENSIDADES = {
-    sutil: { balanco: 0.55, onda: 0.7, luz: 0.75 },
+    sutil: { balanco: 0.75, onda: 0.85, luz: 0.9 },
     media: { balanco: 1, onda: 1, luz: 1 },
     marcada: { balanco: 1.7, onda: 1.8, luz: 1.4 },
   };
