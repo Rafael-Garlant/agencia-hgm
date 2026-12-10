@@ -112,7 +112,7 @@
     const ANGULO = -4 * Math.PI / 180;
     let L = 0, A = 0, dpr = 1, linhas = [], espaco = 16;
     let mx = -9999, my = -9999, alvoX = -9999, alvoY = -9999;
-    let visivel = true, raf = 0, inicio = 0, antes = 0, lentos = 0, quadros = 0;
+    let visivel = true, raf = 0, inicio = 0, antes = 0, lentos = 0, quadros = 0, ultimo = 0, mexeu = 0;
 
     function gerar() {
       const r = secao.getBoundingClientRect();
@@ -144,10 +144,17 @@
       }
     }
 
+    function seguir() {
+      raf = movimento && visivel && !document.hidden ? requestAnimationFrame(desenhar) : 0;
+    }
+
     function desenhar(t) {
       if (!inicio) inicio = t;
       const dt = antes ? t - antes : 16;
       antes = t;
+      // Sem mouse (ou parado há 1 s) e com a entrada pronta, as faixas só deslizam, menos de 1 px por quadro: 30 quadros bastam.
+      if (movimento && (mx < -999 || t - mexeu > 1000) && t - inicio > linhas.length * 9 + 1100 && t - ultimo < 30) return seguir();
+      ultimo = t;
       // Computador fraco: se os quadros demoram, metade das linhas.
       if (movimento) {
         quadros++;
@@ -213,7 +220,7 @@
         const px = mx / L - 0.5, py = my / A - 0.5;
         logo.style.transform = 'rotateY(' + (px * 16).toFixed(2) + 'deg) rotateX(' + (-py * 12).toFixed(2) + 'deg) translate3d(' + (px * 18).toFixed(1) + 'px,' + (py * 12).toFixed(1) + 'px,0)';
       }
-      raf = movimento && visivel && !document.hidden ? requestAnimationFrame(desenhar) : 0;
+      seguir();
     }
 
     function ligar() {
@@ -231,6 +238,7 @@
         const r = secao.getBoundingClientRect();
         alvoX = e.clientX - r.left;
         alvoY = e.clientY - r.top;
+        mexeu = performance.now();
         if (mx < -999) { mx = alvoX; my = alvoY; }
       }, { passive: true });
       secao.addEventListener('pointerleave', () => { alvoX = -9999; alvoY = -9999; mx = -9999; my = -9999; logo.style.transform = ''; });
