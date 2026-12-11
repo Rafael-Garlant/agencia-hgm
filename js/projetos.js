@@ -230,4 +230,17 @@
     if (document.documentElement.classList.contains('carregando')) document.addEventListener('hgm:carregado', baixar, { once: true });
     else baixar();
   }
+
+  // As camisas das vitrines viram tecido (js/tecido.js), também depois da tela de carregamento. O núcleo dos 3D vem antes,
+  // pela compilação do shader sem travar a tela.
+  if (main.querySelector('.vitrine')) {
+    const tecido = () => ['capa-3d/nucleo.js', 'js/tecido.js'].forEach((src) => {
+      const js = document.createElement('script');
+      js.src = src;
+      js.async = false;
+      document.body.appendChild(js);
+    });
+    if (document.documentElement.classList.contains('carregando')) document.addEventListener('hgm:carregado', tecido, { once: true });
+    else tecido();
+  }
 })();

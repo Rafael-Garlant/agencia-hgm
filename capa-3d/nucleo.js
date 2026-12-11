@@ -513,5 +513,5 @@
     else montar();
   }
 
-  window.HGM3D = { registrar, Giro, criar, tela, limitar, movimentoReduzido, fatiar };
+  window.HGM3D = { registrar, Giro, criar, tela, limitar, movimentoReduzido, fatiar, compilar };
 })();
