@@ -1,14 +1,14 @@
-/* Camisas das vitrines (projetos.js, modo camisas) viram tecido: balançam sozinhas e o mouse passa como uma brisa.
-   Um só canvas WebGL, fixo na tela, desenha cada camisa visível por cima da imagem dela, que fica invisível.
-   Sem WebGL, com movimento reduzido ou aberta direto do arquivo, a imagem fica parada. O teste está em teste-camisa/. */
+/* Camisas de uniforme (projetos.js, modo camisas: vitrines do projeto e cartões da lista) viram tecido: balançam
+   sozinhas e o mouse passa como uma brisa. Um só canvas WebGL, fixo na tela, desenha cada camisa visível por cima da
+   imagem dela, que fica invisível. Sem WebGL, com movimento reduzido ou aberta direto do arquivo, a imagem fica parada. */
 (function () {
   'use strict';
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Por file:// o navegador não deixa a imagem entrar no WebGL.
   if (location.protocol === 'file:') return;
-  const botoes = document.querySelectorAll('.vitrine button');
-  if (!botoes.length) return;
+  const lugares = document.querySelectorAll('.vitrine button, .item--camisa .item-imagem');
+  if (!lugares.length) return;
 
   // Intensidade "marcada" do teste, a escolhida pela HGM.
   const BALANCO = 1.7, LUZ = 1.4;
@@ -117,7 +117,7 @@
       }
     `;
 
-    botoes.forEach((el, i) => {
+    lugares.forEach((el, i) => {
       const img = el.querySelector('img');
       if (!img) return;
       const material = new THREE.ShaderMaterial({
@@ -140,12 +140,12 @@
       const cena = new THREE.Scene();
       cena.add(new THREE.Mesh(geometria, material));
       // rajada: força da brisa (0 a 1); sentido: para que lado ela corre; vento: o quanto as dobras já andaram.
-      // revelada: a vitrine já terminou de aparecer (.revela, js/site.js); até lá o tecido acompanha a opacidade dela.
-      const peca = { el, img, vitrine: el.closest('.vitrine'), material, cena, pronta: false, revelada: false, dedo: null, quando: 0, dentro: false, rajada: 0, alvoRajada: 0, sentido: 1, sentidoAgora: 1, vento: 0 };
+      // revelada: a entrada do bloco (.revela e .faixa-revela, js/site.js) já acabou e o tecido já cobriu a imagem.
+      const peca = { el, img, bloco: el.closest('.item, .vitrine') || el, material, cena, pronta: false, revelada: false, desde: 0, folga: null, aspecto: 1, dedo: null, quando: 0, dentro: false, rajada: 0, alvoRajada: 0, sentido: 1, sentidoAgora: 1, vento: 0 };
       pecas.push(peca);
 
       function ponto(e) {
-        const r = img.getBoundingClientRect();
+        const r = caixa(peca);
         return { x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height };
       }
       function tocar(p) {
@@ -185,6 +185,22 @@
       });
     });
 
+    // Onde a camisa está desenhada dentro da imagem: no cartão da lista ela tem margem e fica contida no quadro 4:3.
+    function caixa(peca) {
+      const r = peca.img.getBoundingClientRect(), f = peca.folga || { t: 0, r: 0, b: 0, l: 0 };
+      let x = r.left + f.l, y = r.top + f.t, w = r.width - f.l - f.r, h = r.height - f.t - f.b;
+      if (w / h > peca.aspecto) {
+        const nw = h * peca.aspecto;
+        x += (w - nw) / 2;
+        w = nw;
+      } else {
+        const nh = w / peca.aspecto;
+        y += (h - nh) / 2;
+        h = nh;
+      }
+      return { left: x, top: y, width: w, height: h };
+    }
+
     // Textura do tamanho exato em que a camisa aparece, sem mipmap: casa pixel a pixel e fica nítida; reduzida no 2D
     // em alta qualidade, a trama fina não ondula. E não do arquivo inteiro: com muitas camisas, a memória conta.
     function preparar(peca) {
@@ -198,7 +214,10 @@
       fonte.decode().catch(() => {}).then(() => {
         peca.preparando = false;
         if (!fonte.naturalWidth || !visiveis.has(peca)) return;
-        const largura = img.getBoundingClientRect().width * render.getPixelRatio();
+        const e = getComputedStyle(img);
+        peca.folga = { t: parseFloat(e.paddingTop), r: parseFloat(e.paddingRight), b: parseFloat(e.paddingBottom), l: parseFloat(e.paddingLeft) };
+        peca.aspecto = fonte.naturalWidth / fonte.naturalHeight;
+        const largura = caixa(peca).width * render.getPixelRatio();
         const lado = Math.min(fonte.naturalWidth, 2048, Math.ceil(largura));
         const quadro = document.createElement('canvas');
         quadro.width = lado;
@@ -263,7 +282,7 @@
       pedido = 0;
       if (document.hidden || !visiveis.size) return;
       pedido = requestAnimationFrame(laco);
-      // Parado, 30 quadros por segundo; com mouse, toque, rolagem ou a vitrine aparecendo, no ritmo da tela.
+      // Parado, 30 quadros por segundo; com mouse, toque, rolagem ou a camisa aparecendo, no ritmo da tela.
       if (agora >= ativoAte && agora - ultimo < QUADRO_PARADO - 4) return;
       desenhar(agora);
     }
@@ -290,12 +309,19 @@
       visiveis.forEach((peca) => {
         if (!peca.pronta) return;
         const u = peca.material.uniforms;
+        // O canvas fica na frente de tudo, até da faixa que descobre a imagem: o tecido espera a entrada do bloco acabar
+        // e cobre a imagem num esmaecimento curto; só então ela some.
         if (!peca.revelada) {
-          const o = peca.vitrine ? parseFloat(getComputedStyle(peca.vitrine).opacity) : 1;
-          if (o >= 0.999) peca.revelada = true;
-          else ativoAte = Math.max(ativoAte, agora + 100);
-          u.uOpacidade.value = Math.min(1, o);
-          if (o <= 0.001) return;
+          if (!peca.desde) {
+            const b = peca.bloco, faixa = peca.el.closest('.faixa-revela');
+            const entrou = (!b.classList.contains('revela') || b.classList.contains('visivel')) && (!faixa || faixa.classList.contains('visivel'));
+            if (!entrou || (b.getAnimations && b.getAnimations({ subtree: true }).some((a) => a.playState === 'running' && !(a.effect && a.effect.target === peca.img)))) return;
+            peca.desde = agora;
+          }
+          const o = Math.min(1, (agora - peca.desde) / 400);
+          u.uOpacidade.value = o * o * (3 - 2 * o);
+          ativoAte = Math.max(ativoAte, agora + 100);
+          if (o >= 1) peca.revelada = true;
         }
         const calma = peca.dentro ? 0.3 : 0;
         peca.alvoRajada += (calma - peca.alvoRajada) * assenta;
@@ -308,12 +334,12 @@
         // Mouse parado em cima, a brisa fraca anda devagar: 30 quadros bastam.
         if (Math.abs(peca.rajada - calma) > 0.01 || (peca.dedo && u.uDedo.value.distanceTo(peca.dedo) > 0.002)) ativoAte = Math.max(ativoAte, agora + 100);
 
-        const r = peca.img.getBoundingClientRect();
-        const x = r.left - base.left, y = base.bottom - r.bottom;
-        render.setViewport(x, y, r.width, r.height);
-        render.setScissor(x, y, r.width, r.height);
+        // Desenha na caixa da camisa e corta no quadro que a contém, como o overflow do cartão faria.
+        const c = caixa(peca), q = peca.el.getBoundingClientRect();
+        render.setViewport(c.left - base.left, base.bottom - c.top - c.height, c.width, c.height);
+        render.setScissor(q.left - base.left, base.bottom - q.bottom, q.width, q.height);
         render.render(peca.cena, camera);
-        if (!peca.el.classList.contains('tecido')) peca.el.classList.add('tecido');
+        if (peca.revelada && !peca.el.classList.contains('tecido')) peca.el.classList.add('tecido');
       });
     }
   }

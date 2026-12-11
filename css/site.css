@@ -707,7 +707,7 @@ main, .rodape { position: relative; z-index: 1; }
 .vitrine img { width: 100%; transition: transform 0.9s var(--mola); }
 .vitrine button:hover img { transform: translateY(-8px) scale(1.02); }
 /* Camisa em tecido (js/tecido.js): o canvas desenha por cima e a imagem some; o pano já se mexe, então sem o levantar do hover. */
-.vitrine button.tecido img { opacity: 0; transform: none; }
+.vitrine button.tecido img, .item-imagem.tecido img { opacity: 0; transform: none; }
 .tecido-tela { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 .vitrine-rotulo { position: absolute; left: 18px; top: 14px; font-size: 0.85rem; color: var(--suave); }
 .vitrine-legenda { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 14px 18px; border-top: 1px solid var(--fio); color: var(--suave); font-size: 0.9rem; }

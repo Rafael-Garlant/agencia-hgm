@@ -231,9 +231,9 @@
     else baixar();
   }
 
-  // As camisas das vitrines viram tecido (js/tecido.js), também depois da tela de carregamento. O núcleo dos 3D vem antes,
+  // As camisas de uniforme, nas vitrines e nos cartões, viram tecido (js/tecido.js), também depois da tela de carregamento. O núcleo dos 3D vem antes,
   // pela compilação do shader sem travar a tela.
-  if (main.querySelector('.vitrine')) {
+  if (main.querySelector('.vitrine, .item--camisa')) {
     const tecido = () => ['capa-3d/nucleo.js', 'js/tecido.js'].forEach((src) => {
       const js = document.createElement('script');
       js.src = src;
