@@ -9,6 +9,7 @@ HTML, CSS e JS puros, sem build e sem servidor. Abre com duplo clique no `index.
    - Fotografia: as fotos direto na pasta da categoria (cada categoria é uma galeria).
 2. Na raiz do site, rode `python ferramentas\gerar-versoes-800.py` e depois `node ferramentas\gerar-portfolio.mjs`, que reescreve `dados\portfolio.js` (ver "Versões de 800 px das imagens").
 3. Nome de exibição diferente do nome da pasta: acrescente em `NOMES`, no topo do gerador, e rode de novo.
+4. Fica fora do site, a pedido, mesmo estando no Drive: `FOTOGRAFIA\EVENTOS\EMI 1 (2)`.
 
 ## Versões de 800 px das imagens
 Cada imagem de `web\PORTFÓLIO\` com mais de 800 px de largura tem uma versão de 800 px em `web\800\`, no mesmo caminho (sempre `.webp`), para o celular não baixar 300 KB por cartão. O site usa `srcset`: a versão pequena nos cartões e a original onde a imagem aparece grande (apresentações) e no visualizador. Imagem de até 800 px usa a original.

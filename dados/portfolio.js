@@ -1,7 +1,7 @@
-// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-10. Não edite à mão: rode o gerador de novo.
+// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-11. Não edite à mão: rode o gerador de novo.
 // Script comum (não JSON) para o site abrir também com duplo clique, por file://.
 window.HGM_PORTFOLIO = {
- "gerado": "2026-12-10",
+ "gerado": "2026-12-11",
  "areas": [
   {
    "id": "design",
@@ -1394,13 +1394,6 @@ window.HGM_PORTFOLIO = {
        "a": 2000,
        "nome": "cão 22",
        "m": "web/800/FOTOGRAFIA/EVENTOS/c%C3%A3o%2022%20(2).webp"
-      },
-      {
-       "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/EVENTOS/EMI%201%20(2).webp",
-       "l": 1333,
-       "a": 2000,
-       "nome": "Emi 1",
-       "m": "web/800/FOTOGRAFIA/EVENTOS/EMI%201%20(2).webp"
       },
       {
        "src": "web/PORTF%C3%93LIO/FOTOGRAFIA/EVENTOS/IMG_7021-Aprimorado-NR%20(3).webp",
