@@ -296,6 +296,14 @@ main, .rodape { position: relative; z-index: 1; }
   .carrega-completo .carregamento-icone { width: 46%; }
   .carrega-completo .carregamento-nome { width: 100%; padding-bottom: 18.47%; margin: 10% 0 0; }
 }
+/* Início: a tela vira a abertura enquanto carrega. O js/carregamento.js leva o ícone, o nome e a barra ao lugar do logo, do título
+   e da frase; a cópia do título troca com o nome no caminho. Na saída nada se mexe, só some depois que as faixas passam. */
+.carrega-abertura .carregamento-icone, .carrega-abertura .carregamento-nome, .carrega-abertura .carregamento-barra, .carrega-abertura .carregamento-numero { transform-origin: 0 0; will-change: transform; }
+.carregamento-titulo { position: absolute; left: 0; top: 0; margin: 0; opacity: 0; transform-origin: 0 0; will-change: transform; pointer-events: none; }
+.carregamento-titulo .linha { white-space: nowrap; }
+.carrega-abertura.carregamento-sai .carregamento-centro { opacity: 0; transform: translate(-50%, -50%); transition: opacity 0.35s ease-out 0.6s; }
+.js .abertura.sem-entrada .entra-logo { animation: none; }
+.js .abertura.sem-entrada .titulo-revela .linha > span { transform: none; transition: none; }
 .carrega-rapido.carregamento-sai .carregamento-faixa { transition-duration: 0.42s; transition-delay: 0s; }
 .carrega-rapido.carregamento-sai .carregamento-faixa + .carregamento-faixa { transition-delay: 40ms; }
 .carrega-rapido.carregamento-sai .carregamento-centro { transform: translate(-50%, -50%); transition-duration: 0.18s; }
