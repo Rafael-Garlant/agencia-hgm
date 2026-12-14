@@ -29,8 +29,8 @@ Nenhum vídeo baixa sozinho: cartões e listas mostram a capa; no computador, a 
 
 ## Acrescentar um site
 A lista fica em `dados/sites.js`, que a página `sites.html`, o cartão do início e o bloco de Projetos leem. Para cada site:
-1. Tire dois prints da primeira tela: computador em 1600×1000 e celular em 390×664 com escala 2 (780×1328). A 1440 px, o logo do Studio R Decor sai cortado no próprio site.
-2. Salve em `web\SITES\<id>-pc.webp` e `web\SITES\<id>-celular.webp` e rode `python ferramentas\gerar-versoes-800.py`, que faz a versão de 800 px em `web\800\SITES\`.
+1. Tire os prints: a primeira tela do computador em 1600×1000 (o cartão de Projetos), a página inteira na mesma largura (a janela da página Sites, que desce sozinha) e a primeira tela do celular em 390×664 com escala 2 (780×1328). A 1440 px, o logo do Studio R Decor sai cortado no próprio site. Antes do print da página inteira, role até o fim, para o que aparece ao rolar estar na tela, e corte o que sair vazio: a parte presa da Z4U (que corre de lado enquanto se rola) e o feed do Instagram do Studio R Decor, cujas fotos o Instagram recusa (erro 403), saíam em branco. Reduza a página inteira para 1200 px de largura.
+2. Salve em `web\SITES\<id>-pc.webp`, `web\SITES\<id>-pagina.webp` e `web\SITES\<id>-celular.webp` e rode `python ferramentas\gerar-versoes-800.py`, que faz a versão de 800 px em `web\800\SITES\`.
 3. Copie um item em `dados/sites.js` e troque o id (o mesmo dos nomes das imagens), o nome, o tipo, o texto e o endereço.
 
 A capa do cartão do início é a `CAPA CRIAÇÃO DE SITES` do Drive (`PORTFÓLIO\CRIAÇÃO DE SITES`), em `web\SITES\capa.webp` (até 1200 px de largura). Trocou, rode o script das versões de 800 px e, se a altura mudar, acerte `HGM_SITES_CAPA` em `dados/sites.js`.

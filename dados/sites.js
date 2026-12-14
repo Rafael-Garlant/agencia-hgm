@@ -12,6 +12,7 @@ window.HGM_SITES = [
     url: 'https://z4uoutfit.com.br',
     dominio: 'z4uoutfit.com.br',
     pc: { src: 'web/SITES/z4u-pc.webp', l: 1600, a: 1000, m: 'web/800/SITES/z4u-pc.webp' },
+    pagina: { src: 'web/SITES/z4u-pagina.webp', l: 1200, a: 4127, m: 'web/800/SITES/z4u-pagina.webp' },
     celular: { src: 'web/SITES/z4u-celular.webp', l: 780, a: 1328 },
   },
   {
@@ -22,6 +23,7 @@ window.HGM_SITES = [
     url: 'https://www.studiordecor.com.br',
     dominio: 'studiordecor.com.br',
     pc: { src: 'web/SITES/studiordecor-pc.webp', l: 1600, a: 1000, m: 'web/800/SITES/studiordecor-pc.webp' },
+    pagina: { src: 'web/SITES/studiordecor-pagina.webp', l: 1200, a: 4022, m: 'web/800/SITES/studiordecor-pagina.webp' },
     celular: { src: 'web/SITES/studiordecor-celular.webp', l: 780, a: 1328 },
   },
 ];
