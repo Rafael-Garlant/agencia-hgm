@@ -70,7 +70,7 @@
   function cartaoProjeto(a, c, p, i) {
     const im = p.capa || p.imagens[0];
     const rotulo = c.modo === 'apresentacao' ? (p.forma === 'paginas' ? p.imagens.length + ' páginas' : 'Apresentação') : p.imagens.length + (p.imagens.length === 1 ? ' imagem' : ' imagens');
-    return '<a class="item revela' + (c.modo === 'camisas' ? ' item--camisa' : '') + (p.forma === 'paginas' ? ' item--paginas' : '') + '" style="--atraso:' + (i % 3) * 70 + 'ms" href="' + P.link(a, c, p) + '">' + ir +
+    return '<a class="item revela' + (c.modo === 'camisas' ? ' item--camisa' : '') + (c.modo === 'apresentacao' ? ' item--apresentacao' : '') + (p.forma === 'paginas' ? ' item--paginas' : '') + '" style="--atraso:' + (i % 3) * 70 + 'ms" href="' + P.link(a, c, p) + '">' + ir +
       '<div class="faixa-revela"><div class="item-imagem">' + (im ? P.img(im, p.nome) : '') + '</div></div>' +
       '<div class="item-texto"><strong>' + esc(p.nome) + '</strong><span>' + rotulo + '</span></div></a>';
   }

@@ -426,6 +426,8 @@ main, .rodape { position: relative; z-index: 1; }
     -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent); mask-image: linear-gradient(to bottom, #000 75%, transparent);
   }
   .area-fundo--video { padding: 28px 0; }
+  /* Sem texto por cima, a capa não precisa ficar escurecida. */
+  .area-fundo img, .area:hover .area-fundo img { opacity: 1; }
   .area .ir { top: 18px; right: 18px; background: rgba(0, 0, 0, 0.55); }
 }
 
@@ -688,6 +690,8 @@ main, .rodape { position: relative; z-index: 1; }
 .item .ir-mini svg { width: 18px; height: 18px; }
 .item:hover .ir-mini, .item:focus-visible .ir-mini { opacity: 1; transform: rotate(-45deg); }
 .item--paginas .item-imagem img { object-position: center; }
+/* Apresentação de marca: o cartão tem a proporção da capa (16:9), a primeira página; em 4:3 entrava o começo da página seguinte. */
+.item--apresentacao .item-imagem { aspect-ratio: 16 / 9; }
 .item-imagem--video { display: flex; justify-content: center; align-items: center; gap: 12px; }
 .item-imagem--video i { position: relative; overflow: hidden; width: 22%; aspect-ratio: 9 / 16; border: 1px solid var(--fio-forte); transform: skewX(var(--inclinacao)); transition: transform 0.8s var(--mola); }
 .item-imagem--video i:nth-child(2) { width: 27%; background: rgba(255, 255, 255, 0.06); }
