@@ -28,10 +28,10 @@ As capas que a HGM escolhe ficam na pasta `CAPAS` da área, no Drive (`DESIGN\CA
 Nenhum vídeo baixa sozinho: cartões e listas mostram a capa; no computador, a prévia muda começa depois de ~400 ms com o mouse parado em cima e para ao sair; na página do vídeo, o player só baixa ao tocar.
 
 ## Acrescentar um site
-A página `sites.html` é escrita à mão, sem gerador. Para cada site:
+A lista fica em `dados/sites.js`, que a página `sites.html`, o cartão do início e o bloco de Projetos leem. Para cada site:
 1. Tire dois prints da primeira tela: computador em 1600×1000 e celular em 390×664 com escala 2 (780×1328). A 1440 px, o logo do Studio R Decor sai cortado no próprio site.
 2. Salve em `web\SITES\<id>-pc.webp` e `web\SITES\<id>-celular.webp`, e a versão de 800 px do print do computador em `web\800\SITES\<id>-pc.webp`.
-3. Copie um `<article class="site">` em `sites.html` e troque o endereço, o nome, o tipo e o texto.
+3. Copie um item em `dados/sites.js` e troque o id (o mesmo dos nomes das imagens), o nome, o tipo, o texto e o endereço.
 
 ## Formulário
 A chave do Web3Forms fica em `js\config.js`, no campo `WEB3FORMS`. A HGM cria a conta grátis em web3forms.com com o e-mail que vai receber as mensagens. Sem a chave, o formulário confere os campos e avisa que o envio ainda não está ligado.

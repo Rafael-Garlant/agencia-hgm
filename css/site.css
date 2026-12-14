@@ -415,17 +415,28 @@ main, .rodape { position: relative; z-index: 1; }
 .area .ir svg { width: 20px; height: 20px; }
 .area:hover .ir { background: var(--branco); color: var(--preto); transform: rotate(-45deg); }
 .area .contagem { font-size: 0.9rem; color: var(--suave); margin-top: 6px; }
+/* Sites: cartão largo depois das três áreas, com os prints dos sites em dois quadros oblíquos à direita. */
+.area--sites { grid-column: 1 / -1; min-height: clamp(380px, 30vw, 460px); }
+.area-fundo--sites { display: flex; align-items: center; gap: 4%; padding: 0 6% 0 42%; }
+.area-fundo--sites i { position: relative; flex: 1; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--fio-forte); transform: skewX(var(--inclinacao)); transition: transform 0.9s var(--mola); }
+.area-fundo--sites i:first-child { transform: skewX(var(--inclinacao)) translateY(-8%); }
+.area-fundo.area-fundo--sites img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top; transform: skewX(calc(var(--inclinacao) * -1)) scale(1.15); }
+.area:hover .area-fundo--sites i:first-child { transform: skewX(var(--inclinacao)) translate(-10px, -8%); }
+.area:hover .area-fundo--sites i:last-child { transform: skewX(var(--inclinacao)) translateX(10px); }
+@media (min-width: 900px) { .area--sites::before { background: linear-gradient(to right, var(--superficie) 0%, var(--superficie) 30%, rgba(20, 20, 20, 0.4) 55%, rgba(0, 0, 0, 0) 75%); } .area--sites ul { max-width: 32%; } }
+
 /* Até o tablet, imagem em cima e texto embaixo: por cima da imagem, o nome e as categorias ficavam difíceis de ler. A capa fica em pé
    (4:5, até 70% da tela) e pelo centro, onde está o assunto: larga e baixa, como era, ela cortava o assunto. */
 @media (max-width: 899px) {
   .area { min-height: 0; padding: 0 22px 22px; }
   .area::before { display: none; }
   .area-fundo { position: relative; inset: auto; z-index: 0; margin: 0 -22px 20px; overflow: hidden; }
-  .area-fundo:not(.area-fundo--video) img {
+  .area-fundo:not(.area-fundo--video):not(.area-fundo--sites) img {
     display: block; height: auto; aspect-ratio: 4 / 5; max-height: 70svh; object-position: center; transform: none;
     -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent); mask-image: linear-gradient(to bottom, #000 75%, transparent);
   }
   .area-fundo--video { padding: 28px 0; }
+  .area-fundo--sites { padding: 88px 28px 28px; }
   /* Sem texto por cima, a capa não precisa ficar escurecida. */
   .area-fundo img, .area:hover .area-fundo img { opacity: 1; }
   .area .ir { top: 18px; right: 18px; background: rgba(0, 0, 0, 0.55); }
@@ -692,6 +703,7 @@ main, .rodape { position: relative; z-index: 1; }
 .item--paginas .item-imagem img { object-position: center; }
 /* Apresentação de marca: o cartão tem a proporção da capa (16:9), a primeira página; em 4:3 entrava o começo da página seguinte. */
 .item--apresentacao .item-imagem { aspect-ratio: 16 / 9; }
+.item--site .item-imagem { aspect-ratio: 16 / 10; }
 .item-imagem--video { display: flex; justify-content: center; align-items: center; gap: 12px; }
 .item-imagem--video i { position: relative; overflow: hidden; width: 22%; aspect-ratio: 9 / 16; border: 1px solid var(--fio-forte); transform: skewX(var(--inclinacao)); transition: transform 0.8s var(--mola); }
 .item-imagem--video i:nth-child(2) { width: 27%; background: rgba(255, 255, 255, 0.06); }
@@ -885,7 +897,7 @@ main, .rodape { position: relative; z-index: 1; }
 
 /* Cada site: o print do computador numa janela e o do celular por cima, no canto; o texto ao lado, alternando o lado. */
 .sites { display: grid; gap: clamp(72px, 10vw, 140px); }
-.site { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; }
+.site { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; scroll-margin-top: calc(var(--topo) + 24px); }
 @media (min-width: 900px) {
   .site { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   .site:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }

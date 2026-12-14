@@ -42,7 +42,7 @@ if (location.protocol !== 'file:') { var f = document.createElement('link'); f.r
 })(document.documentElement);
 </script>
 </head>
-<body>
+<body data-espera-dados>
 <script src="dados/logo-3d.js"></script>
 <script src="js/carregamento.js"></script>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -74,40 +74,7 @@ if (location.protocol !== 'file:') { var f = document.createElement('link'); f.r
 
   <section class="bloco-area" aria-label="Sites">
     <div class="moldura">
-      <div class="sites">
-      <article class="site revela" aria-labelledby="site-z4u">
-        <a class="site-telas" href="https://z4uoutfit.com.br" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <span class="site-janela">
-            <span class="site-barra"><i></i><i></i><i></i><span>z4uoutfit.com.br</span></span>
-            <img src="web/SITES/z4u-pc.webp" srcset="web/800/SITES/z4u-pc.webp 800w, web/SITES/z4u-pc.webp 1600w" sizes="(min-width: 1100px) 720px, 92vw" alt="" width="1600" height="1000" loading="lazy">
-          </span>
-          <span class="site-celular"><img src="web/SITES/z4u-celular.webp" alt="" width="780" height="1328" loading="lazy"></span>
-        </a>
-        <div class="site-texto">
-          <p class="rotulo">Marca de roupa</p>
-          <h2 class="titulo t-medio" id="site-z4u">Z4U Outfit</h2>
-          <p class="apoio">Loja da marca: “Z for you. Vista o caos urbano. Roupa que nasce de desenho, não de catálogo.”</p>
-          <a class="botao" href="https://z4uoutfit.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg>Visitar o site<span class="vh"> (abre em outra aba)</span></a>
-          <p class="site-endereco">z4uoutfit.com.br</p>
-        </div>
-      </article>
-      <article class="site revela" style="--atraso:80ms" aria-labelledby="site-studiordecor">
-        <a class="site-telas" href="https://www.studiordecor.com.br" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <span class="site-janela">
-            <span class="site-barra"><i></i><i></i><i></i><span>studiordecor.com.br</span></span>
-            <img src="web/SITES/studiordecor-pc.webp" srcset="web/800/SITES/studiordecor-pc.webp 800w, web/SITES/studiordecor-pc.webp 1600w" sizes="(min-width: 1100px) 720px, 92vw" alt="" width="1600" height="1000" loading="lazy">
-          </span>
-          <span class="site-celular"><img src="web/SITES/studiordecor-celular.webp" alt="" width="780" height="1328" loading="lazy"></span>
-        </a>
-        <div class="site-texto">
-          <p class="rotulo">Pisos laminados e vinílicos</p>
-          <h2 class="titulo t-medio" id="site-studiordecor">Studio R Decor</h2>
-          <p class="apoio">Site da empresa, com serviços, projetos, produtos e pedido de orçamento. Experiência e confiança desde 2005.</p>
-          <a class="botao" href="https://www.studiordecor.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg>Visitar o site<span class="vh"> (abre em outra aba)</span></a>
-          <p class="site-endereco">studiordecor.com.br</p>
-        </div>
-      </article>
-      </div>
+      <div class="sites" data-sites></div>
     </div>
   </section>
 </main>
@@ -137,6 +104,9 @@ if (location.protocol !== 'file:') { var f = document.createElement('link'); f.r
   </div>
 </footer>
 
+<script src="dados/sites.js"></script>
 <script src="js/site.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/sites.js"></script>
 </body>
 </html>

@@ -39,7 +39,19 @@
         '<h3 class="titulo">' + P.esc(a.nome) + '</h3>' +
         '<span class="contagem">' + n + (n === 1 ? ' categoria' : ' categorias') + '</span>' +
         '<ul>' + a.categorias.map((c) => '<li>' + P.esc(c.nome) + '</li>').join('') + '</ul></a>';
-    }).join('');
+    }).join('') + cartaoSites(areas.length);
+  }
+
+  // Sites (dados/sites.js) não são uma área do portfólio: cartão largo, depois das áreas, com os prints em quadros oblíquos.
+  function cartaoSites(i) {
+    const sites = window.HGM_SITES || [];
+    if (!sites.length) return '';
+    return '<a class="area area--sites revela" style="--atraso:' + i * 90 + 'ms" href="sites.html" data-inclina="3">' +
+      '<span class="area-fundo area-fundo--sites" aria-hidden="true">' + sites.slice(0, 2).map((s) => '<i>' + P.img(s.pc, '') + '</i>').join('') + '</span>' +
+      '<span class="ir" aria-hidden="true">' + I.seta + '</span>' +
+      '<h3 class="titulo">Sites</h3>' +
+      '<span class="contagem">' + sites.length + (sites.length === 1 ? ' site' : ' sites') + '</span>' +
+      '<ul>' + sites.map((s) => '<li>' + P.esc(s.nome) + '</li>').join('') + '</ul></a>';
   }
 
   // ---------- destaques de design ----------

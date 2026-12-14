@@ -102,7 +102,21 @@
         '<div class="cabeca cabeca--lado"><h2 class="titulo t-grande titulo-revela" id="area-' + a.id + '"><span class="linha"><span>' + esc(a.nome) + '</span></span></h2>' +
         '<div class="revela"><a class="link-seta" href="' + P.link(a) + '">Ver tudo em ' + esc(a.nome) + I.seta + '</a></div></div>' +
         '<div class="grade">' + a.categorias.map((c, i) => cartaoCategoria(a, c, i)).join('') + '</div></div></section>'
-      ).join('');
+      ).join('') + blocoSites();
+  }
+
+  // Os sites (dados/sites.js) têm página própria; aqui, um cartão para cada, que leva ao site na página Sites.
+  function blocoSites() {
+    const sites = window.HGM_SITES || [];
+    if (!sites.length) return '';
+    return '<section class="bloco-area" aria-labelledby="area-sites"><div class="moldura">' +
+      '<div class="cabeca cabeca--lado"><h2 class="titulo t-grande titulo-revela" id="area-sites"><span class="linha"><span>Sites</span></span></h2>' +
+      '<div class="revela"><a class="link-seta" href="sites.html">Ver tudo em Sites' + I.seta + '</a></div></div>' +
+      '<div class="grade">' + sites.map((s, i) =>
+        '<a class="item item--site revela" style="--atraso:' + i * 70 + 'ms" href="sites.html#' + s.id + '">' + ir +
+        '<div class="faixa-revela"><div class="item-imagem">' + P.img(s.pc, s.nome) + '</div></div>' +
+        '<div class="item-texto"><strong>' + esc(s.nome) + '</strong><span>' + esc(s.tipo) + '</span></div></a>'
+      ).join('') + '</div></div></section>';
   }
 
   // O 3D da capa de cada área: a câmera (camera/), a caneta e a linha do tempo (capa-3d/).
