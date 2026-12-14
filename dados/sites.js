@@ -1,5 +1,8 @@
 // Sites feitos pela Agência HGM. A página Sites, o cartão do início e o bloco em Projetos leem daqui (como acrescentar: LEIA-ME).
 // Script comum, como dados/portfolio.js, para abrir também por file://. As imagens seguem o formato de lá (src, l, a e m, a de 800 px).
+// Capa do cartão do início: a CAPA CRIAÇÃO DE SITES do Drive, em até 1200 px.
+window.HGM_SITES_CAPA = { src: 'web/SITES/capa.webp', l: 1200, a: 1276, m: 'web/800/SITES/capa.webp' };
+
 window.HGM_SITES = [
   {
     id: 'z4u',

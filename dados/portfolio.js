@@ -1,7 +1,7 @@
-// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-11. Não edite à mão: rode o gerador de novo.
+// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-14. Não edite à mão: rode o gerador de novo.
 // Script comum (não JSON) para o site abrir também com duplo clique, por file://.
 window.HGM_PORTFOLIO = {
- "gerado": "2026-12-11",
+ "gerado": "2026-12-14",
  "areas": [
   {
    "id": "design",
@@ -1199,7 +1199,14 @@ window.HGM_PORTFOLIO = {
       }
      ]
     }
-   ]
+   ],
+   "capa": {
+    "src": "web/PORTF%C3%93LIO/AUDIOVISUAL/CAPAS/CAPA%20AUDIOVISUAL.webp",
+    "l": 1200,
+    "a": 1276,
+    "nome": "Capa audiovisual",
+    "m": "web/800/AUDIOVISUAL/CAPAS/CAPA%20AUDIOVISUAL.webp"
+   }
   },
   {
    "id": "fotografia",

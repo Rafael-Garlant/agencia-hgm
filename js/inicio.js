@@ -29,8 +29,10 @@
     const alvo = $('[data-areas]');
     alvo.innerHTML = areas.map((a, i) => {
       const capa = capaDaArea(a);
-      const capasDeVideo = a.id === 'audiovisual' ? intercalar(a.categorias.map((c) => (c.projetos || []).map((v) => v.capa)), 3) : [];
-      const fundo = a.id === 'audiovisual' || !capa
+      // Audiovisual sem capa da HGM mostra os quadros dos vídeos, não a capa de um vídeo só.
+      const quadros = a.id === 'audiovisual' && !a.capa;
+      const capasDeVideo = quadros ? intercalar(a.categorias.map((c) => (c.projetos || []).map((v) => v.capa)), 3) : [];
+      const fundo = quadros || !capa
         ? '<span class="area-fundo area-fundo--video" aria-hidden="true">' + P.quadros(capasDeVideo) + '</span>'
         : '<span class="area-fundo">' + P.img(capa, '') + '</span>';
       const n = a.categorias.length;
@@ -42,12 +44,12 @@
     }).join('') + cartaoSites(areas.length);
   }
 
-  // Sites (dados/sites.js) não são uma área do portfólio: cartão largo, depois das áreas, com os prints em quadros oblíquos.
+  // Sites (dados/sites.js) não são uma área do portfólio: cartão largo, depois das áreas, com a capa da HGM à direita.
   function cartaoSites(i) {
     const sites = window.HGM_SITES || [];
     if (!sites.length) return '';
     return '<a class="area area--sites revela" style="--atraso:' + i * 90 + 'ms" href="sites.html" data-inclina="3">' +
-      '<span class="area-fundo area-fundo--sites" aria-hidden="true">' + sites.slice(0, 2).map((s) => '<i>' + P.img(s.pc, '') + '</i>').join('') + '</span>' +
+      (window.HGM_SITES_CAPA ? '<span class="area-fundo">' + P.img(window.HGM_SITES_CAPA, '') + '</span>' : '') +
       '<span class="ir" aria-hidden="true">' + I.seta + '</span>' +
       '<h3 class="titulo">Sites</h3>' +
       '<span class="contagem">' + sites.length + (sites.length === 1 ? ' site' : ' sites') + '</span>' +

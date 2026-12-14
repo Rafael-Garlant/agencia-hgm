@@ -59,6 +59,7 @@ const CAPAS = {
   'CAPA DESIGN DE UNIFORME': ['DESIGN DE UNIFORMES'],
   'CAPA DESIGN PARA MÍDIAS SOCIAIS': ['ARTES PARA MÍDIAS SOCIAIS'],
   'CAPA EMPRESARIAL': ['ARTES PARA MÍDIAS SOCIAIS', 'EMPRESARIAL'],
+  'CAPA AUDIOVISUAL': [],
 };
 
 // Vídeos. Pasta do Drive => arquivo => nome de exibição. O site usa a versão leve, em web/PORTFÓLIO/AUDIOVISUAL/<pasta>/:
@@ -200,7 +201,7 @@ function camisas(pasta, imagens) {
 
 function videos(pasta) {
   if (existsSync(DRIVE_VIDEOS)) {
-    for (const sub of listar(DRIVE_VIDEOS).pastas) {
+    for (const sub of listar(DRIVE_VIDEOS).pastas.filter((p) => p !== PASTA_CAPAS)) {
       for (const arq of readdirSync(join(DRIVE_VIDEOS, sub))) {
         if (!(VIDEOS[sub] && VIDEOS[sub][arq])) avisos.push('Vídeo no Drive fora da lista VIDEOS do gerador: ' + sub + '/' + arq);
       }
