@@ -881,6 +881,35 @@ main, .rodape { position: relative; z-index: 1; }
 .selo-provisorio { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--fio-forte); font-weight: 600; }
 .selo-provisorio svg { width: 18px; height: 18px; }
 
+/* ---------- sites ---------- */
+
+/* Cada site: o print do computador numa janela e o do celular por cima, no canto; o texto ao lado, alternando o lado. */
+.sites { display: grid; gap: clamp(72px, 10vw, 140px); }
+.site { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; }
+@media (min-width: 900px) {
+  .site { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .site:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .site:nth-child(even) .site-telas { order: 2; }
+}
+.site-telas { position: relative; display: block; padding: 0 9% 12% 0; }
+.site-janela { display: block; overflow: hidden; border: 1px solid var(--fio); background: var(--superficie); transition: transform 0.8s var(--mola); }
+.site-barra { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-bottom: 1px solid var(--fio); color: var(--suave); font-size: 0.75rem; }
+.site-barra i { width: 7px; height: 7px; border-radius: 50%; background: var(--fio-forte); }
+.site-barra span { margin-left: 10px; letter-spacing: 0.02em; }
+.site-janela img, .site-celular img { display: block; width: 100%; height: auto; }
+.site-celular {
+  position: absolute; right: 0; bottom: 0; width: 24%; padding: 4px; overflow: hidden; border: 1px solid var(--fio-forte); border-radius: 18px;
+  background: var(--preto); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6); transition: transform 0.8s var(--mola);
+}
+.site-celular img { border-radius: 14px; }
+@media (hover: hover) {
+  .site:hover .site-janela { transform: translateY(-6px); }
+  .site:hover .site-celular { transform: translateY(-16px); }
+}
+.site-texto h2 { margin-top: 12px; }
+.site-texto .apoio { margin: 18px 0 30px; }
+.site-endereco { margin: 14px 0 0; color: var(--suave); font-size: 0.875rem; }
+
 /* ---------- celular ---------- */
 
 @media (max-width: 640px) {
