@@ -1,5 +1,5 @@
 /* Agência HGM: estilos de todas as páginas.
-   Fontes: Saira 5.3.1 (@fontsource-variable/saira) e Saira Stencil One 5.3.1 (@fontsource/saira-stencil-one), licença OFL, em fontes/. */
+   Fonte: Saira 5.3.1 (@fontsource-variable/saira), licença OFL, em fontes/. */
 
 @font-face {
   font-family: 'Saira';
@@ -7,12 +7,6 @@
   font-weight: 100 900;
   font-stretch: 50% 125%;
   font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Saira Stencil';
-  src: url('../fontes/saira-stencil-one.woff2') format('woff2');
-  font-weight: 400;
   font-display: swap;
 }
 
@@ -33,7 +27,6 @@
   --sai: cubic-bezier(0.55, 0, 1, 0.45);
   --fonte: 'Saira', system-ui, sans-serif;
   --fonte-titulo: 'Saira', system-ui, sans-serif;
-  --fonte-numero: 'Saira Stencil', 'Saira', system-ui, sans-serif;
   --rolagem-largura: 10px;          /* Chrome, Edge, Safari, Opera e Samsung Internet */
   --rolagem-largura-firefox: thin;  /* o Firefox só aceita auto, thin ou none */
   --rolagem-trilho: var(--preto);
@@ -393,7 +386,7 @@ main, .rodape { position: relative; z-index: 1; }
 .numeros { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .numero { display: grid; gap: 6px; padding: 24px 0; border-top: 1px solid var(--fio); }
 .numero:last-child { border-bottom: 1px solid var(--fio); }
-.numero b { font-family: var(--fonte-numero); font-weight: 400; font-size: clamp(3.2rem, 6.4vw, 5.6rem); line-height: 0.9; letter-spacing: -0.01em; min-width: 3.2ch; font-variant-numeric: tabular-nums; }
+.numero b { font-weight: 500; font-size: clamp(3.2rem, 6.4vw, 5.6rem); line-height: 0.9; letter-spacing: -0.01em; min-width: 3.2ch; font-variant-numeric: tabular-nums; }
 .numero span { font-size: 1.05rem; color: var(--suave); max-width: 18ch; }
 .paises { position: relative; display: flex; flex-direction: column; gap: 8px; }
 .paises .globo-titulo { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -422,6 +415,19 @@ main, .rodape { position: relative; z-index: 1; }
 .area .ir svg { width: 20px; height: 20px; }
 .area:hover .ir { background: var(--branco); color: var(--preto); transform: rotate(-45deg); }
 .area .contagem { font-size: 0.9rem; color: var(--suave); margin-top: 6px; }
+/* Até o tablet, imagem em cima e texto embaixo: por cima da imagem, o nome e as categorias ficavam difíceis de ler. A capa fica em pé
+   (4:5, até 70% da tela) e pelo centro, onde está o assunto: larga e baixa, como era, ela cortava o assunto. */
+@media (max-width: 899px) {
+  .area { min-height: 0; padding: 0 22px 22px; }
+  .area::before { display: none; }
+  .area-fundo { position: relative; inset: auto; z-index: 0; margin: 0 -22px 20px; overflow: hidden; }
+  .area-fundo:not(.area-fundo--video) img {
+    display: block; height: auto; aspect-ratio: 4 / 5; max-height: 70svh; object-position: center; transform: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent); mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  }
+  .area-fundo--video { padding: 28px 0; }
+  .area .ir { top: 18px; right: 18px; background: rgba(0, 0, 0, 0.55); }
+}
 
 /* Fundo da área de audiovisual: três quadros oblíquos com as capas dos vídeos. */
 .area-fundo--video { display: flex; justify-content: center; align-items: center; gap: 14px; padding-bottom: 30%; }
@@ -803,7 +809,8 @@ main, .rodape { position: relative; z-index: 1; }
 @media (min-width: 1200px) { .equipe { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .membro { margin: 0; }
 .membro-foto { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--superficie-2); }
-.membro-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--mola); }
+.membro-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 1.2s var(--mola); }
+/* Foto em pé no quadro: o corte tira mais de baixo, para não cortar a cabeça. */
 /* Hover: a luz segue o cursor (--mx e --my vêm do data-inclina, em js/site.js) e um brilho inclinado como as faixas do logo atravessa a foto. */
 .membro-foto::before {
   content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none; opacity: 0;
@@ -876,14 +883,6 @@ main, .rodape { position: relative; z-index: 1; }
   :root { --topo: 64px; }
   .marca img { height: 24px; }
   .secao { padding: 80px 0; }
-  /* Imagem em cima e texto embaixo: por cima da imagem, o nome e as categorias ficavam difíceis de ler. */
-  .area { min-height: 0; padding: 0 22px 22px; }
-  .area::before { display: none; }
-  .area-fundo { position: relative; inset: auto; z-index: 0; height: 200px; margin: 0 -22px 20px; overflow: hidden; }
-  .area-fundo img { height: 100%; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
-  .area-fundo--video { padding-bottom: 0; }
-  .area-fundo--video img { -webkit-mask-image: none; mask-image: none; }
-  .area .ir { top: 18px; right: 18px; background: rgba(0, 0, 0, 0.55); }
   .visor-nome strong { font-size: 1.2rem; }
   .visor { padding: 12px; }
   .numero { gap: 14px; }
