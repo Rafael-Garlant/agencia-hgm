@@ -26,6 +26,20 @@
   ).join('');
   window.HGM.ligar(document);
 
+  // O notebook 3D da capa (capa-3d/), como os objetos das áreas em js/projetos.js: o estilo já, os scripts depois da tela de carregamento.
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'capa-3d/capa-3d.css';
+  document.head.appendChild(css);
+  const baixar = () => ['capa-3d/nucleo.js', 'capa-3d/notebook.js'].forEach((src) => {
+    const js = document.createElement('script');
+    js.src = src;
+    js.async = false; // na ordem: o núcleo antes do objeto
+    document.body.appendChild(js);
+  });
+  if (document.documentElement.classList.contains('carregando')) document.addEventListener('hgm:carregado', baixar, { once: true });
+  else baixar();
+
   // O cartão de Projetos leva a sites.html#<id>: o navegador procura a âncora antes de o site existir na página.
   const alvo = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (alvo) alvo.scrollIntoView();

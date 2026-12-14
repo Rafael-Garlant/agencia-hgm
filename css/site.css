@@ -657,12 +657,8 @@ main, .rodape { position: relative; z-index: 1; }
 @media (min-width: 900px) {
   .capa--objeto .capa-linha { grid-template-columns: max-content minmax(0, 1fr); }
   .capa-objeto { --objeto-altura: clamp(260px, 20vw, 340px); --objeto-sangra: 80px; --objeto-rodape: 102px; }
-  .capa-imagem { justify-self: end; }
+  .capa-objeto[data-capa3d="notebook"] { --objeto-altura: clamp(320px, 30vw, 460px); }
 }
-/* Página Sites: a capa da HGM no lugar do objeto 3D das áreas, emoldurada como os cartões do início. Esmaecer as bordas não
-   serve: o chão cinza da foto marcava um quadro no preto, e o notebook vai quase de lado a lado. */
-.capa-imagem { width: min(100%, 520px); border: 1px solid var(--fio); }
-.capa-imagem img { display: block; width: 100%; height: auto; }
 /* Controles do objeto: o botão principal e a dica numa linha, as opções na outra; por cima da sobra da cena. */
 .objeto-rodape { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px; padding-top: 12px; }
 .objeto-acoes { display: flex; align-items: center; gap: 8px; }

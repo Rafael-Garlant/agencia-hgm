@@ -101,6 +101,45 @@
   overflow: visible;
 }
 
+/* ---------- notebook, versão leve ---------- */
+
+/* O mesmo site da tela num notebook de frente, desenhado com bordas: a tela e, embaixo, a base um pouco mais larga. */
+.notebook-leve {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.notebook-leve-corpo {
+  width: min(84%, calc(var(--objeto-altura, 360px) * 1.35));
+}
+
+.notebook-leve-tela {
+  aspect-ratio: 16 / 10;
+  padding: 2.4%;
+  background: #0a0a0b;
+  border: 1px solid #3a3a3d;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+}
+
+.notebook-leve-tela canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.notebook-leve-base {
+  height: 12px;
+  margin: 0 -7%;
+  background: linear-gradient(#d6d8dc, #8f9297);
+  border-radius: 2px 2px 14px 14px;
+}
+
 /* ---------- linha do tempo ---------- */
 
 /* As pontas da linha somem no escuro, dentro do lugar da cena: à esquerda, antes do título; à direita, antes do monitor. */
