@@ -371,7 +371,8 @@
   class Tela {
     constructor(canvas) {
       this.canvas = canvas;
-      this.ctx = canvas.getContext('2d');
+      // Desenhada pelo processador: acelerada, a cópia dela para o 3D a cada quadro trava a placa de vídeo (caía para ~20 quadros por segundo).
+      this.ctx = canvas.getContext('2d', { willReadFrequently: true });
       this.cursor = { x: LT * 0.6, y: AT * 0.7 };
       this.novo();
     }
@@ -673,7 +674,7 @@
     // Reflexo do vidro: faixas claras e inclinadas, somadas à tela, que correm de lado quando o notebook gira.
     const brilho = new THREE.CanvasTexture(H.tela(512, 256, (ctx, l, a) => {
       const g = ctx.createLinearGradient(0, 0, l, a * 0.6);
-      [[0.34, 0], [0.45, 0.12], [0.5, 0.19], [0.55, 0.12], [0.62, 0], [0.66, 0], [0.69, 0.08], [0.72, 0]].forEach(([p, o]) => g.addColorStop(p, 'rgba(255,255,255,' + o + ')'));
+      [[0.34, 0], [0.45, 0.06], [0.5, 0.1], [0.55, 0.06], [0.62, 0], [0.66, 0], [0.69, 0.04], [0.72, 0]].forEach(([p, o]) => g.addColorStop(p, 'rgba(255,255,255,' + o + ')'));
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, l, a);
     }));
@@ -692,12 +693,12 @@
     modelo.add(alvo);
 
     const giro = new H.Giro({ pitchMin: -0.3, pitchMax: 0.35 });
-    let tempo = 0, entrada = 0, pausado = false, acumulado = 0;
+    let tempo = 0, entrada = 0, pausado = false, sujo = true;
 
     function novoSite(avisar) {
       tela.novo();
       giro.mexeu();
-      acumulado = 1;
+      sujo = true;
       if (avisar) o.anunciar(TEXTO.montou);
     }
 
@@ -720,12 +721,7 @@
       mover(pt, arrastando) {
         return !arrastando && !!o.tocar(pt, [alvo]);
       },
-      // A tela muda a 30 quadros por segundo; o notebook só precisa de 60 quando gira.
-      calmo() {
-        if (entrada < 1 || giro.arrastando || giro.vYaw || giro.vPitch) return false;
-        const volta = Math.abs(giro.yaw - Math.round(giro.yaw / (2 * Math.PI)) * 2 * Math.PI);
-        return volta < 0.02 || performance.now() - giro.ultima < 2500;
-      },
+      // Sem calmo(): o notebook balança e a tela muda sem parar, e a 30 quadros por segundo os dois saíam travados.
       quadro(dt) {
         tempo += dt;
         if (entrada < 1) entrada = Math.min(1, entrada + dt / 1.8);
@@ -742,10 +738,13 @@
         vidroDaTela.opacity = abre;
         brilho.offset.x = H.limitar(0.12 - (raiz.rotation.y - REPOUSO) * 0.3 + raiz.rotation.x * 0.15, 0, 0.5);
 
-        if (entrada >= 1 && !pausado) tela.passo(dt);
-        acumulado += dt;
-        if (acumulado >= 1 / 30) {
-          acumulado = 0;
+        // A tela é redesenhada a cada quadro enquanto o site é montado; parada (antes de abrir ou pausada), só quando muda.
+        if (entrada >= 1 && !pausado) {
+          tela.passo(dt);
+          sujo = true;
+        }
+        if (sujo) {
+          sujo = false;
           tela.desenhar();
           textura.needsUpdate = true;
         }
