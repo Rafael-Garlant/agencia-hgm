@@ -36,7 +36,7 @@
         ? '<span class="area-fundo area-fundo--video" aria-hidden="true">' + P.quadros(capasDeVideo) + '</span>'
         : '<span class="area-fundo">' + P.img(capa, '') + '</span>';
       const n = a.categorias.length;
-      return '<a class="area revela" style="--atraso:' + i * 90 + 'ms" href="' + P.link(a) + '" data-inclina="3">' + fundo +
+      return '<a class="area area--' + a.id + ' revela" style="--atraso:' + i * 90 + 'ms" href="' + P.link(a) + '" data-inclina="3">' + fundo +
         '<span class="ir" aria-hidden="true">' + I.seta + '</span>' +
         '<h3 class="titulo">' + P.esc(a.nome) + '</h3>' +
         '<span class="contagem">' + n + (n === 1 ? ' categoria' : ' categorias') + '</span>' +
