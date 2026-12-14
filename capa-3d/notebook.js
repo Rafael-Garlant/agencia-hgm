@@ -345,10 +345,11 @@
     ctx.restore();
   }
 
-  function cursor(ctx, x, y, a) {
+  function cursor(ctx, x, y, a, escala) {
     ctx.save();
     ctx.globalAlpha = a;
     ctx.translate(x, y);
+    ctx.scale(escala, escala);
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(0, 22);
@@ -433,7 +434,22 @@
       const atual = s.el.find((b) => t >= b.tReal && t < b.tReal + 0.6 + (b.duracao > 0.6 ? b.duracao - 0.6 : 0) && t < b.tReal + 1.1);
       if (atual) selecao(ctx, atual, Math.min(lim((t - atual.tReal) / 0.12), lim((atual.tReal + 1.1 - t) / 0.15)));
       this.barra(t);
-      cursor(ctx, this.cursor.x, this.cursor.y, 1 - lim((t - s.fim - 0.6) / 0.4));
+      // O clique que põe cada bloco: o cursor afunda e um anel se abre em volta da ponta dele.
+      const clique = s.el.find((b) => t >= b.tReal && t < b.tReal + 0.4);
+      let escala = 1;
+      if (clique) {
+        const c = (t - clique.tReal) / 0.4;
+        escala = 1 - 0.14 * Math.sin(Math.PI * lim(c / 0.4));
+        ctx.save();
+        ctx.globalAlpha = 1 - c;
+        ctx.strokeStyle = SELECAO;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(this.cursor.x, this.cursor.y, 4 + 20 * suave(c), 0, 7);
+        ctx.stroke();
+        ctx.restore();
+      }
+      cursor(ctx, this.cursor.x, this.cursor.y, 1 - lim((t - s.fim - 0.6) / 0.4), escala);
       // No fim do ciclo, a página volta ao branco para o próximo site.
       const volta = lim((t - (s.ciclo - 0.6)) / 0.6);
       if (volta > 0) {
@@ -654,6 +670,18 @@
     const display = new THREE.Mesh(new THREE.PlaneGeometry(2.96, 1.85), luzDaTela);
     display.position.set(0, TAMPA.a / 2 + 0.04, 0.003);
     dobradica.add(display);
+    // Reflexo do vidro: faixas claras e inclinadas, somadas à tela, que correm de lado quando o notebook gira.
+    const brilho = new THREE.CanvasTexture(H.tela(512, 256, (ctx, l, a) => {
+      const g = ctx.createLinearGradient(0, 0, l, a * 0.6);
+      [[0.34, 0], [0.45, 0.12], [0.5, 0.19], [0.55, 0.12], [0.62, 0], [0.66, 0], [0.69, 0.08], [0.72, 0]].forEach(([p, o]) => g.addColorStop(p, 'rgba(255,255,255,' + o + ')'));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, l, a);
+    }));
+    brilho.repeat.x = 0.5;
+    const vidroDaTela = new THREE.MeshBasicMaterial({ map: brilho, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const reflexo = new THREE.Mesh(new THREE.PlaneGeometry(BASE.l - 0.06, TAMPA.a - 0.06), vidroDaTela);
+    reflexo.position.set(0, TAMPA.a / 2, 0.005);
+    dobradica.add(reflexo);
     dobradica.rotation.x = Math.PI / 2;
     await H.fatiar();
 
@@ -710,6 +738,9 @@
         const abre = suave((entrada - 0.35) / 0.55);
         dobradica.rotation.x = Math.PI / 2 + (TAMPA.aberta - Math.PI / 2) * abre;
         luzDaTela.color.setScalar(lim((abre - 0.6) / 0.4));
+        // Parado, a faixa fica à direita da tela; girar para a direita a leva para a esquerda, e o contrário.
+        vidroDaTela.opacity = abre;
+        brilho.offset.x = H.limitar(0.12 - (raiz.rotation.y - REPOUSO) * 0.3 + raiz.rotation.x * 0.15, 0, 0.5);
 
         if (entrada >= 1 && !pausado) tela.passo(dt);
         acumulado += dt;
