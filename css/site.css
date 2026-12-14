@@ -614,7 +614,18 @@ main, .rodape { position: relative; z-index: 1; }
 .rodape h2 { font-size: 0.875rem; font-weight: 600; margin-bottom: 14px; }
 .rodape .final a { text-underline-offset: 3px; }
 .rodape .final a:hover { color: var(--branco); }
-.rodape .final { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; border-top: 1px solid var(--fio); color: var(--suave); font-size: 0.875rem; }
+.rodape .final { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 24px; border-top: 1px solid var(--fio); color: var(--suave); font-size: 0.875rem; }
+/* Crédito de quem desenvolveu o site: etiqueta com foto, nome e o @ do Instagram, mais visível que o resto da linha. */
+.credito { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; color: var(--branco); }
+.rodape .final .credito a {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 5px 16px 5px 5px; border: 1px solid var(--fio-forte); border-radius: 999px;
+  color: var(--branco); text-decoration: none; transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.credito img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.credito strong { font-weight: 600; font-size: 0.95rem; }
+.credito-arroba { color: var(--suave); transition: color 0.3s; }
+.rodape .final .credito a:hover { background: var(--branco); border-color: var(--branco); color: var(--preto); }
+.credito a:hover .credito-arroba { color: rgba(0, 0, 0, 0.6); }
 
 /* ---------- páginas internas ---------- */
 
