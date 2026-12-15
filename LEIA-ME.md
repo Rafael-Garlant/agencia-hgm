@@ -19,7 +19,7 @@ Ao acrescentar ou trocar qualquer imagem, rode, nesta ordem e na raiz do site:
 O tamanho que o navegador deve esperar de cada imagem (`sizes`) fica em `js\portfolio.js` (`TAMANHO_CARTAO`) e, nas imagens grandes, em `js\projetos.js` (opção `tamanhos`).
 
 ## Trocar uma capa
-As capas que a HGM escolhe ficam na pasta `CAPAS` da área, no Drive (`DESIGN\CAPAS`), e não viram categoria. Ponha o `.webp` (até 1200 px de largura) em `web\PORTFÓLIO\<ÁREA>\CAPAS\`, diga em `CAPAS`, no topo do gerador, o que ele cobre (a área, uma categoria ou um projeto) e rode o gerador. Sem capa, vale a primeira imagem.
+As capas que a HGM escolhe ficam na pasta `CAPAS` da área, no Drive (`DESIGN\CAPAS`), e não viram categoria. As dos projetos de identidade visual (Branca, Driver's Den e Havoc) vieram numa pasta própria, `PORTFÓLIO\IDENTIDADE VISUAL`; no site, ficam com as outras, em `DESIGN\CAPAS`. Ponha o `.webp` (até 1200 px de largura) em `web\PORTFÓLIO\<ÁREA>\CAPAS\`, diga em `CAPAS`, no topo do gerador, o que ele cobre (a área, uma categoria ou um projeto) e rode o gerador. Sem capa, vale a primeira imagem.
 
 ## Acrescentar um vídeo
 1. Ponha a versão leve em `web\PORTFÓLIO\AUDIOVISUAL\<CATEGORIA>\`: MP4 vertical 720×1280, H.264, com faststart, e ao lado a capa `.webp` com o mesmo nome.

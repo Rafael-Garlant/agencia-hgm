@@ -1,7 +1,7 @@
-// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-14. Não edite à mão: rode o gerador de novo.
+// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-15. Não edite à mão: rode o gerador de novo.
 // Script comum (não JSON) para o site abrir também com duplo clique, por file://.
 window.HGM_PORTFOLIO = {
- "gerado": "2026-12-14",
+ "gerado": "2026-12-15",
  "areas": [
   {
    "id": "design",
@@ -94,7 +94,14 @@ window.HGM_PORTFOLIO = {
          "nome": "fatia-08",
          "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Branca%20Marketing%20e%20Publicidade/fatia-08.webp"
         }
-       ]
+       ],
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/Capa%20branca.webp",
+        "l": 1200,
+        "a": 675,
+        "nome": "Capa branca",
+        "m": "web/800/DESIGN/CAPAS/Capa%20branca.webp"
+       }
       },
       {
        "id": "drivers-den",
@@ -136,7 +143,14 @@ window.HGM_PORTFOLIO = {
          "nome": "fatia-05",
          "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Drivers%20Den/fatia-05.webp"
         }
-       ]
+       ],
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/Capa%20Drivers%20Den.webp",
+        "l": 1200,
+        "a": 675,
+        "nome": "Capa Drivers Den",
+        "m": "web/800/DESIGN/CAPAS/Capa%20Drivers%20Den.webp"
+       }
       },
       {
        "id": "havoc-esports",
@@ -171,7 +185,14 @@ window.HGM_PORTFOLIO = {
          "nome": "fatia-04",
          "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Havoc%20Esports/fatia-04.webp"
         }
-       ]
+       ],
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/Capa%20havoc.webp",
+        "l": 1200,
+        "a": 675,
+        "nome": "Capa havoc",
+        "m": "web/800/DESIGN/CAPAS/Capa%20havoc.webp"
+       }
       },
       {
        "id": "presepada-futebol-clube",
