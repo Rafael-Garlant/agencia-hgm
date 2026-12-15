@@ -921,8 +921,13 @@ main, .rodape { position: relative; z-index: 1; }
 .site-barra span { margin-left: 10px; letter-spacing: 0.02em; }
 .site-janela img, .site-celular img { display: block; width: 100%; height: auto; }
 /* A janela tem a altura de uma tela; a página inteira, mais alta, desce dentro dela (js/sites.js). */
-.site-tela { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.site-tela { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
 .site-tela img { will-change: transform; }
+/* A barrinha de rolagem da janela: mostra quanto da página cabe nela e acompanha a descida. Parada, não aparece. */
+/* Cinza médio, e não branco: o Studio R Decor é claro e a Z4U é escura, e a barrinha tem de aparecer nos dois. */
+.site-rolagem { position: absolute; top: 6px; right: 6px; bottom: 6px; width: 4px; border-radius: 4px; background: rgba(128, 128, 128, 0.22); }
+.site-rolagem i { position: absolute; left: 0; right: 0; top: 0; border-radius: inherit; background: rgba(128, 128, 128, 0.9); }
+@media (prefers-reduced-motion: reduce) { .site-rolagem { display: none; } }
 .site-celular {
   position: absolute; right: 0; bottom: 0; width: 24%; padding: 4px; overflow: hidden; border: 1px solid var(--fio-forte); border-radius: 18px;
   background: var(--preto); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6); transition: transform 0.8s var(--mola);
