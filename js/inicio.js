@@ -72,12 +72,13 @@
         pecas.push({ cat, p, imagem: p.capa || preferida || p.imagens[0] });
       });
     });
-    $('[data-destaque-design]').innerHTML = pecas.map((x) =>
-      // Imagem deitada (as páginas da apresentação e as capas 16:9) vai no cartão largo, para não perder os lados.
-      '<a class="peca' + (x.imagem.l > x.imagem.a * 1.5 ? ' peca--larga' : '') + '" href="' + P.link(d, x.cat, x.p) + '"><figure>' +
-      '<div class="peca-imagem faixa-revela">' + P.img(x.imagem, x.p.nome + ', ' + x.cat.nome) + '</div>' +
-      '<figcaption><strong>' + P.esc(x.p.nome) + '</strong><span>' + P.esc(x.cat.nome) + '</span></figcaption></figure></a>'
-    ).join('');
+    $('[data-destaque-design]').innerHTML = pecas.map((x) => {
+      // Imagem deitada (as páginas da apresentação e as capas) vai num cartão largo com a proporção dela, para não perder os lados.
+      const larga = x.imagem.l > x.imagem.a;
+      return '<a class="peca' + (larga ? ' peca--larga" style="--proporcao:' + (x.imagem.l / x.imagem.a).toFixed(3) : '') + '" href="' + P.link(d, x.cat, x.p) + '"><figure>' +
+        '<div class="peca-imagem faixa-revela">' + P.img(x.imagem, x.p.nome + ', ' + x.cat.nome) + '</div>' +
+        '<figcaption><strong>' + P.esc(x.p.nome) + '</strong><span>' + P.esc(x.cat.nome) + '</span></figcaption></figure></a>';
+    }).join('');
   }
 
   // ---------- destaques de audiovisual: um vídeo de cada categoria, depois o segundo de cada ----------

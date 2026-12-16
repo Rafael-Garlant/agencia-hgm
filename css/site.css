@@ -504,15 +504,16 @@ main, .rodape { position: relative; z-index: 1; }
 .peca figcaption { display: grid; gap: 2px; padding: 14px 2px 0; }
 .peca figcaption strong { font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: 1.6rem; line-height: 1.05; }
 .peca figcaption span { color: var(--suave); font-size: 0.9rem; }
-.peca--larga { width: calc(clamp(280px, 34vw, 520px) * 1.8) !important; }
-.peca--larga .peca-imagem { aspect-ratio: 16 / 9; }
+/* O cartão deitado tem a proporção da imagem (--proporcao, js/inicio.js) e a altura dos em pé, que são 4:5 (daí o 1,25). */
+.peca--larga { width: min(calc(clamp(280px, 34vw, 520px) * var(--proporcao) * 1.25), calc(clamp(280px, 34vw, 520px) * 1.8)) !important; }
+.peca--larga .peca-imagem { aspect-ratio: var(--proporcao); }
 /* No computador a galeria fica parada na tela e corre de lado com a rolagem. */
 @media (min-width: 900px) and (hover: hover) {
   .js .horizontal.ligada { height: var(--altura, 300vh); }
   .js .horizontal.ligada .horizontal-palco { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
   .js .horizontal.ligada .horizontal-trilho { will-change: transform; }
   .js .horizontal.ligada .peca { width: clamp(240px, calc((100vh - 420px) * 0.8), 460px); }
-  .js .horizontal.ligada .peca--larga { width: calc(clamp(240px, calc((100vh - 420px) * 0.8), 460px) * 2.22) !important; }
+  .js .horizontal.ligada .peca--larga { width: calc(clamp(240px, calc((100vh - 420px) * 0.8), 460px) * var(--proporcao) * 1.25) !important; }
   .js .horizontal.ligada .horizontal-cabeca { margin-bottom: 32px; }
 }
 /* Sem a galeria presa (celular, toque ou animação desligada), a fileira corre com o dedo, o trackpad ou o Tab. */
@@ -524,6 +525,10 @@ main, .rodape { position: relative; z-index: 1; }
 }
 @media (hover: none) { .horizontal:not(.ligada) .horizontal-trilho { scrollbar-width: none; } .horizontal:not(.ligada) .horizontal-trilho::-webkit-scrollbar { display: none; } }
 .horizontal:not(.ligada) .peca { scroll-snap-align: start; }
+/* Solta (no celular), a fileira é estreita e o cartão deitado sai mais baixo: a imagem fica no meio da altura dos em pé e o nome, na linha dos outros. */
+.horizontal:not(.ligada) .peca--larga, .horizontal:not(.ligada) .peca--larga figure { display: flex; flex-direction: column; }
+.horizontal:not(.ligada) .peca--larga figure { flex: 1; }
+.horizontal:not(.ligada) .peca--larga .peca-imagem { margin-block: auto; }
 .horizontal:not(.ligada) { padding: clamp(88px, 12vw, 180px) 0 0; }
 @media (max-width: 899px), (hover: none) {
   .horizontal .peca { width: min(78vw, 360px); }
