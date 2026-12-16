@@ -504,17 +504,15 @@ main, .rodape { position: relative; z-index: 1; }
 .peca figcaption { display: grid; gap: 2px; padding: 14px 2px 0; }
 .peca figcaption strong { font-family: var(--fonte-titulo); font-stretch: 68%; font-weight: 760; font-size: 1.6rem; line-height: 1.05; }
 .peca figcaption span { color: var(--suave); font-size: 0.9rem; }
-.peca--paginas { width: calc(clamp(280px, 34vw, 520px) * 1.8) !important; }
-.peca--paginas .peca-imagem { aspect-ratio: 16 / 9; }
-.peca--camisa .peca-imagem { background: radial-gradient(70% 60% at 50% 45%, #3a3a3a, #121212); }
-.peca--camisa .peca-imagem img { object-fit: contain; padding: 8%; }
+.peca--larga { width: calc(clamp(280px, 34vw, 520px) * 1.8) !important; }
+.peca--larga .peca-imagem { aspect-ratio: 16 / 9; }
 /* No computador a galeria fica parada na tela e corre de lado com a rolagem. */
 @media (min-width: 900px) and (hover: hover) {
   .js .horizontal.ligada { height: var(--altura, 300vh); }
   .js .horizontal.ligada .horizontal-palco { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
   .js .horizontal.ligada .horizontal-trilho { will-change: transform; }
   .js .horizontal.ligada .peca { width: clamp(240px, calc((100vh - 420px) * 0.8), 460px); }
-  .js .horizontal.ligada .peca--paginas { width: calc(clamp(240px, calc((100vh - 420px) * 0.8), 460px) * 2.22) !important; }
+  .js .horizontal.ligada .peca--larga { width: calc(clamp(240px, calc((100vh - 420px) * 0.8), 460px) * 2.22) !important; }
   .js .horizontal.ligada .horizontal-cabeca { margin-bottom: 32px; }
 }
 /* Sem a galeria presa (celular, toque ou animação desligada), a fileira corre com o dedo, o trackpad ou o Tab. */
@@ -529,7 +527,7 @@ main, .rodape { position: relative; z-index: 1; }
 .horizontal:not(.ligada) { padding: clamp(88px, 12vw, 180px) 0 0; }
 @media (max-width: 899px), (hover: none) {
   .horizontal .peca { width: min(78vw, 360px); }
-  .horizontal .peca--paginas { width: min(88vw, 520px) !important; }
+  .horizontal .peca--larga { width: min(88vw, 520px) !important; }
 }
 .horizontal-cabeca { margin-bottom: clamp(28px, 4vw, 56px); }
 .progresso-trilho { margin: 28px var(--m) 0; height: 1px; background: var(--fio); position: relative; overflow: hidden; }

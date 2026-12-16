@@ -64,15 +64,17 @@
     const d = area('design');
     if (!d) return;
     const pecas = [];
-    d.categorias.forEach((cat) => {
-      (cat.projetos || []).slice(0, cat.modo === 'camisas' ? 4 : 8).forEach((p) => {
+    // Os uniformes ficam fora dos destaques do início, a pedido do Rafael: aparecem só em Projetos.
+    d.categorias.filter((cat) => cat.modo !== 'camisas').forEach((cat) => {
+      (cat.projetos || []).slice(0, 8).forEach((p) => {
         if (!p.imagens.length) return;
         const preferida = CAPA_ARTES[p.id] && p.imagens.find((x) => CAPA_ARTES[p.id].test(x.nome));
         pecas.push({ cat, p, imagem: p.capa || preferida || p.imagens[0] });
       });
     });
     $('[data-destaque-design]').innerHTML = pecas.map((x) =>
-      '<a class="peca' + (x.cat.modo === 'camisas' ? ' peca--camisa' : '') + (x.p.forma === 'paginas' ? ' peca--paginas' : '') + '" href="' + P.link(d, x.cat, x.p) + '"><figure>' +
+      // Imagem deitada (as páginas da apresentação e as capas 16:9) vai no cartão largo, para não perder os lados.
+      '<a class="peca' + (x.imagem.l > x.imagem.a * 1.5 ? ' peca--larga' : '') + '" href="' + P.link(d, x.cat, x.p) + '"><figure>' +
       '<div class="peca-imagem faixa-revela">' + P.img(x.imagem, x.p.nome + ', ' + x.cat.nome) + '</div>' +
       '<figcaption><strong>' + P.esc(x.p.nome) + '</strong><span>' + P.esc(x.cat.nome) + '</span></figcaption></figure></a>'
     ).join('');
