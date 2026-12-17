@@ -60,10 +60,13 @@ const CAPAS = {
   'CAPA DESIGN PARA MÍDIAS SOCIAIS': ['ARTES PARA MÍDIAS SOCIAIS'],
   'CAPA EMPRESARIAL': ['ARTES PARA MÍDIAS SOCIAIS', 'EMPRESARIAL'],
   'CAPA AUDIOVISUAL': [],
-  // Capas dos projetos de identidade visual: no Drive, na pasta PORTFÓLIO\IDENTIDADE VISUAL.
+  // Capas dos projetos de identidade visual. A da Presepada cobre a pasta PF.
+  'capa alda izidorio': ['CRIAÇÃO DE IDENTIDADE VISUAL', 'Alza Izidorio Boutique'],
   'Capa branca': ['CRIAÇÃO DE IDENTIDADE VISUAL', 'Branca Marketing e Publicidade'],
   'Capa Drivers Den': ['CRIAÇÃO DE IDENTIDADE VISUAL', 'Drivers Den'],
   'Capa havoc': ['CRIAÇÃO DE IDENTIDADE VISUAL', 'Havoc Esports'],
+  'Capa Presepada': ['CRIAÇÃO DE IDENTIDADE VISUAL', 'PF'],
+  'capa studios': ['CRIAÇÃO DE IDENTIDADE VISUAL', 'Studios P.marinho'],
 };
 
 // Vídeos. Pasta do Drive => arquivo => nome de exibição. O site usa a versão leve, em web/PORTFÓLIO/AUDIOVISUAL/<pasta>/:

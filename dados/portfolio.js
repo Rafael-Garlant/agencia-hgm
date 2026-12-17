@@ -1,7 +1,7 @@
-// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-15. Não edite à mão: rode o gerador de novo.
+// Gerado por ferramentas/gerar-portfolio.mjs em 2026-12-17. Não edite à mão: rode o gerador de novo.
 // Script comum (não JSON) para o site abrir também com duplo clique, por file://.
 window.HGM_PORTFOLIO = {
- "gerado": "2026-12-15",
+ "gerado": "2026-12-17",
  "areas": [
   {
    "id": "design",
@@ -31,7 +31,14 @@ window.HGM_PORTFOLIO = {
          "nome": "fatia-02",
          "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Alza%20Izidorio%20Boutique/fatia-02.webp"
         }
-       ]
+       ],
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/capa%20alda%20izidorio.webp",
+        "l": 1200,
+        "a": 675,
+        "nome": "capa alda izidorio",
+        "m": "web/800/DESIGN/CAPAS/capa%20alda%20izidorio.webp"
+       }
       },
       {
        "id": "branca-marketing-e-publicidade",
@@ -262,7 +269,14 @@ window.HGM_PORTFOLIO = {
          "nome": "pagina-09",
          "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/PF/pagina-09.webp"
         }
-       ]
+       ],
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/Capa%20Presepada.webp",
+        "l": 1200,
+        "a": 675,
+        "nome": "Capa Presepada",
+        "m": "web/800/DESIGN/CAPAS/Capa%20Presepada.webp"
+       }
       },
       {
        "id": "studios-p-marinho",
@@ -332,7 +346,14 @@ window.HGM_PORTFOLIO = {
          "nome": "fatia-09",
          "m": "web/800/DESIGN/CRIA%C3%87%C3%83O%20DE%20IDENTIDADE%20VISUAL/Studios%20P.marinho/fatia-09.webp"
         }
-       ]
+       ],
+       "capa": {
+        "src": "web/PORTF%C3%93LIO/DESIGN/CAPAS/capa%20studios.webp",
+        "l": 1200,
+        "a": 675,
+        "nome": "capa studios",
+        "m": "web/800/DESIGN/CAPAS/capa%20studios.webp"
+       }
       }
      ],
      "capa": {
