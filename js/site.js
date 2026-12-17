@@ -166,48 +166,79 @@
     });
   }
 
-  // ---------- galeria que corre de lado com a rolagem ----------
+  // ---------- galeria de lado: setas, mouse arrastando, dedo e trackpad ----------
 
   const horizontais = [];
   function prepararHorizontal(raiz) {
     $$('.horizontal', raiz).forEach((secao) => {
-      const trilho = $('.horizontal-trilho', secao);
-      const barra = $('.progresso-trilho i', secao);
-      const h = { secao, trilho, barra, distancia: 0, ultimo: null };
+      const h = { trilho: $('.horizontal-trilho', secao), barra: $('.progresso-trilho i', secao), setas: $$('[data-horizontal]', secao) };
       horizontais.push(h);
-      medirHorizontal(h);
-      trilho.addEventListener('scroll', naRolagem, { passive: true });
+      h.trilho.addEventListener('scroll', naRolagem, { passive: true });
+      h.setas.forEach((b) => b.addEventListener('click', () => {
+        if (b.getAttribute('aria-disabled') !== 'true') irPara(h.trilho, +b.dataset.horizontal);
+      }));
+      arrastarComMouse(h.trilho);
     });
   }
-  const horizontalLigado = () => comMovimento() && matchMedia('(min-width: 900px) and (hover: hover)').matches;
-  function medirHorizontal(h) {
-    if (!horizontalLigado()) {
-      h.secao.classList.remove('ligada');
-      h.secao.style.removeProperty('--altura');
-      h.trilho.style.transform = '';
-      return;
-    }
-    h.secao.classList.add('ligada');
-    h.distancia = Math.max(0, h.trilho.scrollWidth - innerWidth);
-    h.secao.style.setProperty('--altura', innerHeight + h.distancia + 'px');
-    h.ultimo = null;
+  // Onde a fileira para em cada cartão: o começo dele na margem da página, sem passar do fim.
+  function paradas(t) {
+    const max = t.scrollWidth - t.clientWidth;
+    const base = t.getBoundingClientRect().left + parseFloat(getComputedStyle(t).paddingLeft);
+    return Array.from(t.children, (c) => Math.min(max, Math.max(0, Math.round(t.scrollLeft + c.getBoundingClientRect().left - base))));
+  }
+  const deslizar = (t, x) => t.scrollTo({ left: x, behavior: comMovimento() ? 'smooth' : 'auto' });
+  function irPara(t, sentido) {
+    const p = paradas(t);
+    const alvo = sentido > 0 ? p.find((x) => x > t.scrollLeft + 4) : p.reverse().find((x) => x < t.scrollLeft - 4);
+    if (alvo !== undefined) deslizar(t, alvo);
+  }
+  // O dedo e o trackpad já correm a fileira; o mouse arrasta. Durante o arraste o encaixe fica desligado e, ao soltar, a
+  // fileira para no cartão mais perto, puxando para o lado do arraste. O clique que encerra um arraste não abre o projeto.
+  function arrastarComMouse(t) {
+    let inicio = null, dx = 0, arrastou = false;
+    t.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      inicio = { x: e.clientX, rolagem: t.scrollLeft };
+      dx = 0;
+      arrastou = false;
+    });
+    t.addEventListener('pointermove', (e) => {
+      if (!inicio) return;
+      dx = e.clientX - inicio.x;
+      if (!arrastou) {
+        if (Math.abs(dx) < 6) return;
+        arrastou = true;
+        t.setPointerCapture(e.pointerId);
+        t.classList.add('arrastando');
+      }
+      t.scrollLeft = inicio.rolagem - dx;
+    });
+    const soltar = () => {
+      if (!inicio) return;
+      inicio = null;
+      if (!arrastou) return;
+      const mira = t.scrollLeft - Math.sign(dx) * 80;
+      deslizar(t, paradas(t).reduce((a, b) => (Math.abs(b - mira) < Math.abs(a - mira) ? b : a)));
+      // O encaixe volta depois do deslize, senão ele puxa a fileira antes.
+      setTimeout(() => t.classList.remove('arrastando'), 700);
+      // O clique sai logo depois do soltar; passado ele, o Enter do teclado volta a abrir o projeto.
+      setTimeout(() => { arrastou = false; });
+    };
+    t.addEventListener('pointerup', soltar);
+    t.addEventListener('pointercancel', soltar);
+    t.addEventListener('click', (e) => {
+      if (!arrastou) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+    t.addEventListener('dragstart', (e) => e.preventDefault());
   }
   function horizontalNaRolagem() {
     horizontais.forEach((h) => {
-      if (!h.secao.classList.contains('ligada')) {
-        if (h.barra) {
-          const t = h.trilho;
-          h.barra.style.transform = 'scaleX(' + (t.scrollLeft / Math.max(1, t.scrollWidth - t.clientWidth)).toFixed(3) + ')';
-        }
-        return;
-      }
-      const r = h.secao.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-      const x = Math.round(-p * h.distancia);
-      if (x === h.ultimo) return;
-      h.ultimo = x;
-      h.trilho.style.transform = 'translate3d(' + x + 'px,0,0)';
-      if (h.barra) h.barra.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+      const t = h.trilho, max = t.scrollWidth - t.clientWidth;
+      if (h.barra) h.barra.style.transform = 'scaleX(' + (t.scrollLeft / Math.max(1, max)).toFixed(3) + ')';
+      // aria-disabled, e não disabled, para o foco do teclado não se perder quando a seta chega à ponta.
+      h.setas.forEach((b) => b.setAttribute('aria-disabled', String(+b.dataset.horizontal < 0 ? t.scrollLeft < 4 : t.scrollLeft > max - 4)));
     });
   }
 
@@ -225,10 +256,7 @@
     });
   }
   addEventListener('scroll', naRolagem, { passive: true });
-  addEventListener('resize', () => {
-    horizontais.forEach(medirHorizontal);
-    naRolagem();
-  });
+  addEventListener('resize', naRolagem);
 
   // ---------- mouse: brilho, botão que puxa, cartão que inclina, luz ----------
 

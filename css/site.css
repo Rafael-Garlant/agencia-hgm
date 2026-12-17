@@ -507,36 +507,45 @@ main, .rodape { position: relative; z-index: 1; }
 /* O cartão deitado tem a proporção da imagem (--proporcao, js/inicio.js) e a altura dos em pé, que são 4:5 (daí o 1,25). */
 .peca--larga { width: min(calc(clamp(280px, 34vw, 520px) * var(--proporcao) * 1.25), calc(clamp(280px, 34vw, 520px) * 1.8)) !important; }
 .peca--larga .peca-imagem { aspect-ratio: var(--proporcao); }
-/* No computador a galeria fica parada na tela e corre de lado com a rolagem. */
+/* No computador, o cartão tem a altura que cabe na tela junto com o título. */
 @media (min-width: 900px) and (hover: hover) {
-  .js .horizontal.ligada { height: var(--altura, 300vh); }
-  .js .horizontal.ligada .horizontal-palco { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
-  .js .horizontal.ligada .horizontal-trilho { will-change: transform; }
-  .js .horizontal.ligada .peca { width: clamp(240px, calc((100vh - 420px) * 0.8), 460px); }
-  .js .horizontal.ligada .peca--larga { width: calc(clamp(240px, calc((100vh - 420px) * 0.8), 460px) * var(--proporcao) * 1.25) !important; }
-  .js .horizontal.ligada .horizontal-cabeca { margin-bottom: 32px; }
+  .horizontal .peca { width: clamp(240px, calc((100vh - 420px) * 0.8), 460px); }
+  .horizontal .peca--larga { width: calc(clamp(240px, calc((100vh - 420px) * 0.8), 460px) * var(--proporcao) * 1.25) !important; }
+  .horizontal .horizontal-cabeca { margin-bottom: 32px; }
 }
-/* Sem a galeria presa (celular, toque ou animação desligada), a fileira corre com o dedo, o trackpad ou o Tab. */
-.horizontal:not(.ligada) .horizontal-trilho { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--m); padding-bottom: 14px; }
-.horizontal-trilho::-webkit-scrollbar-track, .horizontal-trilho::-webkit-scrollbar-corner { background: transparent; }
-.horizontal-trilho::-webkit-scrollbar-thumb { border-color: var(--preto); }
-@supports not selector(::-webkit-scrollbar) {
-  .horizontal:not(.ligada) .horizontal-trilho { scrollbar-color: var(--rolagem-polegar) transparent; }
+/* A fileira corre pelas setas, arrastando com o mouse (js/site.js), com o dedo, o trackpad ou o Tab, e a página continua rolando.
+   A barra de progresso e as setas fazem o papel da barra de rolagem, que fica escondida; o respiro em cima e embaixo é do contorno do foco. */
+.horizontal-trilho { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--m); padding-block: 6px 10px; scrollbar-width: none; }
+.horizontal-trilho::-webkit-scrollbar { display: none; }
+.horizontal .peca { scroll-snap-align: start; }
+@media (hover: hover) {
+  .horizontal-trilho, .horizontal-trilho .peca { cursor: grab; }
+  .horizontal-trilho.arrastando { scroll-snap-type: none; user-select: none; }
+  .horizontal-trilho.arrastando, .horizontal-trilho.arrastando .peca { cursor: grabbing; }
 }
-@media (hover: none) { .horizontal:not(.ligada) .horizontal-trilho { scrollbar-width: none; } .horizontal:not(.ligada) .horizontal-trilho::-webkit-scrollbar { display: none; } }
-.horizontal:not(.ligada) .peca { scroll-snap-align: start; }
-/* Solta (no celular), a fileira é estreita e o cartão deitado sai mais baixo: a imagem fica no meio da altura dos em pé e o nome, na linha dos outros. */
-.horizontal:not(.ligada) .peca--larga, .horizontal:not(.ligada) .peca--larga figure { display: flex; flex-direction: column; }
-.horizontal:not(.ligada) .peca--larga figure { flex: 1; }
-.horizontal:not(.ligada) .peca--larga .peca-imagem { margin-block: auto; }
-.horizontal:not(.ligada) { padding: clamp(88px, 12vw, 180px) 0 0; }
+/* No celular a fileira é estreita e o cartão deitado sai mais baixo: a imagem fica no meio da altura dos em pé e o nome, na linha dos outros. */
+.horizontal .peca--larga, .horizontal .peca--larga figure { display: flex; flex-direction: column; }
+.horizontal .peca--larga figure { flex: 1; }
+.horizontal .peca--larga .peca-imagem { margin-block: auto; }
+.horizontal { padding: clamp(88px, 12vw, 180px) 0 0; }
 @media (max-width: 899px), (hover: none) {
   .horizontal .peca { width: min(78vw, 360px); }
   .horizontal .peca--larga { width: min(88vw, 520px) !important; }
 }
 .horizontal-cabeca { margin-bottom: clamp(28px, 4vw, 56px); }
-.progresso-trilho { margin: 28px var(--m) 0; height: 1px; background: var(--fio); position: relative; overflow: hidden; }
+.horizontal-base { display: flex; align-items: center; gap: 20px; margin: 18px var(--m) 0; }
+.progresso-trilho { flex: 1; height: 1px; background: var(--fio); position: relative; overflow: hidden; }
 .progresso-trilho i { position: absolute; inset: 0; background: var(--branco); transform-origin: left; transform: scaleX(0); }
+/* Setas redondas como a do cartão das áreas; no começo e no fim da fileira, a que não leva a lugar nenhum fica apagada. */
+.horizontal-setas { display: flex; gap: 10px; }
+.horizontal-seta {
+  display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid var(--fio-forte); border-radius: 50%;
+  background: transparent; color: var(--branco); cursor: pointer; transition: background-color 0.3s, color 0.3s, opacity 0.3s;
+}
+.horizontal-seta svg { width: 20px; height: 20px; }
+.horizontal-seta[aria-disabled="true"] { opacity: 0.3; cursor: default; }
+@media (hover: hover) { .horizontal-seta:not([aria-disabled="true"]):hover { background: var(--branco); color: var(--preto); } }
+@media (max-width: 899px) { .horizontal-seta { width: 46px; height: 46px; } }
 
 .visores { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 700px) { .visores { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

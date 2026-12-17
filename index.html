@@ -137,8 +137,14 @@ if (location.protocol !== 'file:') { var f = document.createElement('link'); f.r
           </div>
         </div>
       </div>
-      <div class="horizontal-trilho" data-destaque-design></div>
-      <div class="progresso-trilho" aria-hidden="true"><i></i></div>
+      <div class="horizontal-trilho" id="destaques-design" data-destaque-design></div>
+      <div class="horizontal-base">
+        <div class="progresso-trilho" aria-hidden="true"><i></i></div>
+        <div class="horizontal-setas">
+          <button type="button" class="horizontal-seta" data-horizontal="-1" aria-controls="destaques-design" aria-label="Projeto anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+          <button type="button" class="horizontal-seta" data-horizontal="1" aria-controls="destaques-design" aria-label="Próximo projeto"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
 
